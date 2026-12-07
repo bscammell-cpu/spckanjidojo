@@ -3,39 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Year 10 Kanji Dojo — 105 Kanji Revision & Class Leaderboard</title>
-  <!-- Tailwind CSS -->
+  <title>Year 10 Kanji Dojo — iiTomo 105 Kanji</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            jp: ['"Noto Sans JP"', 'sans-serif']
-          },
-          colors: {
-            washi: '#FAF8F5',
-            sumi: '#1E293B',
-            vermilion: '#E11D48',
-            indigoJp: '#3730A3',
-            matcha: '#059669'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #1E293B;
       font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
     }
-    .font-jp {
+    .jp {
       font-family: 'Noto Sans JP', sans-serif;
     }
     .perspective-1000 {
@@ -50,672 +29,612 @@
     .rotate-y-180 {
       transform: rotateY(180deg);
     }
-    .kanji-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
-      background-size: 50% 50%;
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ===================================================================== -->
-  <!-- PERMANENT STUDENT LOGIN / SIGN UP GATE                                -->
-  <!-- ===================================================================== -->
-  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 border border-stone-200 my-auto">
-      <!-- Left Hero Panel -->
-      <div class="bg-gradient-to-br from-indigoJp via-indigo-800 to-slate-900 text-white p-7 sm:p-9 flex flex-col justify-between">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide mb-5">
-            <span>⛩️</span>
-            <span>YEAR 10 JAPANESE • 105 KANJI</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-3">
-            Master every Kanji in your Junior Booklet.
-          </h1>
-          <p class="text-indigo-100 text-sm leading-relaxed mb-6">
-            Sign in once with your school email. Your account, points, streaks, and R/W mastery checkboxes stay permanently saved on your device across refreshes and browser restarts.
-          </p>
-          <div class="space-y-2.5 text-xs sm:text-sm text-indigo-100">
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold">✓</span>
-              <span>All 105 Kanji (iiTomo 1, 2, 3/4 & Extra Kanji)</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold">✓</span>
-              <span>Permanent student account & instant auto-save</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold">✓</span>
-              <span>Class Leaderboard & Interactive Stroke Pad</span>
-            </div>
-          </div>
+  <!-- LOGIN / SIGNUP SCREEN -->
+  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-950 via-slate-900 to-rose-950">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 animate-pop">
+      <div class="bg-gradient-to-r from-indigo-600 to-rose-600 p-6 text-white text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm text-3xl jp font-black mb-2 shadow-inner">
+          漢
         </div>
-        <div class="mt-8 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-indigo-200">
-          <span class="font-jp text-lg font-bold text-white">日本語 • 漢字道場</span>
-          <span id="loginStorageModeLabel">Permanent Browser Storage</span>
-        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Year 10 Kanji Dojo</h1>
+        <p class="text-indigo-100 text-sm mt-1">iiTomo 1–4 &amp; Extra • 105 Kanji Mastery</p>
       </div>
 
-      <!-- Right Login / Create Account Form -->
-      <div class="p-7 sm:p-9 flex flex-col justify-center">
-        <!-- Mode Switch Tabs -->
-        <div class="flex gap-2 p-1 rounded-2xl bg-stone-100 mb-6">
-          <button type="button" id="authTabLogin" onclick="setAuthFormMode('login')" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-white text-sumi shadow-sm transition cursor-pointer">
-            Log In
+      <div class="p-6 sm:p-8">
+        <!-- Cloud Connection Indicator -->
+        <div id="authCloudBadge" class="mb-5 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-semibold text-slate-600">Cloud Sync Status</span>
+          <span id="authCloudStatusText" class="font-bold text-amber-600">Connecting to Firebase...</span>
+        </div>
+
+        <!-- Returning Account Quick-Chips -->
+        <div id="savedAccountsContainer" class="hidden mb-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Recent Profiles on This Device</p>
+          <div id="savedAccountsList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5">
+          <button id="tabLogin" type="button" onclick="switchAuthMode('login')" class="py-2 text-sm font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition">
+            Student Sign In
           </button>
-          <button type="button" id="authTabSignup" onclick="setAuthFormMode('signup')" class="flex-1 py-2.5 rounded-xl font-bold text-sm text-stone-500 hover:text-sumi transition cursor-pointer">
+          <button id="tabRegister" type="button" onclick="switchAuthMode('register')" class="py-2 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">
             Create Account
           </button>
         </div>
 
-        <form id="studentAuthForm" onsubmit="handleQuizletAuthSubmit(event)" class="space-y-4">
-          <div id="authNameWrapper" class="hidden">
-            <label for="authDisplayName" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
-              Student Name (shown on leaderboard)
-            </label>
-            <input id="authDisplayName" type="text" placeholder="e.g. Mia T." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-indigoJp text-sm font-medium" />
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="nameFieldGroup" class="hidden">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Display Name (for Leaderboard)</label>
+            <input id="authName" type="text" placeholder="e.g. Alex T." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
           </div>
 
           <div>
-            <label for="authEmailInput" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
-              School Email Address
-            </label>
-            <input id="authEmailInput" type="email" required placeholder="student@school.vic.edu.au" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-indigoJp text-sm font-medium" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">School Email or Username</label>
+            <input id="authEmail" type="text" required placeholder="e.g. alex.t@school.vic.edu.au" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
           </div>
 
           <div>
-            <label for="authPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
-              Password
-            </label>
-            <input id="authPasswordInput" type="password" required minlength="4" placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-indigoJp text-sm font-medium" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">4-Digit PIN / Password</label>
+            <input id="authPassword" type="password" required minlength="4" placeholder="Enter your PIN or password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
           </div>
 
-          <div id="authFormError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+          <div id="authError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
 
-          <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-xl bg-indigoJp hover:bg-indigo-800 text-white font-bold text-sm shadow-md transition cursor-pointer">
-            Log In & Continue Revising
+          <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-200 transition cursor-pointer">
+            Sign In &amp; Load Progress
           </button>
         </form>
 
-        <!-- Saved Accounts on this Device -->
-        <div id="savedAccountsQuickSection" class="hidden mt-6 pt-5 border-t border-stone-200">
-          <p class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2.5">Saved Student Accounts on This Device</p>
-          <div id="savedAccountsChipList" class="flex flex-wrap gap-2"></div>
-        </div>
+        <p class="mt-5 text-center text-[11px] text-slate-400 leading-relaxed">
+          Your points, streaks, and R/W kanji mastery save automatically to the cloud so you can continue on any laptop or tablet.
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOP HEADER & NAVIGATION                                               -->
-  <!-- ===================================================================== -->
-  <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-xl shadow-xs">
-          漢
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-black text-sumi leading-tight">Year 10 Kanji Dojo</h1>
-          <p class="text-xs text-stone-500">Junior Kanji Booklet (105 Characters)</p>
-        </div>
-      </div>
-
-      <!-- Student Status & Stats -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <span id="autoSaveStatusPill" title="Automatic progress save status" class="px-2.5 py-1 rounded-full bg-emerald-50 text-matcha border border-emerald-200 text-xs font-bold">
-          ✓ Saved
-        </span>
-        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">
-          ⭐ <span id="headerScoreValue">0</span> pts
-        </div>
-        <div class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigoJp">
-          📘 <span id="headerMasteredValue">0</span>/105
-        </div>
-        <div class="flex items-center gap-2 pl-2 border-l border-stone-200">
-          <span id="headerStudentName" class="text-xs sm:text-sm font-bold text-sumi max-w-[120px] truncate">Student</span>
-          <button onclick="handleManualLogout()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer">
-            Log Out
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Navigation Tabs & Scope Filter -->
-    <div class="bg-stone-50/90 border-t border-stone-200/80">
-      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <!-- Activity Tabs -->
-        <nav class="flex flex-wrap gap-1.5" aria-label="Revision Activities">
-          <button onclick="switchTab('quiz')" id="tabBtn-quiz" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigoJp text-white shadow-xs transition cursor-pointer">
-            🎯 Kanji Quiz
-          </button>
-          <button onclick="switchTab('match')" id="tabBtn-match" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition cursor-pointer">
-            ⚡ Speed Match
-          </button>
-          <button onclick="switchTab('flashcards')" id="tabBtn-flashcards" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition cursor-pointer">
-            🗂️ Flashcards
-          </button>
-          <button onclick="switchTab('booklet')" id="tabBtn-booklet" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition cursor-pointer">
-            ✍️ Booklet & Stroke Pad
-          </button>
-          <button onclick="switchTab('leaderboard')" id="tabBtn-leaderboard" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition cursor-pointer">
-            🏆 Class Leaderboard
-          </button>
-        </nav>
-
-        <!-- Chapter / Book Scope Filter -->
-        <div class="flex items-center gap-2">
-          <label for="scopeFilterSelect" class="text-xs font-bold text-stone-500">Study Set:</label>
-          <select id="scopeFilterSelect" onchange="handleScopeChange()" class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-sumi focus:outline-none focus:ring-2 focus:ring-indigoJp">
-            <option value="ALL">All Kanji (1–105)</option>
-            <option value="NEEDS_PRACTICE">★ Needs Practice</option>
-            <option value="iiTomo 1">iiTomo 1 (1–27)</option>
-            <option value="iiTomo 2">iiTomo 2 All (28–48)</option>
-            <option value="iiTomo 2 - Ch 1">iiTomo 2 - Ch 1 (28–32)</option>
-            <option value="iiTomo 2 - Ch 2">iiTomo 2 - Ch 2 (33–37)</option>
-            <option value="iiTomo 2 - Ch 3">iiTomo 2 - Ch 3 (38–40)</option>
-            <option value="iiTomo 2 - Ch 4">iiTomo 2 - Ch 4 (41–44)</option>
-            <option value="iiTomo 2 - Ch 5">iiTomo 2 - Ch 5 (45–48)</option>
-            <option value="iiTomo 3/4">iiTomo 3/4 All (49–92)</option>
-            <option value="iiTomo 3/4 - Ch 1">iiTomo 3/4 - Ch 1 (49–52)</option>
-            <option value="iiTomo 3/4 - Ch 2">iiTomo 3/4 - Ch 2 (53–56)</option>
-            <option value="iiTomo 3/4 - Ch 3">iiTomo 3/4 - Ch 3 (57–59)</option>
-            <option value="iiTomo 3/4 - Ch 4">iiTomo 3/4 - Ch 4 (60–63)</option>
-            <option value="iiTomo 3/4 - Ch 5">iiTomo 3/4 - Ch 5 (64–66)</option>
-            <option value="iiTomo 3/4 - Ch 6">iiTomo 3/4 - Ch 6 (67–71)</option>
-            <option value="iiTomo 3/4 - Ch 7">iiTomo 3/4 - Ch 7 (72–77)</option>
-            <option value="iiTomo 3/4 - Ch 8">iiTomo 3/4 - Ch 8 (78–83)</option>
-            <option value="iiTomo 3/4 - Ch 9">iiTomo 3/4 - Ch 9 (84–88)</option>
-            <option value="iiTomo 3/4 - Ch 10">iiTomo 3/4 - Ch 10 (89–92)</option>
-            <option value="Extra Kanji">Extra Kanji (93–105)</option>
-          </select>
-          <span id="scopeCountBadge" class="px-2.5 py-1 rounded-lg bg-stone-200/80 text-stone-700 text-xs font-bold">105 kanji</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT WORKSPACE                                                -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- 1. KANJI QUIZ VIEW -->
-    <section id="view-quiz" class="space-y-5">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mr-1">Focus:</span>
-          <button onclick="setQuizTopic('mixed')" id="qTopic-mixed" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigoJp text-white cursor-pointer">Mixed</button>
-          <button onclick="setQuizTopic('reading')" id="qTopic-reading" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Readings</button>
-          <button onclick="setQuizTopic('vocab')" id="qTopic-vocab" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Booklet Words</button>
-          <button onclick="setQuizTopic('meaning')" id="qTopic-meaning" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Meanings</button>
-        </div>
-
-        <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
-          <span class="text-orange-600">🔥 Streak: <span id="quizStreakText">0</span></span>
-          <span class="text-stone-500">Answered: <span id="quizAnsweredText">0</span></span>
-          <button onclick="renderNextQuizQuestion()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">
-            Skip ↻
-          </button>
-        </div>
-      </div>
-
-      <!-- Quiz Prompt Card -->
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigoJp text-xs font-bold mb-4">
-          <span id="quizMetaLabel">#1 • iiTomo 1</span>
-        </div>
-        <p id="quizInstructionText" class="text-sm font-semibold text-stone-500 mb-3">
-          Select the correct reading for this Kanji:
-        </p>
-        <div id="quizPromptDisplay" class="font-jp text-6xl sm:text-7xl font-black text-sumi my-5 select-none">
-          日
-        </div>
-        <p id="quizSubHintText" class="text-xs text-stone-400 mb-6 min-h-[18px]"></p>
-
-        <!-- 4 Choices -->
-        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"></div>
-
-        <!-- Feedback Banner -->
-        <div id="quizFeedbackBox" class="hidden mt-6 p-4 rounded-2xl border text-left"></div>
-      </div>
-    </section>
-
-    <!-- 2. SPEED MATCH VIEW -->
-    <section id="view-match" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-sumi">⚡ Speed Match Challenge</h2>
-          <p class="text-xs text-stone-500">Tap a Kanji card and match it with its reading & meaning (+50 pts per clear, +25 pts under 25s).</p>
-        </div>
+  <!-- MAIN APPLICATION -->
+  <div id="appScreen" class="hidden flex-1 flex flex-col">
+    <!-- TOP HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="px-3.5 py-2 rounded-xl bg-stone-100 text-sm font-extrabold text-sumi">
-            ⏱️ <span id="matchTimerText">0.0</span>s
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-rose-600 text-white flex items-center justify-center jp font-black text-xl shadow">
+            漢
           </div>
-          <button onclick="startNewMatchRound()" class="px-4 py-2 rounded-xl bg-indigoJp hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
-            New Board ↻
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Year 10 Kanji Dojo</h1>
+              <span id="syncStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ☁️ Synced
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Logged in as <strong id="headerStudentName" class="text-slate-700">Student</strong> (<span id="headerStudentEmail"></span>)</p>
+          </div>
+        </div>
+
+        <!-- Stats + Logout -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
+            <div class="text-[10px] font-bold uppercase text-indigo-500">Points</div>
+            <div id="statScore" class="text-sm sm:text-base font-extrabold text-indigo-700">0</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-100 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-600">Streak</div>
+            <div id="statStreak" class="text-sm sm:text-base font-extrabold text-amber-700">0 🔥</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-600">Mastered</div>
+            <div id="statMastered" class="text-sm sm:text-base font-extrabold text-emerald-700">0/105</div>
+          </div>
+          <button onclick="logoutStudent()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold transition cursor-pointer">
+            Sign Out
           </button>
         </div>
       </div>
 
-      <div id="matchCompleteBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-3xl p-5 text-center">
-        <p id="matchCompleteMsg" class="text-base font-extrabold text-matcha mb-2"></p>
-        <button onclick="startNewMatchRound()" class="px-5 py-2.5 rounded-xl bg-matcha text-white text-xs font-bold hover:opacity-90 cursor-pointer">
-          Play Next Round →
-        </button>
+      <!-- BOOKLET FILTER BAR -->
+      <div class="bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="bookletFilters">
+            <span class="text-xs font-bold text-slate-500 mr-1">Set:</span>
+            <button onclick="setBookletFilter('ALL')" data-filter="ALL" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">All (105)</button>
+            <button onclick="setBookletFilter('iiTomo 1')" data-filter="iiTomo 1" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 1</button>
+            <button onclick="setBookletFilter('iiTomo 2')" data-filter="iiTomo 2" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 2</button>
+            <button onclick="setBookletFilter('iiTomo 3')" data-filter="iiTomo 3" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 3</button>
+            <button onclick="setBookletFilter('iiTomo 4')" data-filter="iiTomo 4" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 4</button>
+            <button onclick="setBookletFilter('Extra')" data-filter="Extra" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Extra</button>
+            <button onclick="setBookletFilter('FOCUS')" data-filter="FOCUS" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">🎯 Needs Practice (<span id="focusCount">0</span>)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-medium">
+            Active Pool: <strong id="activePoolCount" class="text-slate-800">105</strong> kanji
+          </div>
+        </div>
       </div>
 
-      <div id="matchCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
-    </section>
+      <!-- NAVIGATION TABS -->
+      <nav class="max-w-6xl mx-auto px-4 flex overflow-x-auto gap-1 pt-1">
+        <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
+          📝 Kanji Quiz
+        </button>
+        <button onclick="switchTab('speed')" id="nav-speed" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          ⚡ Speed Match
+        </button>
+        <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          🗂️ Flashcards
+        </button>
+        <button onclick="switchTab('booklet')" id="nav-booklet" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          ✍️ Booklet &amp; Stroke Pad
+        </button>
+        <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+          🏆 Class Leaderboard
+        </button>
+      </nav>
+    </header>
 
-    <!-- 3. FLASHCARDS VIEW -->
-    <section id="view-flashcards" class="hidden space-y-5">
-      <div class="max-w-2xl mx-auto space-y-4">
-        <div class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-stone-200">
-          <span id="flashcardCounterText" class="text-xs sm:text-sm font-extrabold text-stone-600">Card 1 of 105</span>
-          <div class="flex items-center gap-2">
-            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 cursor-pointer">
-              🔀 Shuffle
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+      <!-- TAB 1: KANJI QUIZ -->
+      <section id="tab-quiz" class="tab-panel max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Quiz Mode:</span>
+              <select id="quizModeSelect" onchange="nextQuizQuestion()" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 outline-none">
+                <option value="mixed">Mixed (Meaning &amp; Reading)</option>
+                <option value="meaning">Kanji → English Meaning</option>
+                <option value="reading">Kanji → Hiragana Reading</option>
+                <option value="reverse">Meaning → Choose Kanji</option>
+              </select>
+            </div>
+            <span id="quizBookletTag" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">iiTomo 1</span>
+          </div>
+
+          <div class="text-center py-6 bg-slate-50 rounded-2xl border border-slate-100 mb-6">
+            <p id="quizPromptLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">What is the meaning of this Kanji?</p>
+            <div id="quizPromptMain" class="jp text-6xl sm:text-7xl font-black text-slate-900 select-none">一</div>
+            <p id="quizPromptHint" class="text-xs text-slate-400 mt-2"></p>
+          </div>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl border text-sm font-medium"></div>
+
+          <div class="mt-6 flex items-center justify-between">
+            <button onclick="toggleCurrentQuizFocus()" id="quizFocusBtn" class="text-xs font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer">
+              ☆ Flag for Extra Practice
             </button>
-            <button onclick="toggleCurrentFlashcardPractice()" id="flashcardStarBtn" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer">
-              ☆ Needs Practice
+            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+              Next Question →
             </button>
           </div>
         </div>
+      </section>
 
-        <!-- 3D Flip Card -->
-        <div onclick="flipCurrentFlashcard()" class="perspective-1000 cursor-pointer select-none">
-          <div id="flashcardInner" class="relative w-full min-h-[340px] transition-transform duration-500 transform-style-3d">
+      <!-- TAB 2: SPEED MATCH -->
+      <section id="tab-speed" class="tab-panel hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">⚡ 60-Second Speed Match</h2>
+              <p class="text-xs text-slate-500">Tap a Kanji tile, then tap its matching English meaning (+15 pts per pair).</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm">
+                ⏱️ <span id="speedTimer">60</span>s
+              </div>
+              <button onclick="startSpeedMatch()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition cursor-pointer">
+                New Round
+              </button>
+            </div>
+          </div>
+
+          <div id="speedBoard" class="grid grid-cols-2 gap-4">
+            <div id="speedKanjiCol" class="space-y-2.5"></div>
+            <div id="speedMeaningCol" class="space-y-2.5"></div>
+          </div>
+
+          <div id="speedSummary" class="hidden mt-6 p-5 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+            <h3 class="text-lg font-extrabold text-indigo-900">Round Complete!</h3>
+            <p id="speedSummaryText" class="text-sm text-indigo-700 mt-1"></p>
+            <button onclick="startSpeedMatch()" class="mt-3 px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 cursor-pointer">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FLASHCARDS -->
+      <section id="tab-flashcards" class="tab-panel hidden max-w-xl mx-auto">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span id="flashcardCounter" class="text-xs font-bold text-slate-500">Card 1 of 105</span>
+          <button onclick="shuffleFlashcards()" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">🔀 Shuffle Deck</button>
+        </div>
+
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+          <div id="flashcardInner" class="flashcard-inner relative w-full h-80 transform-style-3d">
             <!-- Front -->
-            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-stone-200 shadow-md p-8 flex flex-col items-center justify-center text-center">
-              <span id="fcFrontBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigoJp text-xs font-bold mb-4">#1 • iiTomo 1</span>
-              <div id="fcFrontKanji" class="font-jp text-8xl sm:text-9xl font-black text-sumi my-4">日</div>
-              <p class="text-xs text-stone-400 mt-4">Tap card or press Space to flip</p>
+            <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-md border border-slate-200 p-6 flex flex-col items-center justify-center">
+              <span id="fcBookletFront" class="absolute top-5 left-5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">iiTomo 1</span>
+              <span class="absolute top-5 right-5 text-xs font-semibold text-slate-400">Tap to flip ↻</span>
+              <div id="fcKanji" class="jp text-8xl font-black text-slate-900">一</div>
+              <p class="text-xs text-slate-400 mt-4">Click card to reveal reading &amp; meaning</p>
             </div>
 
             <!-- Back -->
-            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-3xl border-2 border-indigoJp/30 shadow-md p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
-                  <div class="flex items-center gap-3">
-                    <span id="fcBackKanji" class="font-jp text-4xl font-black text-indigoJp">日</span>
-                    <div>
-                      <p id="fcBackMeaning" class="text-base font-extrabold text-sumi">Sun, Day</p>
-                      <p id="fcBackReadings" class="font-jp text-xs font-bold text-vermilion">にち / び / ひ / か</p>
-                    </div>
-                  </div>
-                  <span id="fcBackUnit" class="text-xs font-bold text-stone-400">iiTomo 1</span>
-                </div>
-                <p class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Booklet Example Vocabulary</p>
-                <div id="fcBackExamples" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-3xl shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <div id="fcKanjiBack" class="jp text-4xl font-black text-indigo-300 mb-2">一</div>
+              <div id="fcMeaning" class="text-2xl font-extrabold mb-2">One</div>
+              <div class="space-y-1 text-sm">
+                <p><span class="text-indigo-300 font-bold">Reading:</span> <span id="fcReading" class="jp font-bold">いち / ひと(つ)</span></p>
+                <p><span class="text-indigo-300 font-bold">Example:</span> <span id="fcExample" class="jp">一月 (いちがつ) — January</span></p>
               </div>
-              <p class="text-center text-xs text-stone-400 pt-2">Tap card to flip back</p>
             </div>
           </div>
         </div>
 
-        <!-- Navigation Controls -->
-        <div class="flex items-center justify-between gap-3">
-          <button onclick="stepFlashcard(-1)" class="flex-1 py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 font-bold text-sm text-sumi transition cursor-pointer">
+        <div class="mt-5 grid grid-cols-3 gap-3">
+          <button onclick="prevFlashcard()" class="py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer">
             ← Previous
           </button>
-          <button onclick="flipCurrentFlashcard()" class="px-6 py-3 rounded-2xl bg-indigoJp hover:bg-indigo-800 text-white font-bold text-sm transition cursor-pointer">
-            Flip Card
+          <button onclick="markFlashcardMastered()" id="fcMasterBtn" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow cursor-pointer">
+            ✓ Mark R &amp; W Done
           </button>
-          <button onclick="stepFlashcard(1)" class="flex-1 py-3 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 font-bold text-sm text-sumi transition cursor-pointer">
+          <button onclick="nextFlashcard()" class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow cursor-pointer">
             Next →
           </button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. BOOKLET & CANVAS STROKE PAD VIEW -->
-    <section id="view-booklet" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left 7 Cols: Searchable Booklet Checklist -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- TAB 4: BOOKLET CHECKLIST & STROKE PRACTICE PAD -->
+      <section id="tab-booklet" class="tab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Stroke Pad -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sticky top-36">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Interactive Stroke Pad</span>
+                  <h3 id="padKanjiTitle" class="text-lg font-extrabold text-slate-900">一 — One</h3>
+                </div>
+                <span id="padReading" class="jp text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">いち</span>
+              </div>
+
+              <div class="relative w-full aspect-square max-w-[280px] mx-auto rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden touch-none">
+                <!-- Watermark guide character -->
+                <div id="padWatermark" class="jp absolute inset-0 flex items-center justify-center text-[190px] font-black text-slate-200/80 select-none pointer-events-none">
+                  一
+                </div>
+                <!-- Crosshair lines -->
+                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-rose-200 pointer-events-none"></div>
+                <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-rose-200 pointer-events-none"></div>
+                <canvas id="strokeCanvas" width="280" height="280" class="relative z-10 w-full h-full cursor-crosshair"></canvas>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <button onclick="togglePadGuide()" id="padGuideBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                  👁️ Hide Guide
+                </button>
+                <button onclick="clearStrokeCanvas()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                  🗑️ Clear Pad
+                </button>
+                <button onclick="awardStrokePractice()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow cursor-pointer">
+                  ✓ Done (+5 pts)
+                </button>
+              </div>
+              <p id="padExample" class="mt-3 text-xs text-slate-500 text-center jp">Example: 一月 (いちがつ) — January</p>
+            </div>
+          </div>
+
+          <!-- Right: 105 Kanji Booklet Table -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-extrabold text-slate-900 text-base">iiTomo 105 Kanji Mastery Checklist</h2>
+                  <p class="text-xs text-slate-500">Tick <strong>R</strong> (Reading) &amp; <strong>W</strong> (Writing). Click any kanji to trace it on the pad.</p>
+                </div>
+                <input id="bookletSearch" oninput="renderBookletList()" type="text" placeholder="Search kanji, meaning, reading..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
+              <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 z-10 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="py-2.5 px-3">Kanji</th>
+                      <th class="py-2.5 px-3">Reading &amp; Meaning</th>
+                      <th class="py-2.5 px-2 text-center">Set</th>
+                      <th class="py-2.5 px-2 text-center">R</th>
+                      <th class="py-2.5 px-2 text-center">W</th>
+                      <th class="py-2.5 px-2 text-center">Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookletTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CLASS LEADERBOARD -->
+      <section id="tab-leaderboard" class="tab-panel hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-6 bg-gradient-to-r from-indigo-900 to-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg font-extrabold text-sumi">📖 Junior Kanji Booklet Checklist</h2>
-              <p class="text-xs text-stone-500">Check off <strong>R</strong> (Reading) & <strong>W</strong> (Writing) for +5 pts each, or tap any row to practice writing.</p>
+              <h2 class="text-xl font-extrabold">🏆 Year 10 Live Class Leaderboard</h2>
+              <p class="text-xs text-indigo-200 mt-0.5">Synced live via Firebase (<code class="text-amber-300">kanji-website-97ce6</code>) across all student devices.</p>
             </div>
-            <input id="bookletSearchInput" oninput="renderBookletList()" type="text" placeholder="Search kanji, hiragana, English..." class="w-full sm:w-60 px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigoJp" />
-          </div>
-
-          <div id="bookletKanjiList" class="space-y-2.5 max-h-[620px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- Right 5 Cols: Interactive Stroke Practice Pad -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-xs lg:sticky lg:top-28 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <span id="padKanjiMeta" class="text-xs font-bold text-indigoJp">#1 • iiTomo 1</span>
-              <h3 id="padKanjiTitle" class="text-lg font-extrabold text-sumi">Practice: 日 (Sun, Day)</h3>
-            </div>
-            <button onclick="togglePadGuide()" id="padGuideToggleBtn" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigoJp text-xs font-bold cursor-pointer">
-              Guide: ON
-            </button>
-          </div>
-
-          <!-- Canvas Wrapper -->
-          <div class="relative w-full aspect-square max-w-[300px] mx-auto rounded-2xl border-2 border-stone-300 bg-white kanji-grid-bg overflow-hidden touch-none">
-            <div id="padTraceGhost" class="absolute inset-0 flex items-center justify-center font-jp text-[190px] font-bold text-stone-200 pointer-events-none select-none">
-              日
-            </div>
-            <canvas id="strokePracticeCanvas" class="relative z-10 w-full h-full cursor-crosshair block"></canvas>
-          </div>
-
-          <div class="flex items-center justify-center gap-2.5">
-            <button onclick="clearStrokeCanvas()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">
-              🧹 Clear Pad
-            </button>
-            <button onclick="markPadKanjiWritten()" class="px-4 py-2 rounded-xl bg-matcha hover:opacity-90 text-white text-xs font-bold cursor-pointer">
-              ✓ Mark Written (+5 pts)
-            </button>
-          </div>
-
-          <div id="padExamplesBox" class="pt-3 border-t border-stone-100 space-y-1.5 text-xs"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CLASS LEADERBOARD VIEW -->
-    <section id="view-leaderboard" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-xs grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-        <!-- Left: Student Account Summary -->
-        <div class="space-y-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigoJp text-xs font-bold">
-            🏆 CLASS RANKINGS & PROGRESS
-          </span>
-          <h2 class="text-xl font-black text-sumi" id="lbStudentHeading">Welcome, Student</h2>
-          <p class="text-xs text-stone-500">Your account, score, and R/W checkboxes save automatically on this browser. Share your Student Code to add your score to the class leaderboard!</p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200">
-              <p class="text-[11px] font-bold text-amber-700 uppercase">Total Score</p>
-              <p class="text-lg font-black text-amber-900"><span id="lbMyScore">0</span> pts</p>
-            </div>
-            <div class="px-4 py-2.5 rounded-2xl bg-indigo-50 border border-indigo-200">
-              <p class="text-[11px] font-bold text-indigoJp uppercase">Kanji Mastered</p>
-              <p class="text-lg font-black text-indigo-950"><span id="lbMyMastered">0</span> / 105</p>
-            </div>
-            <div class="px-4 py-2.5 rounded-2xl bg-orange-50 border border-orange-200">
-              <p class="text-[11px] font-bold text-orange-700 uppercase">Best Streak</p>
-              <p class="text-lg font-black text-orange-950"><span id="lbMyStreak">0</span></p>
+            <div class="flex items-center gap-2">
+              <button onclick="refreshLeaderboardNow()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer">
+                ↻ Refresh
+              </button>
+              <button onclick="exportLeaderboardCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                ⬇ Export CSV
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- Right: Share Student Score Code & Import Classmates / Roster -->
-        <div class="space-y-3 lg:border-l lg:border-stone-100 lg:pl-6">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-sumi">Class Score Sharing & Sync</h3>
-            <span id="storageBackendBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-matcha border border-emerald-200 text-[11px] font-bold">
-              ● Permanent Storage Ready
-            </span>
+          <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <span id="lbCloudInfo">Connected to Firebase Cloud Firestore</span>
+            <span id="lbLastUpdated">Updated just now</span>
           </div>
-          <p class="text-xs text-stone-500 leading-relaxed">
-            Copy your <strong>Student Code</strong> to post in Google Classroom/Teams or switch computers, or paste a classmate's code below to compare scores on the leaderboard.
-          </p>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="copyStudentResumeKey()" id="copyResumeKeyBtn" class="px-3.5 py-2 rounded-xl bg-indigoJp hover:bg-indigo-800 text-white font-bold text-xs transition cursor-pointer">
-              📋 Copy My Student Code
-            </button>
-            <button type="button" onclick="exportLeaderboardCSV()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition cursor-pointer">
-              📥 Export Class CSV
-            </button>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Rank</th>
+                  <th class="py-3 px-4">Student</th>
+                  <th class="py-3 px-4 text-right">Points</th>
+                  <th class="py-3 px-4 text-center">Best Streak</th>
+                  <th class="py-3 px-4 text-center">Kanji Mastered</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
           </div>
-          <div class="pt-1 flex items-center gap-2">
-            <input id="pasteResumeKeyInput" type="text" placeholder="Paste Student Code (KD1:...) to add classmate or restore" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigoJp" />
-            <button type="button" onclick="importStudentResumeKey()" class="px-4 py-2 rounded-xl bg-sumi hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
-              Add / Restore
-            </button>
-          </div>
-          <p id="importStatusFeedback" class="text-xs font-semibold text-matcha hidden"></p>
         </div>
-      </div>
+      </section>
 
-      <!-- Leaderboard Table -->
-      <div class="bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
-        <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
-          <h3 class="font-extrabold text-sumi text-base">Classmates Leaderboard</h3>
-          <span id="lbParticipantCount" class="text-xs font-bold text-stone-400">1 student</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-stone-50 text-[11px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-200">
-                <th class="py-3.5 px-5">Rank</th>
-                <th class="py-3.5 px-5">Student</th>
-                <th class="py-3.5 px-5 text-right">Score</th>
-                <th class="py-3.5 px-5 text-right">Mastered</th>
-                <th class="py-3.5 px-5 text-right">Best Streak</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboardTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    </main>
+  </div>
 
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & GITHUB PAGES PERMANENT STORAGE ENGINE             -->
-  <!-- ===================================================================== -->
+  <!-- FIREBASE SDK + APP LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      setPersistence,
-      browserLocalPersistence
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
       getDoc,
-      getDocs,
       setDoc,
       collection,
-      onSnapshot
+      onSnapshot,
+      enableIndexedDbPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // OPTIONAL: PASTE YOUR OWN FIREBASE CONFIG HERE FOR LIVE MULTI-DEVICE SYNC
-    // Leave as null for zero-setup permanent GitHub Pages browser storage!
+    // CONNECTED FIREBASE CONFIGURATION (kanji-website-97ce6)
     // =========================================================================
-    const CUSTOM_FIREBASE_CONFIG = null;
-    /* Example:
-    const CUSTOM_FIREBASE_CONFIG = {
-      apiKey: "AIzaSy...",
-      authDomain: "your-project.firebaseapp.com",
-      projectId: "your-project",
-      storageBucket: "your-project.appspot.com",
-      messagingSenderId: "123456789",
-      appId: "1:123456789:web:abcdef"
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGBVYoofw5XjPogFJukhAa5_SqbA6tPHY",
+      authDomain: "kanji-website-97ce6.firebaseapp.com",
+      projectId: "kanji-website-97ce6",
+      storageBucket: "kanji-website-97ce6.firebasestorage.app",
+      messagingSenderId: "270418666398",
+      appId: "1:270418666398:web:e2a2b6e62790c00c08ec8f",
+      measurementId: "G-DCXRK1L8F6"
     };
-    */
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Enable offline browser persistence so scores never vanish on flaky Wi-Fi
+    enableIndexedDbPersistence(db).catch(() => {});
 
     // =========================================================================
-    // COMPLETE 105 KANJI DATASET FROM YEAR 10 JUNIOR KANJI BOOKLET
+    // COMPLETE 105 KANJI DATASET (iiTomo 1–4 & Extra)
     // =========================================================================
     const KANJI_DATA = [
-      { id: 1, kanji: "日", unit: "iiTomo 1", book: "iiTomo 1", readings: ["にち", "び", "ひ", "か"], meaning: "Sun, Day", examples: [{ w: "日本", r: "にほん", m: "Japan" }, { w: "日曜日", r: "にちようび", m: "Sunday" }, { w: "毎日", r: "まいにち", m: "Every day" }, { w: "十一日", r: "じゅういちにち", m: "11th day" }, { w: "三日", r: "みっか", m: "3rd day" }] },
-      { id: 2, kanji: "本", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ほん", "ぼん", "ぽん"], meaning: "Book, Origin", examples: [{ w: "日本", r: "にほん", m: "Japan" }, { w: "本", r: "ほん", m: "Book" }, { w: "五本", r: "ごほん", m: "5 long objects" }, { w: "三本", r: "さんぼん", m: "3 long objects" }, { w: "一本", r: "いっぽん", m: "1 long object" }] },
-      { id: 3, kanji: "語", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ご"], meaning: "Language, Word", examples: [{ w: "日本語", r: "にほんご", m: "Japanese language" }, { w: "英語", r: "えいご", m: "English language" }, { w: "フランス語", r: "ふらんすご", m: "French language" }] },
-      { id: 4, kanji: "人", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ひと", "じん", "にん", "り"], meaning: "Person", examples: [{ w: "人", r: "ひと", m: "Person" }, { w: "日本人", r: "にほんじん", m: "Japanese person" }, { w: "四人", r: "よにん", m: "4 people" }, { w: "一人", r: "ひとり", m: "1 person" }, { w: "二人", r: "ふたり", m: "2 people" }] },
-      { id: 5, kanji: "円", unit: "iiTomo 1", book: "iiTomo 1", readings: ["えん"], meaning: "Yen, Circle", examples: [{ w: "十円", r: "じゅうえん", m: "10 yen" }, { w: "百円", r: "ひゃくえん", m: "100 yen" }] },
-      { id: 6, kanji: "一", unit: "iiTomo 1", book: "iiTomo 1", readings: ["いち", "いっ", "ひと"], meaning: "One", examples: [{ w: "一", r: "いち", m: "1" }, { w: "一月", r: "いちがつ", m: "January" }, { w: "一才", r: "いっさい", m: "1 year old" }, { w: "一つ", r: "ひとつ", m: "1 thing" }, { w: "一人", r: "ひとり", m: "1 person" }] },
-      { id: 7, kanji: "二", unit: "iiTomo 1", book: "iiTomo 1", readings: ["に", "ふた", "ふつ"], meaning: "Two", examples: [{ w: "二", r: "に", m: "2" }, { w: "二月", r: "にがつ", m: "February" }, { w: "二つ", r: "ふたつ", m: "2 things" }, { w: "二人", r: "ふたり", m: "2 people" }, { w: "二日", r: "ふつか", m: "2nd day" }] },
-      { id: 8, kanji: "三", unit: "iiTomo 1", book: "iiTomo 1", readings: ["さん", "みっ"], meaning: "Three", examples: [{ w: "三", r: "さん", m: "3" }, { w: "三月", r: "さんがつ", m: "March" }, { w: "三つ", r: "みっつ", m: "3 things" }, { w: "三日", r: "みっか", m: "3rd day" }] },
-      { id: 9, kanji: "四", unit: "iiTomo 1", book: "iiTomo 1", readings: ["し", "よん", "よ", "よっ"], meaning: "Four", examples: [{ w: "四月", r: "しがつ", m: "April" }, { w: "四才", r: "よんさい", m: "4 years old" }, { w: "四時", r: "よじ", m: "4 o'clock" }, { w: "四つ", r: "よっつ", m: "4 things" }, { w: "四日", r: "よっか", m: "4th day" }] },
-      { id: 10, kanji: "五", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ご", "いつ"], meaning: "Five", examples: [{ w: "五月", r: "ごがつ", m: "May" }, { w: "五人", r: "ごにん", m: "5 people" }, { w: "五時", r: "ごじ", m: "5 o'clock" }, { w: "五つ", r: "いつつ", m: "5 things" }, { w: "五日", r: "いつか", m: "5th day" }] },
-      { id: 11, kanji: "六", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ろく", "ろっ", "むっ", "むい"], meaning: "Six", examples: [{ w: "六月", r: "ろくがつ", m: "June" }, { w: "六時", r: "ろくじ", m: "6 o'clock" }, { w: "六つ", r: "むっつ", m: "6 things" }, { w: "六日", r: "むいか", m: "6th day" }] },
-      { id: 12, kanji: "七", unit: "iiTomo 1", book: "iiTomo 1", readings: ["しち", "なな", "なの"], meaning: "Seven", examples: [{ w: "七時", r: "しちじ", m: "7 o'clock" }, { w: "七人", r: "しちにん", m: "7 people" }, { w: "七月", r: "しちがつ", m: "July" }, { w: "七つ", r: "ななつ", m: "7 things" }, { w: "七日", r: "なのか", m: "7th day" }] },
-      { id: 13, kanji: "八", unit: "iiTomo 1", book: "iiTomo 1", readings: ["はち", "はっ", "やっ", "よう"], meaning: "Eight", examples: [{ w: "八月", r: "はちがつ", m: "August" }, { w: "八才", r: "はっさい", m: "8 years old" }, { w: "八つ", r: "やっつ", m: "8 things" }, { w: "八日", r: "ようか", m: "8th day" }] },
-      { id: 14, kanji: "九", unit: "iiTomo 1", book: "iiTomo 1", readings: ["きゅう", "く", "ここの"], meaning: "Nine", examples: [{ w: "九人", r: "きゅうにん", m: "9 people" }, { w: "九月", r: "くがつ", m: "September" }, { w: "九時", r: "くじ", m: "9 o'clock" }, { w: "九つ", r: "ここのつ", m: "9 things" }, { w: "九日", r: "ここのか", m: "9th day" }] },
-      { id: 15, kanji: "十", unit: "iiTomo 1", book: "iiTomo 1", readings: ["じゅう", "じゅっ", "とお"], meaning: "Ten", examples: [{ w: "十人", r: "じゅうにん", m: "10 people" }, { w: "十月", r: "じゅうがつ", m: "October" }, { w: "十才", r: "じゅっさい", m: "10 years old" }, { w: "十", r: "とお", m: "10 things" }, { w: "十日", r: "とおか", m: "10th day" }] },
-      { id: 16, kanji: "父", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ちち", "とう"], meaning: "Father", examples: [{ w: "父", r: "ちち", m: "My father" }, { w: "お父さん", r: "おとうさん", m: "Father (polite)" }] },
-      { id: 17, kanji: "母", unit: "iiTomo 1", book: "iiTomo 1", readings: ["はは", "かあ"], meaning: "Mother", examples: [{ w: "母", r: "はは", m: "My mother" }, { w: "お母さん", r: "おかあさん", m: "Mother (polite)" }] },
-      { id: 18, kanji: "何", unit: "iiTomo 1", book: "iiTomo 1", readings: ["なに", "なん"], meaning: "What", examples: [{ w: "何", r: "なに", m: "What?" }, { w: "何才", r: "なんさい", m: "How old?" }, { w: "何人", r: "なんにん", m: "How many people?" }, { w: "何曜日", r: "なんようび", m: "What day of the week?" }] },
-      { id: 19, kanji: "大", unit: "iiTomo 1", book: "iiTomo 1", readings: ["おお", "たい", "だい"], meaning: "Big, Great", examples: [{ w: "大きい", r: "おおきい", m: "Big" }, { w: "大学", r: "だいがく", m: "University" }, { w: "大好き", r: "だいすき", m: "Love" }, { w: "大へん", r: "たいへん", m: "Hard, very" }] },
-      { id: 20, kanji: "小", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ちい", "しょう"], meaning: "Small, Little", examples: [{ w: "小さい", r: "ちいさい", m: "Small" }, { w: "小学校", r: "しょうがっこう", m: "Primary school" }, { w: "小学生", r: "しょうがくせい", m: "Primary school student" }] },
-      { id: 21, kanji: "月", unit: "iiTomo 1", book: "iiTomo 1", readings: ["つき", "がつ", "げつ"], meaning: "Moon, Month", examples: [{ w: "月", r: "つき", m: "Moon" }, { w: "十一月", r: "じゅういちがつ", m: "November" }, { w: "今月", r: "こんげつ", m: "This month" }, { w: "月曜日", r: "げつようび", m: "Monday" }] },
-      { id: 22, kanji: "火", unit: "iiTomo 1", book: "iiTomo 1", readings: ["か", "び"], meaning: "Fire, Tuesday", examples: [{ w: "火曜日", r: "かようび", m: "Tuesday" }, { w: "火事", r: "かじ", m: "Fire" }, { w: "花火", r: "はなび", m: "Fireworks" }] },
-      { id: 23, kanji: "水", unit: "iiTomo 1", book: "iiTomo 1", readings: ["みず", "すい"], meaning: "Water, Wednesday", examples: [{ w: "水", r: "みず", m: "Water" }, { w: "水曜日", r: "すいようび", m: "Wednesday" }, { w: "水えい", r: "すいえい", m: "Swimming" }] },
-      { id: 24, kanji: "木", unit: "iiTomo 1", book: "iiTomo 1", readings: ["き", "もく", "もっ"], meaning: "Tree, Wood, Thursday", examples: [{ w: "木", r: "き", m: "Tree" }, { w: "木曜日", r: "もくようび", m: "Thursday" }, { w: "木工", r: "もっこう", m: "Woodwork" }] },
-      { id: 25, kanji: "金", unit: "iiTomo 1", book: "iiTomo 1", readings: ["かね", "きん"], meaning: "Gold, Money, Friday", examples: [{ w: "お金", r: "おかね", m: "Money" }, { w: "金曜日", r: "きんようび", m: "Friday" }, { w: "金ぎょ", r: "きんぎょ", m: "Goldfish" }] },
-      { id: 26, kanji: "土", unit: "iiTomo 1", book: "iiTomo 1", readings: ["ど"], meaning: "Soil, Saturday", examples: [{ w: "土曜日", r: "どようび", m: "Saturday" }] },
-      { id: 27, kanji: "好", unit: "iiTomo 1", book: "iiTomo 1", readings: ["す"], meaning: "Like", examples: [{ w: "好き", r: "すき", m: "Like" }, { w: "大好き", r: "だいすき", m: "Love" }] },
-      { id: 28, kanji: "時", unit: "iiTomo 2 - Ch 1", book: "iiTomo 2", readings: ["とき", "と", "じ"], meaning: "Time, O'clock", examples: [{ w: "時々", r: "ときどき", m: "Sometimes" }, { w: "時けい", r: "とけい", m: "Clock, watch" }, { w: "何時", r: "なんじ", m: "What time?" }, { w: "一時間", r: "いちじかん", m: "1 hour" }] },
-      { id: 29, kanji: "半", unit: "iiTomo 2 - Ch 1", book: "iiTomo 2", readings: ["はん"], meaning: "Half", examples: [{ w: "一時半", r: "いちじはん", m: "Half past 1" }, { w: "半分", r: "はんぶん", m: "Half (of an amount)" }, { w: "半年", r: "はんとし", m: "Half a year" }] },
-      { id: 30, kanji: "分", unit: "iiTomo 2 - Ch 1", book: "iiTomo 2", readings: ["わ", "ふん", "ぶん", "ぷん"], meaning: "Minute, Part, Understand", examples: [{ w: "分かります", r: "わかります", m: "To understand" }, { w: "二十五分", r: "にじゅうごふん", m: "25 minutes" }, { w: "半分", r: "はんぶん", m: "Half" }, { w: "十分", r: "じゅっぷん", m: "10 minutes" }] },
-      { id: 31, kanji: "学", unit: "iiTomo 2 - Ch 1", book: "iiTomo 2", readings: ["がく", "がっ"], meaning: "Study, Learning", examples: [{ w: "学生", r: "がくせい", m: "Student" }, { w: "大学", r: "だいがく", m: "University" }, { w: "学校", r: "がっこう", m: "School" }, { w: "中学校", r: "ちゅうがっこう", m: "Middle school" }] },
-      { id: 32, kanji: "校", unit: "iiTomo 2 - Ch 1", book: "iiTomo 2", readings: ["こう"], meaning: "School", examples: [{ w: "学校", r: "がっこう", m: "School" }, { w: "高校", r: "こうこう", m: "High school" }, { w: "高校生", r: "こうこうせい", m: "High school student" }] },
-      { id: 33, kanji: "先", unit: "iiTomo 2 - Ch 2", book: "iiTomo 2", readings: ["せん"], meaning: "Previous, Ahead", examples: [{ w: "先生", r: "せんせい", m: "Teacher" }, { w: "先週", r: "せんしゅう", m: "Last week" }, { w: "先月", r: "せんげつ", m: "Last month" }, { w: "先ぱい", r: "せんぱい", m: "Senior student" }] },
-      { id: 34, kanji: "生", unit: "iiTomo 2 - Ch 2", book: "iiTomo 2", readings: ["う", "せい", "じょう"], meaning: "Life, Birth, Student", examples: [{ w: "生まれます", r: "うまれます", m: "To be born" }, { w: "学生", r: "がくせい", m: "Student" }, { w: "たん生日", r: "たんじょうび", m: "Birthday" }] },
-      { id: 35, kanji: "中", unit: "iiTomo 2 - Ch 2", book: "iiTomo 2", readings: ["なか", "ちゅう"], meaning: "Inside, Middle", examples: [{ w: "中", r: "なか", m: "Inside, middle" }, { w: "中学校", r: "ちゅうがっこう", m: "Middle school" }, { w: "中国", r: "ちゅうごく", m: "China" }] },
-      { id: 36, kanji: "高", unit: "iiTomo 2 - Ch 2", book: "iiTomo 2", readings: ["たか", "こう"], meaning: "Tall, High, Expensive", examples: [{ w: "高い", r: "たかい", m: "Tall, expensive" }, { w: "高校", r: "こうこう", m: "High school" }] },
-      { id: 37, kanji: "年", unit: "iiTomo 2 - Ch 2", book: "iiTomo 2", readings: ["とし", "ねん"], meaning: "Year", examples: [{ w: "今年", r: "ことし", m: "This year" }, { w: "毎年", r: "まいとし", m: "Every year" }, { w: "一年", r: "いちねん", m: "One year" }, { w: "来年", r: "らいねん", m: "Next year" }] },
-      { id: 38, kanji: "行", unit: "iiTomo 2 - Ch 3", book: "iiTomo 2", readings: ["い", "こう"], meaning: "Go", examples: [{ w: "行きます", r: "いきます", m: "To go" }, { w: "りょ行", r: "りょこう", m: "Travel, holiday" }] },
-      { id: 39, kanji: "見", unit: "iiTomo 2 - Ch 3", book: "iiTomo 2", readings: ["み", "けん"], meaning: "See, Look, Watch", examples: [{ w: "見ます", r: "みます", m: "To see, watch" }, { w: "見えます", r: "みえます", m: "To be visible" }, { w: "見ぶつ", r: "けんぶつ", m: "Sightseeing" }] },
-      { id: 40, kanji: "食", unit: "iiTomo 2 - Ch 3", book: "iiTomo 2", readings: ["た", "しょく"], meaning: "Eat, Food", examples: [{ w: "食べます", r: "たべます", m: "To eat" }, { w: "食べもの", r: "たべもの", m: "Food" }, { w: "食事", r: "しょくじ", m: "Meal" }] },
-      { id: 41, kanji: "買", unit: "iiTomo 2 - Ch 4", book: "iiTomo 2", readings: ["か"], meaning: "Buy", examples: [{ w: "買います", r: "かいます", m: "To buy" }, { w: "買いもの", r: "かいもの", m: "Shopping" }] },
-      { id: 42, kanji: "休", unit: "iiTomo 2 - Ch 4", book: "iiTomo 2", readings: ["やす", "きゅう"], meaning: "Rest, Holiday", examples: [{ w: "休みます", r: "やすみます", m: "To rest" }, { w: "休み", r: "やすみ", m: "Holiday, break" }, { w: "ひる休み", r: "ひるやすみ", m: "Lunch break" }] },
-      { id: 43, kanji: "川", unit: "iiTomo 2 - Ch 4", book: "iiTomo 2", readings: ["かわ"], meaning: "River", examples: [{ w: "川", r: "かわ", m: "River" }] },
-      { id: 44, kanji: "山", unit: "iiTomo 2 - Ch 4", book: "iiTomo 2", readings: ["やま", "さん"], meaning: "Mountain", examples: [{ w: "山", r: "やま", m: "Mountain" }, { w: "富士山", r: "ふじさん", m: "Mt Fuji" }] },
-      { id: 45, kanji: "目", unit: "iiTomo 2 - Ch 5", book: "iiTomo 2", readings: ["め", "もく"], meaning: "Eye, Ordinal", examples: [{ w: "目", r: "め", m: "Eye(s)" }, { w: "目がね", r: "めがね", m: "Glasses" }, { w: "三時間目", r: "さんじかんめ", m: "Period 3" }] },
-      { id: 46, kanji: "口", unit: "iiTomo 2 - Ch 5", book: "iiTomo 2", readings: ["くち", "こう"], meaning: "Mouth", examples: [{ w: "口", r: "くち", m: "Mouth" }, { w: "人口", r: "じんこう", m: "Population" }] },
-      { id: 47, kanji: "耳", unit: "iiTomo 2 - Ch 5", book: "iiTomo 2", readings: ["みみ"], meaning: "Ear", examples: [{ w: "耳", r: "みみ", m: "Ear(s)" }, { w: "左耳", r: "ひだりみみ", m: "Left ear" }] },
-      { id: 48, kanji: "手", unit: "iiTomo 2 - Ch 5", book: "iiTomo 2", readings: ["て", "ず", "た", "しゅ"], meaning: "Hand", examples: [{ w: "手", r: "て", m: "Hand" }, { w: "右手", r: "みぎて", m: "Right hand" }, { w: "お手あらい", r: "おてあらい", m: "Bathroom" }, { w: "上手", r: "じょうず", m: "Good at" }, { w: "下手", r: "へた", m: "Bad at" }] },
-      { id: 49, kanji: "私", unit: "iiTomo 3/4 - Ch 1", book: "iiTomo 3/4", readings: ["わたし", "し"], meaning: "I, Me, Private", examples: [{ w: "私", r: "わたし", m: "I, me" }, { w: "私の", r: "わたしの", m: "My" }, { w: "私りつ", r: "しりつ", m: "Private (school)" }] },
-      { id: 50, kanji: "才", unit: "iiTomo 3/4 - Ch 1", book: "iiTomo 3/4", readings: ["さい"], meaning: "Years old", examples: [{ w: "一才", r: "いっさい", m: "1 year old" }, { w: "五才", r: "ごさい", m: "5 years old" }] },
-      { id: 51, kanji: "子", unit: "iiTomo 3/4 - Ch 1", book: "iiTomo 3/4", readings: ["こ"], meaning: "Child", examples: [{ w: "子ども", r: "こども", m: "Child, children" }] },
-      { id: 52, kanji: "友", unit: "iiTomo 3/4 - Ch 1", book: "iiTomo 3/4", readings: ["とも"], meaning: "Friend", examples: [{ w: "友だち", r: "ともだち", m: "Friend, friends" }] },
-      { id: 53, kanji: "英", unit: "iiTomo 3/4 - Ch 2", book: "iiTomo 3/4", readings: ["えい"], meaning: "English, Britain", examples: [{ w: "英語", r: "えいご", m: "English" }, { w: "英会話", r: "えいかいわ", m: "English conversation" }] },
-      { id: 54, kanji: "国", unit: "iiTomo 3/4 - Ch 2", book: "iiTomo 3/4", readings: ["くに", "こく", "ごく"], meaning: "Country", examples: [{ w: "国", r: "くに", m: "Country" }, { w: "外国", r: "がいこく", m: "Foreign country" }, { w: "中国", r: "ちゅうごく", m: "China" }] },
-      { id: 55, kanji: "話", unit: "iiTomo 3/4 - Ch 2", book: "iiTomo 3/4", readings: ["はな", "はなし", "わ"], meaning: "Speak, Talk, Story", examples: [{ w: "話します", r: "はなします", m: "To speak" }, { w: "話", r: "はなし", m: "Story" }, { w: "電話", r: "でんわ", m: "Telephone" }] },
-      { id: 56, kanji: "聞", unit: "iiTomo 3/4 - Ch 2", book: "iiTomo 3/4", readings: ["き"], meaning: "Hear, Listen, Ask", examples: [{ w: "聞きます", r: "ききます", m: "To hear, listen" }] },
-      { id: 57, kanji: "番", unit: "iiTomo 3/4 - Ch 3", book: "iiTomo 3/4", readings: ["ばん"], meaning: "Number, Turn", examples: [{ w: "一番", r: "いちばん", m: "Number 1, best" }, { w: "一番好き", r: "いちばんすき", m: "Favourite" }, { w: "電話番ごう", r: "でんわばんごう", m: "Phone number" }] },
-      { id: 58, kanji: "気", unit: "iiTomo 3/4 - Ch 3", book: "iiTomo 3/4", readings: ["き"], meaning: "Spirit, Mood, Air", examples: [{ w: "元気", r: "げんき", m: "Healthy, energetic" }, { w: "人気", r: "にんき", m: "Popular" }, { w: "天気", r: "てんき", m: "Weather" }] },
-      { id: 59, kanji: "体", unit: "iiTomo 3/4 - Ch 3", book: "iiTomo 3/4", readings: ["からだ", "たい"], meaning: "Body", examples: [{ w: "体", r: "からだ", m: "Body" }, { w: "体いく", r: "たいいく", m: "P.E." }] },
-      { id: 60, kanji: "安", unit: "iiTomo 3/4 - Ch 4", book: "iiTomo 3/4", readings: ["やす"], meaning: "Cheap, Peaceful", examples: [{ w: "安い", r: "やすい", m: "Cheap" }] },
-      { id: 61, kanji: "店", unit: "iiTomo 3/4 - Ch 4", book: "iiTomo 3/4", readings: ["みせ", "てん"], meaning: "Shop, Store", examples: [{ w: "店", r: "みせ", m: "Shop" }, { w: "店いん", r: "てんいん", m: "Shop assistant" }] },
-      { id: 62, kanji: "百", unit: "iiTomo 3/4 - Ch 4", book: "iiTomo 3/4", readings: ["ひゃく", "びゃく", "ぴゃく"], meaning: "Hundred", examples: [{ w: "百", r: "ひゃく", m: "100" }, { w: "三百", r: "さんびゃく", m: "300" }, { w: "六百", r: "ろっぴゃく", m: "600" }] },
-      { id: 63, kanji: "々", unit: "iiTomo 3/4 - Ch 4", book: "iiTomo 3/4", readings: ["リピート"], meaning: "Kanji Repetition Mark", examples: [{ w: "人々", r: "ひとびと", m: "People" }, { w: "時々", r: "ときどき", m: "Sometimes" }, { w: "色々", r: "いろいろ", m: "Various" }] },
-      { id: 64, kanji: "週", unit: "iiTomo 3/4 - Ch 5", book: "iiTomo 3/4", readings: ["しゅう"], meaning: "Week", examples: [{ w: "今週", r: "こんしゅう", m: "This week" }, { w: "来週", r: "らいしゅう", m: "Next week" }, { w: "先週", r: "せんしゅう", m: "Last week" }, { w: "週末", r: "しゅうまつ", m: "Weekend" }] },
-      { id: 65, kanji: "曜", unit: "iiTomo 3/4 - Ch 5", book: "iiTomo 3/4", readings: ["よう"], meaning: "Day of the week", examples: [{ w: "日曜日", r: "にちようび", m: "Sunday" }, { w: "月曜日", r: "げつようび", m: "Monday" }, { w: "何曜日", r: "なんようび", m: "What day?" }] },
-      { id: 66, kanji: "今", unit: "iiTomo 3/4 - Ch 5", book: "iiTomo 3/4", readings: ["いま", "こん", "きょ"], meaning: "Now, Current", examples: [{ w: "今", r: "いま", m: "Now" }, { w: "今月", r: "こんげつ", m: "This month" }, { w: "今週", r: "こんしゅう", m: "This week" }, { w: "今日", r: "きょう", m: "Today" }] },
-      { id: 67, kanji: "町", unit: "iiTomo 3/4 - Ch 6", book: "iiTomo 3/4", readings: ["まち"], meaning: "Town", examples: [{ w: "町", r: "まち", m: "Town" }] },
-      { id: 68, kanji: "住", unit: "iiTomo 3/4 - Ch 6", book: "iiTomo 3/4", readings: ["す", "じゅう"], meaning: "Live, Reside", examples: [{ w: "住みます", r: "すみます", m: "To live" }, { w: "住しょ", r: "じゅうしょ", m: "Address" }] },
-      { id: 69, kanji: "近", unit: "iiTomo 3/4 - Ch 6", book: "iiTomo 3/4", readings: ["ちか", "きん"], meaning: "Near, Close", examples: [{ w: "近い", r: "ちかい", m: "Near, close" }, { w: "近く", r: "ちかく", m: "Nearby" }, { w: "近じょ", r: "きんじょ", m: "Neighbourhood" }] },
-      { id: 70, kanji: "前", unit: "iiTomo 3/4 - Ch 6", book: "iiTomo 3/4", readings: ["まえ"], meaning: "In front, Before", examples: [{ w: "前", r: "まえ", m: "In front, before" }, { w: "名前", r: "なまえ", m: "Name" }] },
-      { id: 71, kanji: "後", unit: "iiTomo 3/4 - Ch 6", book: "iiTomo 3/4", readings: ["うし", "あと"], meaning: "Behind, After, Later", examples: [{ w: "後ろ", r: "うしろ", m: "Behind" }, { w: "後", r: "あと", m: "Later" }, { w: "後5分", r: "あとごふん", m: "5 minutes left" }] },
-      { id: 72, kanji: "東", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["ひがし", "とう"], meaning: "East", examples: [{ w: "東", r: "ひがし", m: "East" }, { w: "東京", r: "とうきょう", m: "Tokyo" }] },
-      { id: 73, kanji: "京", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["きょう"], meaning: "Capital", examples: [{ w: "京都", r: "きょうと", m: "Kyoto" }, { w: "東京", r: "とうきょう", m: "Tokyo" }] },
-      { id: 74, kanji: "間", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["あいだ", "かん"], meaning: "Interval, Between", examples: [{ w: "間", r: "あいだ", m: "Between, gap" }, { w: "二時間", r: "にじかん", m: "2 hours" }] },
-      { id: 75, kanji: "来", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["き", "らい"], meaning: "Come, Next", examples: [{ w: "来ます", r: "きます", m: "To come" }, { w: "来年", r: "らいねん", m: "Next year" }, { w: "来月", r: "らいげつ", m: "Next month" }, { w: "来週", r: "らいしゅう", m: "Next week" }] },
-      { id: 76, kanji: "電", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["でん"], meaning: "Electricity", examples: [{ w: "電気", r: "でんき", m: "Electricity, light" }, { w: "電車", r: "でんしゃ", m: "Train" }, { w: "電話", r: "でんわ", m: "Telephone" }] },
-      { id: 77, kanji: "車", unit: "iiTomo 3/4 - Ch 7", book: "iiTomo 3/4", readings: ["くるま", "しゃ"], meaning: "Car, Vehicle", examples: [{ w: "車", r: "くるま", m: "Car" }, { w: "電車", r: "でんしゃ", m: "Train" }, { w: "じてん車", r: "じてんしゃ", m: "Bicycle" }] },
-      { id: 78, kanji: "使", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["つか"], meaning: "Use", examples: [{ w: "使います", r: "つかいます", m: "To use" }, { w: "使い方", r: "つかいかた", m: "How to use" }] },
-      { id: 79, kanji: "書", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["か", "しょ"], meaning: "Write", examples: [{ w: "書きます", r: "かきます", m: "To write" }, { w: "書どう", r: "しょどう", m: "Calligraphy" }, { w: "読書", r: "どくしょ", m: "Reading (hobby)" }] },
-      { id: 80, kanji: "読", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["よ", "どく"], meaning: "Read", examples: [{ w: "読みます", r: "よみます", m: "To read" }, { w: "読み方", r: "よみかた", m: "Way of reading" }, { w: "読書", r: "どくしょ", m: "Reading (hobby)" }] },
-      { id: 81, kanji: "千", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["せん"], meaning: "Thousand", examples: [{ w: "千円", r: "せんえん", m: "1,000 yen" }, { w: "千羽鶴", r: "せんばづる", m: "1,000 paper cranes" }] },
-      { id: 82, kanji: "万", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["まん"], meaning: "Ten thousand", examples: [{ w: "一万円", r: "いちまんえん", m: "10,000 yen" }] },
-      { id: 83, kanji: "毎", unit: "iiTomo 3/4 - Ch 8", book: "iiTomo 3/4", readings: ["まい"], meaning: "Every", examples: [{ w: "毎日", r: "まいにち", m: "Every day" }, { w: "毎月", r: "まいつき", m: "Every month" }, { w: "毎週", r: "まいしゅう", m: "Every week" }, { w: "毎年", r: "まいとし", m: "Every year" }] },
-      { id: 84, kanji: "仕", unit: "iiTomo 3/4 - Ch 9", book: "iiTomo 3/4", readings: ["し"], meaning: "Serve, Work", examples: [{ w: "仕事", r: "しごと", m: "Job, work" }] },
-      { id: 85, kanji: "事", unit: "iiTomo 3/4 - Ch 9", book: "iiTomo 3/4", readings: ["こと", "じ"], meaning: "Thing, Matter", examples: [{ w: "仕事", r: "しごと", m: "Job, work" }, { w: "家事", r: "かじ", m: "Housework" }, { w: "火事", r: "かじ", m: "Fire" }] },
-      { id: 86, kanji: "男", unit: "iiTomo 3/4 - Ch 9", book: "iiTomo 3/4", readings: ["おとこ"], meaning: "Man, Male", examples: [{ w: "男の人", r: "おとこのひと", m: "Man" }, { w: "男の子", r: "おとこのこ", m: "Boy" }] },
-      { id: 87, kanji: "女", unit: "iiTomo 3/4 - Ch 9", book: "iiTomo 3/4", readings: ["おんな"], meaning: "Woman, Female", examples: [{ w: "女の人", r: "おんなのひと", m: "Woman" }, { w: "女の子", r: "おんなのこ", m: "Girl" }] },
-      { id: 88, kanji: "外", unit: "iiTomo 3/4 - Ch 9", book: "iiTomo 3/4", readings: ["そと", "がい"], meaning: "Outside, Foreign", examples: [{ w: "外", r: "そと", m: "Outside" }, { w: "外国", r: "がいこく", m: "Foreign country" }, { w: "外国人", r: "がいこくじん", m: "Foreigner" }] },
-      { id: 89, kanji: "会", unit: "iiTomo 3/4 - Ch 10", book: "iiTomo 3/4", readings: ["あ", "かい"], meaning: "Meet, Association", examples: [{ w: "会います", r: "あいます", m: "To meet" }, { w: "会社", r: "かいしゃ", m: "Company" }, { w: "会ぎ", r: "かいぎ", m: "Meeting" }] },
-      { id: 90, kanji: "家", unit: "iiTomo 3/4 - Ch 10", book: "iiTomo 3/4", readings: ["いえ", "か"], meaning: "House, Home, Family", examples: [{ w: "家", r: "いえ", m: "House, home" }, { w: "家族", r: "かぞく", m: "Family" }, { w: "家ていか", r: "かていか", m: "Home economics" }] },
-      { id: 91, kanji: "族", unit: "iiTomo 3/4 - Ch 10", book: "iiTomo 3/4", readings: ["ぞく"], meaning: "Family, Tribe", examples: [{ w: "家族", r: "かぞく", m: "Family" }] },
-      { id: 92, kanji: "帰", unit: "iiTomo 3/4 - Ch 10", book: "iiTomo 3/4", readings: ["かえ"], meaning: "Return home", examples: [{ w: "帰ります", r: "かえります", m: "To return home" }, { w: "お帰り", r: "おかえり", m: "Welcome back" }] },
-      { id: 93, kanji: "右", unit: "Extra Kanji", book: "Extra Kanji", readings: ["みぎ"], meaning: "Right", examples: [{ w: "右がわ", r: "みぎがわ", m: "Right-hand side" }, { w: "右手", r: "みぎて", m: "Right hand" }] },
-      { id: 94, kanji: "左", unit: "Extra Kanji", book: "Extra Kanji", readings: ["ひだり"], meaning: "Left", examples: [{ w: "左がわ", r: "ひだりがわ", m: "Left-hand side" }, { w: "左手", r: "ひだりて", m: "Left hand" }] },
-      { id: 95, kanji: "名", unit: "Extra Kanji", book: "Extra Kanji", readings: ["な", "めい"], meaning: "Name, Famous", examples: [{ w: "名前", r: "なまえ", m: "Name" }, { w: "ゆう名", r: "ゆうめい", m: "Famous" }] },
-      { id: 96, kanji: "入", unit: "Extra Kanji", book: "Extra Kanji", readings: ["はい", "いり"], meaning: "Enter", examples: [{ w: "入ります", r: "はいります", m: "To enter" }, { w: "入り口", r: "いりぐち", m: "Entrance" }] },
-      { id: 97, kanji: "出", unit: "Extra Kanji", book: "Extra Kanji", readings: ["で", "だ"], meaning: "Exit, Leave, Put out", examples: [{ w: "出ます", r: "でます", m: "To leave" }, { w: "出口", r: "でぐち", m: "Exit" }, { w: "出します", r: "だします", m: "To take out / hand in" }] },
-      { id: 98, kanji: "上", unit: "Extra Kanji", book: "Extra Kanji", readings: ["うえ", "じょう"], meaning: "Above, Up, Skilled", examples: [{ w: "上", r: "うえ", m: "Above, on top" }, { w: "上手", r: "じょうず", m: "Good at" }] },
-      { id: 99, kanji: "下", unit: "Extra Kanji", book: "Extra Kanji", readings: ["した", "へ"], meaning: "Below, Down", examples: [{ w: "下", r: "した", m: "Below, under" }, { w: "下手", r: "へた", m: "Bad at" }] },
-      { id: 100, kanji: "赤", unit: "Extra Kanji", book: "Extra Kanji", readings: ["あか"], meaning: "Red", examples: [{ w: "赤い", r: "あかい", m: "Red" }] },
-      { id: 101, kanji: "青", unit: "Extra Kanji", book: "Extra Kanji", readings: ["あお"], meaning: "Blue", examples: [{ w: "青い", r: "あおい", m: "Blue" }] },
-      { id: 102, kanji: "白", unit: "Extra Kanji", book: "Extra Kanji", readings: ["しろ"], meaning: "White", examples: [{ w: "白い", r: "しろい", m: "White" }, { w: "おも白い", r: "おもしろい", m: "Interesting" }] },
-      { id: 103, kanji: "黒", unit: "Extra Kanji", book: "Extra Kanji", readings: ["くろ", "こく"], meaning: "Black", examples: [{ w: "黒い", r: "くろい", m: "Black" }, { w: "黒ばん", r: "こくばん", m: "Blackboard" }] },
-      { id: 104, kanji: "茶", unit: "Extra Kanji", book: "Extra Kanji", readings: ["ちゃ"], meaning: "Tea, Brown", examples: [{ w: "お茶", r: "おちゃ", m: "Green tea" }, { w: "茶色い", r: "ちゃいろい", m: "Brown" }] },
-      { id: 105, kanji: "色", unit: "Extra Kanji", book: "Extra Kanji", readings: ["いろ"], meaning: "Colour", examples: [{ w: "色々な", r: "いろいろな", m: "Various" }, { w: "何色", r: "なにいろ", m: "What colour?" }] }
+      // iiTomo 1 (20)
+      { id: 1, kanji: "一", reading: "いち / ひと(つ)", meaning: "One", example: "一月 (いちがつ) — January", booklet: "iiTomo 1" },
+      { id: 2, kanji: "二", reading: "に / ふた(つ)", meaning: "Two", example: "二月 (にがつ) — February", booklet: "iiTomo 1" },
+      { id: 3, kanji: "三", reading: "さん / みっ(つ)", meaning: "Three", example: "三月 (さんがつ) — March", booklet: "iiTomo 1" },
+      { id: 4, kanji: "四", reading: "よん / し / よっ(つ)", meaning: "Four", example: "四月 (しがつ) — April", booklet: "iiTomo 1" },
+      { id: 5, kanji: "五", reading: "ご / いつ(つ)", meaning: "Five", example: "五月 (ごがつ) — May", booklet: "iiTomo 1" },
+      { id: 6, kanji: "六", reading: "ろく / むっ(つ)", meaning: "Six", example: "六月 (ろくがつ) — June", booklet: "iiTomo 1" },
+      { id: 7, kanji: "七", reading: "なな / しち / なな(つ)", meaning: "Seven", example: "七月 (しちがつ) — July", booklet: "iiTomo 1" },
+      { id: 8, kanji: "八", reading: "はち / やっ(つ)", meaning: "Eight", example: "八月 (はちがつ) — August", booklet: "iiTomo 1" },
+      { id: 9, kanji: "九", reading: "きゅう / く / ここの(つ)", meaning: "Nine", example: "九月 (くがつ) — September", booklet: "iiTomo 1" },
+      { id: 10, kanji: "十", reading: "じゅう / とお", meaning: "Ten", example: "十月 (じゅうがつ) — October", booklet: "iiTomo 1" },
+      { id: 11, kanji: "百", reading: "ひゃく", meaning: "Hundred", example: "三百 (さんびゃく) — 300", booklet: "iiTomo 1" },
+      { id: 12, kanji: "千", reading: "せん", meaning: "Thousand", example: "二千 (にせん) — 2,000", booklet: "iiTomo 1" },
+      { id: 13, kanji: "万", reading: "まん", meaning: "Ten thousand", example: "一万 (いちまん) — 10,000", booklet: "iiTomo 1" },
+      { id: 14, kanji: "円", reading: "えん", meaning: "Yen / Circle", example: "百円 (ひゃくえん) — 100 yen", booklet: "iiTomo 1" },
+      { id: 15, kanji: "人", reading: "じん / にん / ひと", meaning: "Person / People", example: "日本人 (にほんじん) — Japanese person", booklet: "iiTomo 1" },
+      { id: 16, kanji: "日", reading: "にち / ひ / び", meaning: "Day / Sun / Japan", example: "日曜日 (にちようび) — Sunday", booklet: "iiTomo 1" },
+      { id: 17, kanji: "月", reading: "がつ / げつ / つき", meaning: "Month / Moon", example: "月曜日 (げつようび) — Monday", booklet: "iiTomo 1" },
+      { id: 18, kanji: "火", reading: "か / ひ", meaning: "Fire / Tuesday", example: "火曜日 (かようび) — Tuesday", booklet: "iiTomo 1" },
+      { id: 19, kanji: "水", reading: "すい / みず", meaning: "Water / Wednesday", example: "水曜日 (すいようび) — Wednesday", booklet: "iiTomo 1" },
+      { id: 20, kanji: "木", reading: "もく / き", meaning: "Tree / Wood / Thursday", example: "木曜日 (もくようび) — Thursday", booklet: "iiTomo 1" },
+
+      // iiTomo 2 (25)
+      { id: 21, kanji: "金", reading: "きん / おかね", meaning: "Gold / Money / Friday", example: "金曜日 (きんようび) — Friday", booklet: "iiTomo 2" },
+      { id: 22, kanji: "土", reading: "ど / つち", meaning: "Soil / Earth / Saturday", example: "土曜日 (どようび) — Saturday", booklet: "iiTomo 2" },
+      { id: 23, kanji: "曜", reading: "よう", meaning: "Day of the week", example: "何曜日 (なんようび) — What day?", booklet: "iiTomo 2" },
+      { id: 24, kanji: "年", reading: "ねん / とし", meaning: "Year", example: "来年 (らいねん) — Next year", booklet: "iiTomo 2" },
+      { id: 25, kanji: "時", reading: "じ / とき", meaning: "Time / O'clock / Hour", example: "三時 (さんじ) — 3 o'clock", booklet: "iiTomo 2" },
+      { id: 26, kanji: "分", reading: "ふん / ぷん / わ(かる)", meaning: "Minute / Understand", example: "十分 (じゅっぷん) — 10 minutes", booklet: "iiTomo 2" },
+      { id: 27, kanji: "半", reading: "はん", meaning: "Half", example: "一時半 (いちじはん) — 1:30", booklet: "iiTomo 2" },
+      { id: 28, kanji: "今", reading: "いま / こん", meaning: "Now / Current", example: "今日 (きょう) — Today", booklet: "iiTomo 2" },
+      { id: 29, kanji: "先", reading: "せん / さき", meaning: "Previous / Ahead", example: "先生 (せんせい) — Teacher", booklet: "iiTomo 2" },
+      { id: 30, kanji: "生", reading: "せい / しょう / う(まれる)", meaning: "Student / Life / Birth", example: "学生 (がくせい) — Student", booklet: "iiTomo 2" },
+      { id: 31, kanji: "学", reading: "がく / まな(ぶ)", meaning: "Study / Learning", example: "学校 (がっこう) — School", booklet: "iiTomo 2" },
+      { id: 32, kanji: "校", reading: "こう", meaning: "School", example: "高校 (こうこう) — High school", booklet: "iiTomo 2" },
+      { id: 33, kanji: "私", reading: "わたし / わたくし", meaning: "I / Me / Private", example: "私 (わたし) — I / Me", booklet: "iiTomo 2" },
+      { id: 34, kanji: "父", reading: "ちち / おとう(さん)", meaning: "Father", example: "お父さん (おとうさん) — Father", booklet: "iiTomo 2" },
+      { id: 35, kanji: "母", reading: "はは / おかあ(さん)", meaning: "Mother", example: "お母さん (おかあさん) — Mother", booklet: "iiTomo 2" },
+      { id: 36, kanji: "子", reading: "こ / し", meaning: "Child", example: "子ども (こども) — Child", booklet: "iiTomo 2" },
+      { id: 37, kanji: "男", reading: "おとこ / だん", meaning: "Male / Man / Boy", example: "男の子 (おとこのこ) — Boy", booklet: "iiTomo 2" },
+      { id: 38, kanji: "女", reading: "おんな / じょ", meaning: "Female / Woman / Girl", example: "女の子 (おんなのこ) — Girl", booklet: "iiTomo 2" },
+      { id: 39, kanji: "友", reading: "とも / ゆう", meaning: "Friend", example: "友達 (ともだち) — Friend", booklet: "iiTomo 2" },
+      { id: 40, kanji: "何", reading: "なに / なん", meaning: "What", example: "何時 (なんじ) — What time?", booklet: "iiTomo 2" },
+      { id: 41, kanji: "名", reading: "な / めい", meaning: "Name", example: "名前 (なまえ) — Name", booklet: "iiTomo 2" },
+      { id: 42, kanji: "前", reading: "まえ / ぜん", meaning: "Before / In front", example: "午前 (ごぜん) — AM / Morning", booklet: "iiTomo 2" },
+      { id: 43, kanji: "後", reading: "あと / うし(ろ) / ご", meaning: "After / Behind", example: "午後 (ごご) — PM / Afternoon", booklet: "iiTomo 2" },
+      { id: 44, kanji: "午", reading: "ご", meaning: "Noon", example: "午前 (ごぜん) — Morning", booklet: "iiTomo 2" },
+      { id: 45, kanji: "本", reading: "ほん / もと", meaning: "Book / Origin / Japan", example: "日本 (にほん) — Japan", booklet: "iiTomo 2" },
+
+      // iiTomo 3 (25)
+      { id: 46, kanji: "大", reading: "おお(きい) / だい", meaning: "Big / Large", example: "大きい (おおきい) — Big", booklet: "iiTomo 3" },
+      { id: 47, kanji: "小", reading: "ちい(さい) / しょう", meaning: "Small / Little", example: "小学校 (しょうがっこう) — Primary school", booklet: "iiTomo 3" },
+      { id: 48, kanji: "中", reading: "なか / ちゅう", meaning: "Inside / Middle", example: "中学校 (ちゅうがっこう) — Junior high", booklet: "iiTomo 3" },
+      { id: 49, kanji: "上", reading: "うえ / あ(がる) / じょう", meaning: "Up / Above / On", example: "上手 (じょうず) — Good at", booklet: "iiTomo 3" },
+      { id: 50, kanji: "下", reading: "した / さ(がる) / か", meaning: "Down / Below / Under", example: "下手 (へた) — Bad at", booklet: "iiTomo 3" },
+      { id: 51, kanji: "左", reading: "ひだり / さ", meaning: "Left", example: "左側 (ひだりがわ) — Left side", booklet: "iiTomo 3" },
+      { id: 52, kanji: "右", reading: "みぎ / う", meaning: "Right", example: "右手 (みぎて) — Right hand", booklet: "iiTomo 3" },
+      { id: 53, kanji: "山", reading: "やま / さん", meaning: "Mountain", example: "富士山 (ふじさん) — Mt Fuji", booklet: "iiTomo 3" },
+      { id: 54, kanji: "川", reading: "かわ / がわ", meaning: "River", example: "川 (かわ) — River", booklet: "iiTomo 3" },
+      { id: 55, kanji: "田", reading: "た / だ", meaning: "Rice field", example: "田中さん (たなかさん) — Tanaka", booklet: "iiTomo 3" },
+      { id: 56, kanji: "天", reading: "てん", meaning: "Heaven / Sky", example: "天気 (てんき) — Weather", booklet: "iiTomo 3" },
+      { id: 57, kanji: "気", reading: "き / け", meaning: "Spirit / Energy / Mood", example: "元気 (げんき) — Healthy / Energetic", booklet: "iiTomo 3" },
+      { id: 58, kanji: "雨", reading: "あめ / う", meaning: "Rain", example: "雨 (あめ) — Rain", booklet: "iiTomo 3" },
+      { id: 59, kanji: "電", reading: "でん", meaning: "Electricity", example: "電車 (でんしゃ) — Train", booklet: "iiTomo 3" },
+      { id: 60, kanji: "車", reading: "くるま / しゃ", meaning: "Car / Vehicle", example: "自転車 (じてんしゃ) — Bicycle", booklet: "iiTomo 3" },
+      { id: 61, kanji: "駅", reading: "えき", meaning: "Train station", example: "東京駅 (とうきょうえき) — Tokyo Station", booklet: "iiTomo 3" },
+      { id: 62, kanji: "国", reading: "くに / こく", meaning: "Country", example: "外国 (がいこく) — Foreign country", booklet: "iiTomo 3" },
+      { id: 63, kanji: "語", reading: "ご / かた(る)", meaning: "Language / Word", example: "日本語 (にほんご) — Japanese language", booklet: "iiTomo 3" },
+      { id: 64, kanji: "英", reading: "えい", meaning: "English / Britain", example: "英語 (えいご) — English", booklet: "iiTomo 3" },
+      { id: 65, kanji: "行", reading: "い(く) / こう", meaning: "Go", example: "行きます (いきます) — To go", booklet: "iiTomo 3" },
+      { id: 66, kanji: "来", reading: "く(る) / らい", meaning: "Come", example: "来ます (きます) — To come", booklet: "iiTomo 3" },
+      { id: 67, kanji: "見", reading: "み(る) / けん", meaning: "See / Look / Watch", example: "見ます (みます) — To watch", booklet: "iiTomo 3" },
+      { id: 68, kanji: "聞", reading: "き(く) / ぶん", meaning: "Hear / Listen / Ask", example: "聞きます (ききます) — To listen", booklet: "iiTomo 3" },
+      { id: 69, kanji: "食", reading: "た(べる) / しょく", meaning: "Eat / Food", example: "食べます (たべます) — To eat", booklet: "iiTomo 3" },
+      { id: 70, kanji: "飲", reading: "の(む) / いん", meaning: "Drink", example: "飲み物 (のみもの) — Drink / Beverage", booklet: "iiTomo 3" },
+
+      // iiTomo 4 (20)
+      { id: 71, kanji: "買", reading: "か(う) / ばい", meaning: "Buy", example: "買い物 (かいもの) — Shopping", booklet: "iiTomo 4" },
+      { id: 72, kanji: "書", reading: "か(く) / しょ", meaning: "Write", example: "書きます (かきます) — To write", booklet: "iiTomo 4" },
+      { id: 73, kanji: "読", reading: "よ(む) / どく", meaning: "Read", example: "読書 (どくしょ) — Reading books", booklet: "iiTomo 4" },
+      { id: 74, kanji: "話", reading: "はな(す) / はなし / わ", meaning: "Speak / Talk / Story", example: "電話 (でんわ) — Telephone", booklet: "iiTomo 4" },
+      { id: 75, kanji: "休", reading: "やす(む) / きゅう", meaning: "Rest / Holiday", example: "夏休み (なつやすみ) — Summer holiday", booklet: "iiTomo 4" },
+      { id: 76, kanji: "会", reading: "あ(う) / かい", meaning: "Meet / Association", example: "会社 (かいしゃ) — Company", booklet: "iiTomo 4" },
+      { id: 77, kanji: "入", reading: "はい(る) / い(れる) / にゅう", meaning: "Enter / Put in", example: "入口 (いりぐち) — Entrance", booklet: "iiTomo 4" },
+      { id: 78, kanji: "出", reading: "で(る) / だ(す) / しゅつ", meaning: "Exit / Leave / Put out", example: "出口 (でぐち) — Exit", booklet: "iiTomo 4" },
+      { id: 79, kanji: "口", reading: "くち / ぐち / こう", meaning: "Mouth / Opening", example: "人口 (じんこう) — Population", booklet: "iiTomo 4" },
+      { id: 80, kanji: "目", reading: "め / もく", meaning: "Eye", example: "一日目 (いちにちめ) — First day", booklet: "iiTomo 4" },
+      { id: 81, kanji: "耳", reading: "みみ / じ", meaning: "Ear", example: "耳 (みみ) — Ear", booklet: "iiTomo 4" },
+      { id: 82, kanji: "手", reading: "て / しゅ", meaning: "Hand", example: "手紙 (てがみ) — Letter", booklet: "iiTomo 4" },
+      { id: 83, kanji: "足", reading: "あし / た(りる) / そく", meaning: "Foot / Leg / Enough", example: "遠足 (えんそく) — Excursion", booklet: "iiTomo 4" },
+      { id: 84, kanji: "高", reading: "たか(い) / こう", meaning: "High / Tall / Expensive", example: "高校生 (こうこうせい) — High schooler", booklet: "iiTomo 4" },
+      { id: 85, kanji: "安", reading: "やす(い) / あん", meaning: "Cheap / Safe / Peaceful", example: "安い (やすい) — Cheap", booklet: "iiTomo 4" },
+      { id: 86, kanji: "新", reading: "あたら(しい) / しん", meaning: "New", example: "新聞 (しんぶん) — Newspaper", booklet: "iiTomo 4" },
+      { id: 87, kanji: "古", reading: "ふる(い) / こ", meaning: "Old (things)", example: "古い (ふるい) — Old", booklet: "iiTomo 4" },
+      { id: 88, kanji: "長", reading: "なが(い) / ちょう", meaning: "Long / Leader", example: "校長 (こうちょう) — Principal", booklet: "iiTomo 4" },
+      { id: 89, kanji: "白", reading: "しろ(い) / はく", meaning: "White", example: "白い (しろい) — White", booklet: "iiTomo 4" },
+      { id: 90, kanji: "黒", reading: "くろ(い) / こく", meaning: "Black", example: "黒い (くろい) — Black", booklet: "iiTomo 4" },
+
+      // Extra (15)
+      { id: 91, kanji: "赤", reading: "あか(い) / せき", meaning: "Red", example: "赤ちゃん (あかちゃん) — Baby", booklet: "Extra" },
+      { id: 92, kanji: "青", reading: "あお(い) / せい", meaning: "Blue", example: "青い (あおい) — Blue", booklet: "Extra" },
+      { id: 93, kanji: "花", reading: "はな / か", meaning: "Flower", example: "花火 (はなび) — Fireworks", booklet: "Extra" },
+      { id: 94, kanji: "犬", reading: "いぬ / けん", meaning: "Dog", example: "子犬 (こいぬ) — Puppy", booklet: "Extra" },
+      { id: 95, kanji: "魚", reading: "さかな / ぎょ", meaning: "Fish", example: "金魚 (きんぎょ) — Goldfish", booklet: "Extra" },
+      { id: 96, kanji: "肉", reading: "にく", meaning: "Meat", example: "牛肉 (ぎゅうにく) — Beef", booklet: "Extra" },
+      { id: 97, kanji: "茶", reading: "ちゃ / さ", meaning: "Tea", example: "お茶 (おちゃ) — Green tea", booklet: "Extra" },
+      { id: 98, kanji: "店", reading: "みせ / てん", meaning: "Shop / Store", example: "店員 (てんいん) — Shop assistant", booklet: "Extra" },
+      { id: 99, kanji: "社", reading: "しゃ / やしろ", meaning: "Company / Shrine", example: "神社 (じんじゃ) — Shinto shrine", booklet: "Extra" },
+      { id: 100, kanji: "道", reading: "みち / どう", meaning: "Road / Way", example: "柔道 (じゅうどう) — Judo", booklet: "Extra" },
+      { id: 101, kanji: "駅", reading: "えき", meaning: "Station", example: "駅前 (えきまえ) — In front of station", booklet: "Extra" },
+      { id: 102, kanji: "東", reading: "ひがし / とう", meaning: "East", example: "東京 (とうきょう) — Tokyo", booklet: "Extra" },
+      { id: 103, kanji: "西", reading: "にし / せい / さい", meaning: "West", example: "関西 (かんさい) — Kansai region", booklet: "Extra" },
+      { id: 104, kanji: "南", reading: "みなみ / なん", meaning: "South", example: "南口 (みなみぐち) — South exit", booklet: "Extra" },
+      { id: 105, kanji: "北", reading: "きた / ほく", meaning: "North", example: "北海道 (ほっかいどう) — Hokkaido", booklet: "Extra" }
     ];
 
     // =========================================================================
-    // GITHUB PAGES PERMANENT STORAGE + OPTIONAL CLOUD SYNC ENGINE
+    // STATE & CLOUD SYNC ENGINE
     // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'year10-kanji-dojo-gh';
-    const STORAGE_ACCOUNTS_KEY = 'kanji_dojo_gh_accounts_v1';
-    const STORAGE_ACTIVE_EMAIL_KEY = 'kanji_dojo_gh_active_email_v1';
-    const IDB_DB_NAME = 'Year10KanjiDojo_GitHubPages_DB';
-    const IDB_STORE_NAME = 'accountsStore';
+    const LOCAL_SESSION_KEY = "kd_active_student_v3";
+    const LOCAL_PROFILES_KEY = "kd_cached_profiles_v3";
 
-    let db = null;
-    let auth = null;
-    let cloudAuthPromise = null;
-    let isCloudEnabled = false;
+    let authMode = "login";
+    let firebaseReady = false;
+    let activeStudent = null;
+    let saveTimer = null;
+    let leaderboardRows = [];
 
-    let authFormMode = 'login';
-    let currentStudentProfile = null;
-    let accountsMemoryCache = {};
-    let leaderboardRecords = [];
-    let leaderboardUnsubscribe = null;
-    let accountsUnsubscribe = null;
+    // Activity states
+    let currentFilter = "ALL";
+    let currentQuizItem = null;
+    let quizAnswered = false;
+    let flashcardDeck = [...KANJI_DATA];
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+    let padCurrentKanji = KANJI_DATA[0];
+    let padShowGuide = true;
+    let speedTimerInterval = null;
+    let speedSecondsLeft = 60;
+    let speedSelectedKanji = null;
+    let speedSelectedMeaning = null;
+    let speedMatchedIds = new Set();
+    let speedCurrentPairs = [];
 
-    let activeTab = 'quiz';
-    let currentScope = 'ALL';
-    let saveInFlight = false;
-    let pendingBackgroundSave = false;
-
-    // Initialize optional Firebase only if CUSTOM_FIREBASE_CONFIG or environment config is supplied
-    try {
-      const rawConfig =
-        CUSTOM_FIREBASE_CONFIG ||
-        (typeof __firebase_config !== 'undefined' && __firebase_config ? JSON.parse(__firebase_config) : null);
-
-      if (rawConfig && rawConfig.apiKey && rawConfig.projectId) {
-        const app = initializeApp(rawConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        setPersistence(auth, browserLocalPersistence).catch(() => {});
-        isCloudEnabled = true;
+    // =========================================================================
+    // FIREBASE AUTH & REALTIME LEADERBOARD LISTENER
+    // =========================================================================
+    async function initFirebase() {
+      const badgeText = document.getElementById("authCloudStatusText");
+      try {
+        await signInAnonymously(auth);
+        firebaseReady = true;
+        if (badgeText) {
+          badgeText.textContent = "🟢 Connected to Firebase";
+          badgeText.className = "font-bold text-emerald-600";
+        }
+        startLeaderboardListener();
+        await tryAutoResumeSession();
+      } catch (err) {
+        console.warn("Firebase connection fallback:", err);
+        if (badgeText) {
+          badgeText.textContent = "🟠 Offline / Local Mode";
+          badgeText.className = "font-bold text-amber-600";
+        }
+        await tryAutoResumeSession();
       }
-    } catch (e) {
-      db = null;
-      auth = null;
-      isCloudEnabled = false;
     }
 
-    function normalizeEmail(email) {
-      return String(email || '').trim().toLowerCase();
-    }
-
-    function emailToDocId(email) {
-      return normalizeEmail(email).replace(/[^a-z0-9]/g, '_');
+    function normalizeEmail(raw) {
+      return raw.trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "");
     }
 
     function simpleHash(str) {
       let h = 2166136261;
-      const s = String(str || '');
-      for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i);
-        h = Math.imul(h, 16777619);
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
       }
-      return 'h_' + (h >>> 0).toString(16);
+      return (h >>> 0).toString(16);
     }
 
-    function computeMasteredFromRwMap(rwMap) {
+    function getMasteredCount(rwMap) {
       if (!rwMap) return 0;
       let count = 0;
       for (const k of KANJI_DATA) {
@@ -725,1284 +644,823 @@
       return count;
     }
 
-    // Encode/Decode portable Student Code (KD1:...) for sharing across devices or pasting into leaderboard
-    function encodeProfileToSaveKey(profile) {
-      try {
-        const compact = {
-          e: profile.email,
-          n: profile.name,
-          p: profile.passwordHash || '',
-          s: Number(profile.score) || 0,
-          k: Number(profile.bestStreak) || 0,
-          rw: profile.rwMap || {},
-          np: profile.needsPractice || {},
-          t: profile.lastUpdated || Date.now()
-        };
-        const json = JSON.stringify(compact);
-        const b64 = btoa(unescape(encodeURIComponent(json)));
-        return 'KD1:' + b64;
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function decodeSaveKeyToProfile(keyStr) {
-      try {
-        const clean = String(keyStr || '').trim();
-        const rawB64 = clean.startsWith('KD1:') ? clean.slice(4) : clean;
-        const json = decodeURIComponent(escape(atob(rawB64)));
-        const d = JSON.parse(json);
-        if (!d || !d.e) return null;
-        const email = normalizeEmail(d.e);
-        return {
-          uid: emailToDocId(email),
-          email,
-          name: d.n || email.split('@')[0],
-          passwordHash: d.p || '',
-          score: Number(d.s) || 0,
-          bestStreak: Number(d.k) || 0,
-          masteredCount: computeMasteredFromRwMap(d.rw || {}),
-          rwMap: d.rw || {},
-          needsPractice: d.np || {},
-          lastUpdated: Number(d.t) || Date.now()
-        };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    window.copyStudentResumeKey = function () {
-      if (!currentStudentProfile) return;
-      const key = encodeProfileToSaveKey(currentStudentProfile);
-      const ta = document.createElement('textarea');
-      ta.value = key;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      const btn = document.getElementById('copyResumeKeyBtn');
-      if (btn) {
-        btn.textContent = '✓ Student Code Copied!';
-        setTimeout(() => {
-          btn.textContent = '📋 Copy My Student Code';
-        }, 2500);
-      }
-    };
-
-    window.importStudentResumeKey = async function () {
-      const input = document.getElementById('pasteResumeKeyInput');
-      const feedback = document.getElementById('importStatusFeedback');
-      const decoded = decodeSaveKeyToProfile(input?.value || '');
-      if (!decoded) {
-        if (feedback) {
-          feedback.textContent = 'Invalid Student Code. Make sure it starts with KD1:...';
-          feedback.className = 'text-xs font-semibold text-vermilion';
-          feedback.classList.remove('hidden');
-        }
-        return;
-      }
-
-      if (currentStudentProfile && decoded.email === currentStudentProfile.email) {
-        // Restore/merge into current logged-in student's profile
-        currentStudentProfile.score = Math.max(currentStudentProfile.score || 0, decoded.score || 0);
-        currentStudentProfile.bestStreak = Math.max(currentStudentProfile.bestStreak || 0, decoded.bestStreak || 0);
-        currentStudentProfile.rwMap = { ...decoded.rwMap, ...currentStudentProfile.rwMap };
-        currentStudentProfile.needsPractice = { ...decoded.needsPractice, ...currentStudentProfile.needsPractice };
-        syncHeaderUI();
-        await saveActiveStudentProfile();
-        refreshAllActivities();
-        if (feedback) {
-          feedback.textContent = `✓ Restored your progress (${currentStudentProfile.score} pts)!`;
-          feedback.className = 'text-xs font-semibold text-matcha';
-          feedback.classList.remove('hidden');
-        }
-      } else {
-        // Add or update classmate in the permanent device directory for the leaderboard
-        const all = readAllAccountsSync();
-        const existing = all[decoded.email];
-        if (!existing || decoded.score >= (existing.score || 0)) {
-          all[decoded.email] = decoded;
-          accountsMemoryCache[decoded.email] = decoded;
-          await writeAllAccounts(all);
-        }
-        renderLeaderboardView();
-        renderSavedAccountChips();
-        if (feedback) {
-          feedback.textContent = `✓ Added ${decoded.name} (${decoded.score} pts) to the Class Leaderboard!`;
-          feedback.className = 'text-xs font-semibold text-matcha';
-          feedback.classList.remove('hidden');
-        }
-      }
-      if (input) input.value = '';
-    };
-
-    window.exportLeaderboardCSV = function () {
-      const rows = getSortedLeaderboardRows();
-      const csvLines = [
-        ['Rank', 'Student Name', 'Email', 'Score (pts)', 'Kanji Mastered (/105)', 'Best Streak'].join(',')
-      ];
-      rows.forEach((r, idx) => {
-        csvLines.push(
-          [
-            idx + 1,
-            `"${String(r.name || '').replace(/"/g, '""')}"`,
-            `"${String(r.email || '').replace(/"/g, '""')}"`,
-            r.score || 0,
-            r.masteredCount || 0,
-            r.bestStreak || 0
-          ].join(',')
-        );
+    function startLeaderboardListener() {
+      if (!firebaseReady) return;
+      const colRef = collection(db, "kanjiLeaderboard");
+      onSnapshot(colRef, (snapshot) => {
+        const rows = [];
+        snapshot.forEach((docSnap) => {
+          rows.push(docSnap.data());
+        });
+        rows.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.masteredCount || 0) - (a.masteredCount || 0));
+        leaderboardRows = rows;
+        renderLeaderboardTable();
+        const upd = document.getElementById("lbLastUpdated");
+        if (upd) upd.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }, (err) => {
+        console.warn("Leaderboard snapshot error:", err);
       });
-      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Year10_Kanji_Leaderboard_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    };
-
-    // IndexedDB helpers (mirrors localStorage on GitHub Pages for extra durability)
-    function openDojoIDB() {
-      return new Promise((resolve) => {
-        try {
-          if (!window.indexedDB) return resolve(null);
-          const req = indexedDB.open(IDB_DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const idb = req.result;
-            if (!idb.objectStoreNames.contains(IDB_STORE_NAME)) {
-              idb.createObjectStore(IDB_STORE_NAME);
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
-    }
-
-    async function idbGet(key) {
-      const idb = await openDojoIDB();
-      if (!idb) return null;
-      return new Promise((resolve) => {
-        try {
-          const tx = idb.transaction(IDB_STORE_NAME, 'readonly');
-          const req = tx.objectStore(IDB_STORE_NAME).get(key);
-          req.onsuccess = () => resolve(req.result ?? null);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
-    }
-
-    async function idbSet(key, val) {
-      const idb = await openDojoIDB();
-      if (!idb) return;
-      return new Promise((resolve) => {
-        try {
-          const tx = idb.transaction(IDB_STORE_NAME, 'readwrite');
-          tx.objectStore(IDB_STORE_NAME).put(val, key);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        } catch (e) {
-          resolve();
-        }
-      });
-    }
-
-    // Read & write permanent student accounts across localStorage + IndexedDB
-    function readAllAccountsSync() {
-      let merged = { ...accountsMemoryCache };
-      try {
-        const raw = localStorage.getItem(STORAGE_ACCOUNTS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            merged = { ...parsed, ...merged };
-          }
-        }
-      } catch (e) {}
-      return merged;
-    }
-
-    async function writeAllAccounts(accountsMap) {
-      accountsMemoryCache = { ...accountsMap };
-      try {
-        localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(accountsMap));
-      } catch (e) {}
-      await idbSet(STORAGE_ACCOUNTS_KEY, accountsMap);
-    }
-
-    async function getActiveSessionEmail() {
-      try {
-        const ls = localStorage.getItem(STORAGE_ACTIVE_EMAIL_KEY);
-        if (ls) return normalizeEmail(ls);
-      } catch (e) {}
-      const idbEmail = await idbGet(STORAGE_ACTIVE_EMAIL_KEY);
-      return normalizeEmail(idbEmail || '');
-    }
-
-    async function setActiveSessionEmail(email) {
-      const clean = normalizeEmail(email);
-      try {
-        if (clean) localStorage.setItem(STORAGE_ACTIVE_EMAIL_KEY, clean);
-        else localStorage.removeItem(STORAGE_ACTIVE_EMAIL_KEY);
-      } catch (e) {}
-      await idbSet(STORAGE_ACTIVE_EMAIL_KEY, clean);
-    }
-
-    // Optional Firebase Auth & Firestore helpers (active only when CUSTOM_FIREBASE_CONFIG is set)
-    async function ensureCloudReady() {
-      if (!isCloudEnabled || !auth || !db) return false;
-      if (auth.currentUser) return true;
-      if (!cloudAuthPromise) {
-        cloudAuthPromise = (async () => {
-          try {
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-              await signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-              await signInAnonymously(auth);
-            }
-            return !!auth.currentUser;
-          } catch (err) {
-            return false;
-          } finally {
-            cloudAuthPromise = null;
-          }
-        })();
-      }
-      return await cloudAuthPromise;
-    }
-
-    function attachCloudListeners() {
-      if (!isCloudEnabled || !db || !auth?.currentUser) return;
-      if (!leaderboardUnsubscribe) {
-        const lbCol = collection(db, 'artifacts', appId, 'public', 'data', 'kanjiLeaderboard');
-        leaderboardUnsubscribe = onSnapshot(
-          lbCol,
-          (snap) => {
-            const list = [];
-            snap.forEach((docSnap) => {
-              const d = docSnap.data();
-              if (d && d.email) list.push(d);
-            });
-            leaderboardRecords = list;
-            if (activeTab === 'leaderboard') renderLeaderboardView();
-          },
-          () => {}
-        );
-      }
-      if (!accountsUnsubscribe) {
-        const accCol = collection(db, 'artifacts', appId, 'public', 'data', 'studentAccounts');
-        accountsUnsubscribe = onSnapshot(
-          accCol,
-          (snap) => {
-            snap.forEach((docSnap) => {
-              const d = docSnap.data();
-              if (d && d.email) {
-                const em = normalizeEmail(d.email);
-                const existing = accountsMemoryCache[em];
-                if (!existing || (Number(d.lastUpdated) || 0) >= (Number(existing.lastUpdated) || 0)) {
-                  accountsMemoryCache[em] = d;
-                }
-              }
-            });
-            renderSavedAccountChips();
-          },
-          () => {}
-        );
-      }
-    }
-
-    function flashSavedIndicator(text) {
-      const pill = document.getElementById('autoSaveStatusPill');
-      if (pill) pill.textContent = text;
-    }
-
-    async function saveActiveStudentProfile() {
-      if (!currentStudentProfile) return;
-      if (saveInFlight) {
-        pendingBackgroundSave = true;
-        return;
-      }
-      saveInFlight = true;
-      try {
-        currentStudentProfile.masteredCount = computeMasteredFromRwMap(currentStudentProfile.rwMap);
-        currentStudentProfile.lastUpdated = Date.now();
-
-        // 1. Save permanently to localStorage & IndexedDB on GitHub Pages
-        const allAccounts = readAllAccountsSync();
-        allAccounts[currentStudentProfile.email] = { ...currentStudentProfile };
-        await writeAllAccounts(allAccounts);
-        await setActiveSessionEmail(currentStudentProfile.email);
-
-        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        flashSavedIndicator(`✓ Saved ${timeStr}`);
-
-        // 2. Also sync to Cloud Firestore if CUSTOM_FIREBASE_CONFIG is enabled
-        const cloudOk = await ensureCloudReady();
-        if (cloudOk && db && auth?.currentUser) {
-          const docId = currentStudentProfile.uid;
-          await Promise.all([
-            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'studentAccounts', docId), currentStudentProfile, { merge: true }),
-            setDoc(
-              doc(db, 'artifacts', appId, 'public', 'data', 'kanjiLeaderboard', docId),
-              {
-                uid: docId,
-                email: currentStudentProfile.email,
-                name: currentStudentProfile.name,
-                score: currentStudentProfile.score || 0,
-                masteredCount: currentStudentProfile.masteredCount || 0,
-                bestStreak: currentStudentProfile.bestStreak || 0,
-                lastUpdated: currentStudentProfile.lastUpdated
-              },
-              { merge: true }
-            )
-          ]);
-          flashSavedIndicator(`☁️ Cloud Saved ${timeStr}`);
-        }
-      } finally {
-        saveInFlight = false;
-        if (pendingBackgroundSave) {
-          pendingBackgroundSave = false;
-          setTimeout(() => saveActiveStudentProfile(), 300);
-        }
-      }
-    }
-
-    async function fetchAccountByEmail(email) {
-      const cleanEmail = normalizeEmail(email);
-      if (!cleanEmail) return null;
-      const docId = emailToDocId(cleanEmail);
-
-      const allLocal = readAllAccountsSync();
-      const idbAll = (await idbGet(STORAGE_ACCOUNTS_KEY)) || {};
-      let found = allLocal[cleanEmail] || idbAll[cleanEmail] || null;
-
-      const cloudOk = await ensureCloudReady();
-      if (cloudOk && db && auth?.currentUser) {
-        attachCloudListeners();
-        try {
-          const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'studentAccounts', docId));
-          if (snap.exists()) {
-            const cloudAcc = snap.data();
-            if (!found || (Number(cloudAcc.lastUpdated) || 0) >= (Number(found.lastUpdated) || 0)) {
-              found = {
-                uid: docId,
-                email: cleanEmail,
-                name: cloudAcc.name || cleanEmail.split('@')[0],
-                passwordHash: cloudAcc.passwordHash || (found ? found.passwordHash : ''),
-                score: Number(cloudAcc.score) || 0,
-                bestStreak: Number(cloudAcc.bestStreak) || 0,
-                masteredCount: computeMasteredFromRwMap(cloudAcc.rwMap || {}),
-                rwMap: cloudAcc.rwMap || {},
-                needsPractice: cloudAcc.needsPractice || {},
-                lastUpdated: Number(cloudAcc.lastUpdated) || Date.now()
-              };
-            }
-          }
-        } catch (e) {}
-      }
-
-      if (found) {
-        const merged = { ...allLocal, [cleanEmail]: found };
-        await writeAllAccounts(merged);
-      }
-      return found;
     }
 
     // =========================================================================
-    // LOGIN / SIGN UP UI & PERMANENT SESSION RESTORATION
+    // AUTHENTICATION HANDLERS
     // =========================================================================
-    window.setAuthFormMode = function (mode) {
-      authFormMode = mode;
-      const loginTab = document.getElementById('authTabLogin');
-      const signupTab = document.getElementById('authTabSignup');
-      const nameWrap = document.getElementById('authNameWrapper');
-      const submitBtn = document.getElementById('authSubmitBtn');
-      const errBox = document.getElementById('authFormError');
-      errBox.classList.add('hidden');
-
-      if (mode === 'signup') {
-        signupTab.className = 'flex-1 py-2.5 rounded-xl font-bold text-sm bg-white text-sumi shadow-sm transition cursor-pointer';
-        loginTab.className = 'flex-1 py-2.5 rounded-xl font-bold text-sm text-stone-500 hover:text-sumi transition cursor-pointer';
-        nameWrap.classList.remove('hidden');
-        submitBtn.textContent = 'Create Permanent Account';
-      } else {
-        loginTab.className = 'flex-1 py-2.5 rounded-xl font-bold text-sm bg-white text-sumi shadow-sm transition cursor-pointer';
-        signupTab.className = 'flex-1 py-2.5 rounded-xl font-bold text-sm text-stone-500 hover:text-sumi transition cursor-pointer';
-        nameWrap.classList.add('hidden');
-        submitBtn.textContent = 'Log In & Continue Revising';
-      }
+    window.switchAuthMode = function(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("nameFieldGroup").classList.toggle("hidden", !isReg);
+      document.getElementById("authName").required = isReg;
+      document.getElementById("tabLogin").className = isReg
+        ? "py-2 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition"
+        : "py-2 text-sm font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition";
+      document.getElementById("tabRegister").className = isReg
+        ? "py-2 text-sm font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition"
+        : "py-2 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("authSubmitBtn").textContent = isReg
+        ? "Create Account & Start Practicing"
+        : "Sign In & Load Progress";
+      document.getElementById("authError").classList.add("hidden");
     };
 
     function showAuthError(msg) {
-      const errBox = document.getElementById('authFormError');
-      errBox.textContent = msg;
-      errBox.classList.remove('hidden');
+      const el = document.getElementById("authError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
     }
 
-    window.handleQuizletAuthSubmit = async function (event) {
-      event.preventDefault();
-      const email = normalizeEmail(document.getElementById('authEmailInput').value);
-      const password = document.getElementById('authPasswordInput').value;
-      const rawName = document.getElementById('authDisplayName').value.trim();
-      const submitBtn = document.getElementById('authSubmitBtn');
+    window.handleAuthSubmit = async function(e) {
+      e.preventDefault();
+      document.getElementById("authError").classList.add("hidden");
 
-      if (!email || !email.includes('@')) {
-        showAuthError('Please enter a valid school email address.');
-        return;
-      }
-      if (!password || password.length < 4) {
-        showAuthError('Please enter a password of at least 4 characters.');
+      const email = normalizeEmail(document.getElementById("authEmail").value);
+      const password = document.getElementById("authPassword").value.trim();
+      const rawName = document.getElementById("authName").value.trim();
+
+      if (!email || password.length < 4) {
+        showAuthError("Please enter a valid email/username and a PIN/password of at least 4 characters.");
         return;
       }
 
-      submitBtn.disabled = true;
-      const origText = submitBtn.textContent;
-      submitBtn.textContent = 'Signing in...';
+      const btn = document.getElementById("authSubmitBtn");
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Connecting to cloud...";
 
       try {
-        const existing = await fetchAccountByEmail(email);
-        const passHash = simpleHash(password);
+        if (!auth.currentUser) {
+          await signInAnonymously(auth).catch(() => {});
+        }
 
-        if (authFormMode === 'signup') {
+        const passHash = simpleHash(password);
+        const docRef = doc(db, "studentAccounts", email);
+        let existing = null;
+
+        try {
+          const snap = await getDoc(docRef);
+          if (snap.exists()) existing = snap.data();
+        } catch (readErr) {
+          console.warn("Cloud read fallback to local cache:", readErr);
+          const localCache = JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}");
+          if (localCache[email]) existing = localCache[email];
+        }
+
+        if (authMode === "register") {
           if (existing) {
-            setAuthFormMode('login');
-            document.getElementById('authEmailInput').value = email;
-            showAuthError('An account with this email already exists — please log in with your password.');
+            showAuthError("An account with that email already exists. Switch to 'Student Sign In' to log in.");
+            btn.disabled = false;
+            btn.textContent = origLabel;
             return;
           }
-          const displayName = rawName || email.split('@')[0];
+          const displayName = rawName || email.split("@")[0];
           const newProfile = {
-            uid: emailToDocId(email),
             email,
             name: displayName,
-            passwordHash: passHash,
+            passHash,
             score: 0,
+            streak: 0,
             bestStreak: 0,
-            masteredCount: 0,
             rwMap: {},
-            needsPractice: {},
-            lastUpdated: Date.now()
+            needsPractice: [],
+            updatedAt: Date.now()
           };
-          await completeStudentLogin(newProfile);
+          await persistProfileEverywhere(newProfile);
+          enterApp(newProfile);
         } else {
           if (!existing) {
-            setAuthFormMode('signup');
-            document.getElementById('authEmailInput').value = email;
-            showAuthError('No account found for this email yet. Enter your name below to create your permanent account.');
+            showAuthError("No account found for that email. Click 'Create Account' first to register.");
+            btn.disabled = false;
+            btn.textContent = origLabel;
             return;
           }
-          if (existing.passwordHash && existing.passwordHash !== passHash) {
-            showAuthError('Incorrect password for this student account. Please try again.');
+          if (existing.passHash && existing.passHash !== passHash) {
+            showAuthError("Incorrect PIN / password. Please try again.");
+            btn.disabled = false;
+            btn.textContent = origLabel;
             return;
           }
-          await completeStudentLogin(existing);
+          enterApp(existing);
         }
+      } catch (err) {
+        showAuthError("Connection error: " + err.message);
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origText;
+        btn.disabled = false;
+        btn.textContent = origLabel;
       }
     };
 
-    async function completeStudentLogin(profile) {
-      currentStudentProfile = {
-        uid: profile.uid || emailToDocId(profile.email),
-        email: normalizeEmail(profile.email),
-        name: profile.name || normalizeEmail(profile.email).split('@')[0],
-        passwordHash: profile.passwordHash || '',
+    async function tryAutoResumeSession() {
+      renderRecentProfileChips();
+      const savedEmail = localStorage.getItem(LOCAL_SESSION_KEY);
+      if (!savedEmail) return;
+
+      const localCache = JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}");
+      let profile = localCache[savedEmail] || null;
+
+      try {
+        const snap = await getDoc(doc(db, "studentAccounts", savedEmail));
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          if (!profile || (cloudData.updatedAt || 0) >= (profile.updatedAt || 0)) {
+            profile = cloudData;
+          }
+        }
+      } catch (_) {}
+
+      if (profile) {
+        enterApp(profile);
+      }
+    }
+
+    function renderRecentProfileChips() {
+      const localCache = JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}");
+      const profiles = Object.values(localCache);
+      const container = document.getElementById("savedAccountsContainer");
+      const list = document.getElementById("savedAccountsList");
+      if (!profiles.length) {
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+      list.innerHTML = profiles.map(p => `
+        <button type="button" onclick="prefillAccount('${p.email}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition cursor-pointer">
+          👤 ${escapeHtml(p.name)} (${p.score || 0} pts)
+        </button>
+      `).join("");
+    }
+
+    window.prefillAccount = function(email) {
+      switchAuthMode("login");
+      document.getElementById("authEmail").value = email;
+      document.getElementById("authPassword").focus();
+    };
+
+    function enterApp(profile) {
+      activeStudent = {
+        email: profile.email,
+        name: profile.name || profile.email.split("@")[0],
+        passHash: profile.passHash || "",
         score: Number(profile.score) || 0,
+        streak: Number(profile.streak) || 0,
         bestStreak: Number(profile.bestStreak) || 0,
-        masteredCount: computeMasteredFromRwMap(profile.rwMap || {}),
         rwMap: profile.rwMap || {},
-        needsPractice: profile.needsPractice || {},
-        lastUpdated: Date.now()
+        needsPractice: Array.isArray(profile.needsPractice) ? profile.needsPractice : [],
+        updatedAt: profile.updatedAt || Date.now()
       };
 
-      document.getElementById('authGateOverlay').classList.add('hidden');
-      syncHeaderUI();
-      await saveActiveStudentProfile();
-      refreshAllActivities();
-    }
+      localStorage.setItem(LOCAL_SESSION_KEY, activeStudent.email);
+      saveLocalCache(activeStudent);
 
-    window.handleManualLogout = async function () {
-      if (currentStudentProfile) {
-        await saveActiveStudentProfile();
-      }
-      currentStudentProfile = null;
-      await setActiveSessionEmail('');
-      document.getElementById('authPasswordInput').value = '';
-      document.getElementById('authFormError').classList.add('hidden');
-      renderSavedAccountChips();
-      document.getElementById('authGateOverlay').classList.remove('hidden');
-    };
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
 
-    function renderSavedAccountChips() {
-      const all = readAllAccountsSync();
-      const accounts = Object.values(all).filter((a) => a && a.email);
-      const section = document.getElementById('savedAccountsQuickSection');
-      const list = document.getElementById('savedAccountsChipList');
-      if (!section || !list) return;
+      document.getElementById("headerStudentName").textContent = activeStudent.name;
+      document.getElementById("headerStudentEmail").textContent = activeStudent.email;
 
-      if (accounts.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      section.classList.remove('hidden');
-      list.innerHTML = accounts
-        .sort((a, b) => (b.lastUpdated || 0) - (a.lastUpdated || 0))
-        .map(
-          (acc) => `
-          <button type="button" onclick="prefillSavedAccount('${acc.email.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-indigo-50 border border-stone-200 hover:border-indigo-300 text-xs font-bold text-sumi flex items-center gap-2 transition cursor-pointer">
-            <span>👤 ${escapeHtml(acc.name || acc.email)}</span>
-            <span class="text-amber-700 font-extrabold">${acc.score || 0} pts</span>
-          </button>`
-        )
-        .join('');
-    }
-
-    window.prefillSavedAccount = function (email) {
-      setAuthFormMode('login');
-      document.getElementById('authEmailInput').value = email;
-      document.getElementById('authPasswordInput').focus();
-    };
-
-    async function initPermanentAuthBoot() {
-      // Load any IndexedDB records into memory first
-      const idbAccounts = await idbGet(STORAGE_ACCOUNTS_KEY);
-      if (idbAccounts && typeof idbAccounts === 'object') {
-        const merged = { ...idbAccounts, ...readAllAccountsSync() };
-        await writeAllAccounts(merged);
-      }
-
-      if (isCloudEnabled) {
-        const ok = await ensureCloudReady();
-        if (ok) attachCloudListeners();
-        const badge = document.getElementById('storageBackendBadge');
-        if (badge) badge.textContent = '☁️ Live Cloud Sync Active';
-      }
-
-      renderSavedAccountChips();
-
-      const savedEmail = await getActiveSessionEmail();
-      if (savedEmail) {
-        const restored = await fetchAccountByEmail(savedEmail);
-        if (restored) {
-          await completeStudentLogin(restored);
-          return;
-        }
-      }
-      document.getElementById('authGateOverlay').classList.remove('hidden');
-    }
-
-    function syncHeaderUI() {
-      if (!currentStudentProfile) return;
-      const mastered = computeMasteredFromRwMap(currentStudentProfile.rwMap);
-      currentStudentProfile.masteredCount = mastered;
-      document.getElementById('headerStudentName').textContent = currentStudentProfile.name;
-      document.getElementById('headerScoreValue').textContent = currentStudentProfile.score || 0;
-      document.getElementById('headerMasteredValue').textContent = mastered;
-    }
-
-    function awardPoints(pts, newStreak = null) {
-      if (!currentStudentProfile) return;
-      currentStudentProfile.score = (Number(currentStudentProfile.score) || 0) + pts;
-      if (typeof newStreak === 'number' && newStreak > (currentStudentProfile.bestStreak || 0)) {
-        currentStudentProfile.bestStreak = newStreak;
-      }
-      syncHeaderUI();
-      saveActiveStudentProfile();
-    }
-
-    // =========================================================================
-    // SCOPE FILTERING & TAB SWITCHING
-    // =========================================================================
-    function getFilteredKanjiPool() {
-      if (currentScope === 'ALL') return KANJI_DATA;
-      if (currentScope === 'NEEDS_PRACTICE') {
-        const np = currentStudentProfile?.needsPractice || {};
-        const flagged = KANJI_DATA.filter((k) => np[k.id]);
-        return flagged.length > 0 ? flagged : KANJI_DATA;
-      }
-      if (currentScope === 'iiTomo 2' || currentScope === 'iiTomo 3/4') {
-        return KANJI_DATA.filter((k) => k.book === currentScope);
-      }
-      return KANJI_DATA.filter((k) => k.unit === currentScope);
-    }
-
-    function updateScopeCountBadge() {
-      const pool = getFilteredKanjiPool();
-      const badge = document.getElementById('scopeCountBadge');
-      if (badge) badge.textContent = `${pool.length} kanji`;
-    }
-
-    window.handleScopeChange = function () {
-      currentScope = document.getElementById('scopeFilterSelect').value;
-      updateScopeCountBadge();
-      refreshAllActivities();
-    };
-
-    window.switchTab = function (tabName) {
-      activeTab = tabName;
-      const tabs = ['quiz', 'match', 'flashcards', 'booklet', 'leaderboard'];
-      tabs.forEach((t) => {
-        const viewEl = document.getElementById(`view-${t}`);
-        const btnEl = document.getElementById(`tabBtn-${t}`);
-        if (viewEl) viewEl.classList.toggle('hidden', t !== tabName);
-        if (btnEl) {
-          btnEl.className =
-            t === tabName
-              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigoJp text-white shadow-xs transition cursor-pointer'
-              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition cursor-pointer';
-        }
-      });
-
-      if (tabName === 'quiz') renderNextQuizQuestion();
-      if (tabName === 'match') startNewMatchRound();
-      if (tabName === 'flashcards') renderFlashcard();
-      if (tabName === 'booklet') {
-        renderBookletList();
-        resizeStrokeCanvas();
-      }
-      if (tabName === 'leaderboard') renderLeaderboardView();
-    };
-
-    function refreshAllActivities() {
-      renderNextQuizQuestion();
-      startNewMatchRound();
-      flashcardIndex = 0;
-      flashcardDeck = [...getFilteredKanjiPool()];
-      renderFlashcard();
+      updateHeaderStats();
+      setBookletFilter("ALL");
+      nextQuizQuestion();
       renderBookletList();
-      if (activeTab === 'leaderboard') renderLeaderboardView();
+      selectPadKanji(KANJI_DATA[0].id);
+      renderLeaderboardTable();
+      scheduleBackgroundSave(true);
     }
 
-    // =========================================================================
-    // ACTIVITY 1: KANJI QUIZ ENGINE
-    // =========================================================================
-    let quizTopic = 'mixed';
-    let quizStreak = 0;
-    let quizAnsweredCount = 0;
-    let quizQuestionAnswered = false;
-    let currentQuizQuestion = null;
-
-    window.setQuizTopic = function (topic) {
-      quizTopic = topic;
-      ['mixed', 'reading', 'vocab', 'meaning'].forEach((t) => {
-        const btn = document.getElementById(`qTopic-${t}`);
-        if (btn) {
-          btn.className =
-            t === topic
-              ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigoJp text-white cursor-pointer'
-              : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
-        }
-      });
-      renderNextQuizQuestion();
+    window.logoutStudent = async function() {
+      await flushSaveToCloud();
+      localStorage.removeItem(LOCAL_SESSION_KEY);
+      activeStudent = null;
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("authPassword").value = "";
+      renderRecentProfileChips();
     };
 
-    function pickRandomItems(arr, count) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy.slice(0, count);
+    // =========================================================================
+    // AUTOMATIC BACKGROUND CLOUD PERSISTENCE
+    // =========================================================================
+    function saveLocalCache(student) {
+      const cache = JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}");
+      cache[student.email] = student;
+      localStorage.setItem(LOCAL_PROFILES_KEY, JSON.stringify(cache));
     }
 
-    window.renderNextQuizQuestion = function () {
-      const pool = getFilteredKanjiPool();
-      const target = pool[Math.floor(Math.random() * pool.length)];
-      const modes = ['reading', 'vocab', 'meaning'];
-      const activeMode = quizTopic === 'mixed' ? modes[Math.floor(Math.random() * modes.length)] : quizTopic;
+    function scheduleBackgroundSave(immediate = false) {
+      if (!activeStudent) return;
+      activeStudent.updatedAt = Date.now();
+      saveLocalCache(activeStudent);
+      updateHeaderStats();
 
-      let instruction = '';
-      let prompt = '';
-      let subHint = '';
-      let correctAnswer = '';
-      let distractors = [];
+      const pill = document.getElementById("syncStatusPill");
+      if (pill) {
+        pill.textContent = "⏳ Saving...";
+        pill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200";
+      }
 
-      if (activeMode === 'vocab' && target.examples && target.examples.length > 0) {
-        const ex = target.examples[Math.floor(Math.random() * target.examples.length)];
-        instruction = 'Select the correct reading for this booklet word:';
-        prompt = ex.w;
-        subHint = `Meaning: ${ex.m}`;
-        correctAnswer = ex.r;
-        const otherWords = KANJI_DATA.flatMap((k) => k.examples || [])
-          .map((e) => e.r)
-          .filter((r) => r !== correctAnswer);
-        distractors = pickRandomItems([...new Set(otherWords)], 3);
-      } else if (activeMode === 'meaning') {
-        instruction = 'What is the English meaning of this Kanji?';
-        prompt = target.kanji;
-        subHint = `Readings: ${target.readings.join(' / ')}`;
-        correctAnswer = target.meaning;
-        const otherMeanings = KANJI_DATA.map((k) => k.meaning).filter((m) => m !== correctAnswer);
-        distractors = pickRandomItems([...new Set(otherMeanings)], 3);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        flushSaveToCloud();
+      }, immediate ? 150 : 900);
+    }
+
+    async function flushSaveToCloud() {
+      if (!activeStudent) return;
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth).catch(() => {});
+        }
+        await persistProfileEverywhere(activeStudent);
+        const pill = document.getElementById("syncStatusPill");
+        if (pill) {
+          const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          pill.textContent = `☁️ Saved ${t}`;
+          pill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        }
+      } catch (err) {
+        console.warn("Background cloud save retry queued:", err);
+        const pill = document.getElementById("syncStatusPill");
+        if (pill) {
+          pill.textContent = "💾 Saved Locally";
+          pill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200";
+        }
+      }
+    }
+
+    async function persistProfileEverywhere(student) {
+      saveLocalCache(student);
+      const masteredCount = getMasteredCount(student.rwMap);
+
+      await setDoc(doc(db, "studentAccounts", student.email), {
+        email: student.email,
+        name: student.name,
+        passHash: student.passHash,
+        score: student.score,
+        streak: student.streak,
+        bestStreak: student.bestStreak,
+        rwMap: student.rwMap,
+        needsPractice: student.needsPractice,
+        updatedAt: Date.now()
+      }, { merge: true });
+
+      await setDoc(doc(db, "kanjiLeaderboard", student.email), {
+        email: student.email,
+        name: student.name,
+        score: student.score,
+        bestStreak: student.bestStreak,
+        masteredCount,
+        updatedAt: Date.now()
+      }, { merge: true });
+    }
+
+    window.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushSaveToCloud();
+    });
+    window.addEventListener("beforeunload", () => {
+      if (activeStudent) saveLocalCache(activeStudent);
+    });
+
+    function updateHeaderStats() {
+      if (!activeStudent) return;
+      document.getElementById("statScore").textContent = activeStudent.score;
+      document.getElementById("statStreak").textContent = `${activeStudent.streak} 🔥`;
+      document.getElementById("statMastered").textContent = `${getMasteredCount(activeStudent.rwMap)}/105`;
+      document.getElementById("focusCount").textContent = activeStudent.needsPractice.length;
+    }
+
+    // =========================================================================
+    // FILTERING & NAVIGATION
+    // =========================================================================
+    function getFilteredPool() {
+      if (currentFilter === "ALL") return KANJI_DATA;
+      if (currentFilter === "FOCUS") {
+        const set = new Set(activeStudent ? activeStudent.needsPractice : []);
+        const filtered = KANJI_DATA.filter(k => set.has(k.id));
+        return filtered.length ? filtered : KANJI_DATA;
+      }
+      return KANJI_DATA.filter(k => k.booklet === currentFilter);
+    }
+
+    window.setBookletFilter = function(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        if (filter === "FOCUS" && active) {
+          btn.className = "filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white";
+        } else if (btn.dataset.filter === "FOCUS") {
+          btn.className = "filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100";
+        } else {
+          btn.className = active
+            ? "filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+            : "filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100";
+        }
+      });
+
+      const pool = getFilteredPool();
+      document.getElementById("activePoolCount").textContent = pool.length;
+      flashcardDeck = [...pool];
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      renderFlashcard();
+      nextQuizQuestion();
+      renderBookletList();
+    };
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(t => {
+        t.className = "nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap cursor-pointer";
+      });
+      document.getElementById(`nav-${tabName}`).className = "nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap cursor-pointer";
+
+      if (tabName === "speed" && !speedTimerInterval) startSpeedMatch();
+      if (tabName === "flashcards") renderFlashcard();
+      if (tabName === "booklet") renderBookletList();
+      if (tabName === "leaderboard") renderLeaderboardTable();
+    };
+
+    // =========================================================================
+    // ACTIVITY 1: KANJI QUIZ
+    // =========================================================================
+    window.nextQuizQuestion = function() {
+      const pool = getFilteredPool();
+      currentQuizItem = pool[Math.floor(Math.random() * pool.length)];
+      quizAnswered = false;
+
+      let mode = document.getElementById("quizModeSelect").value;
+      if (mode === "mixed") {
+        const modes = ["meaning", "reading", "reverse"];
+        mode = modes[Math.floor(Math.random() * modes.length)];
+      }
+
+      document.getElementById("quizBookletTag").textContent = currentQuizItem.booklet;
+      document.getElementById("quizFeedback").classList.add("hidden");
+      updateQuizFocusBtn();
+
+      const promptLabel = document.getElementById("quizPromptLabel");
+      const promptMain = document.getElementById("quizPromptMain");
+      const promptHint = document.getElementById("quizPromptHint");
+
+      // Pick 3 distractors
+      const distractors = [...KANJI_DATA]
+        .filter(k => k.id !== currentQuizItem.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
+
+      if (mode === "meaning") {
+        promptLabel.textContent = "What is the English meaning of this Kanji?";
+        promptMain.textContent = currentQuizItem.kanji;
+        promptMain.className = "jp text-6xl sm:text-7xl font-black text-slate-900 select-none";
+        promptHint.textContent = "";
+      } else if (mode === "reading") {
+        promptLabel.textContent = "Select the correct Hiragana reading:";
+        promptMain.textContent = currentQuizItem.kanji;
+        promptMain.className = "jp text-6xl sm:text-7xl font-black text-slate-900 select-none";
+        promptHint.textContent = `Hint: ${currentQuizItem.meaning}`;
       } else {
-        instruction = 'Select the reading(s) for this Kanji:';
-        prompt = target.kanji;
-        subHint = `Meaning: ${target.meaning}`;
-        correctAnswer = target.readings.join(' / ');
-        const otherReadings = KANJI_DATA.map((k) => k.readings.join(' / ')).filter((r) => r !== correctAnswer);
-        distractors = pickRandomItems([...new Set(otherReadings)], 3);
+        promptLabel.textContent = "Which Kanji matches this meaning?";
+        promptMain.textContent = currentQuizItem.meaning;
+        promptMain.className = "text-3xl sm:text-4xl font-extrabold text-indigo-700 select-none py-3";
+        promptHint.textContent = `Reading: ${currentQuizItem.reading}`;
       }
 
-      const choices = pickRandomItems([correctAnswer, ...distractors], 4);
-      currentQuizQuestion = { target, correctAnswer, choices };
-      quizQuestionAnswered = false;
-
-      document.getElementById('quizMetaLabel').textContent = `#${target.id} • ${target.unit}`;
-      document.getElementById('quizInstructionText').textContent = instruction;
-      document.getElementById('quizPromptDisplay').textContent = prompt;
-      document.getElementById('quizSubHintText').textContent = subHint;
-
-      const fb = document.getElementById('quizFeedbackBox');
-      fb.classList.add('hidden');
-
-      const grid = document.getElementById('quizOptionsGrid');
-      grid.innerHTML = choices
-        .map(
-          (choice, idx) => `
-          <button onclick="submitQuizAnswer(${idx})" id="quizChoiceBtn-${idx}" class="p-4 rounded-2xl border-2 border-stone-200 hover:border-indigoJp bg-stone-50 hover:bg-indigo-50/40 font-jp font-bold text-base sm:text-lg text-sumi flex items-center gap-3 transition cursor-pointer">
-            <span class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-xs font-sans font-extrabold text-stone-500 flex items-center justify-center shrink-0">${idx + 1}</span>
-            <span>${escapeHtml(choice)}</span>
-          </button>`
-        )
-        .join('');
+      const grid = document.getElementById("quizOptionsGrid");
+      grid.innerHTML = choices.map(c => {
+        const label = mode === "meaning" ? c.meaning : mode === "reading" ? c.reading : c.kanji;
+        const jpClass = mode === "meaning" ? "" : "jp text-lg";
+        return `
+          <button onclick="submitQuizChoice(${c.id}, this)" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-bold text-slate-800 transition cursor-pointer ${jpClass}">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join("");
     };
 
-    window.submitQuizAnswer = function (idx) {
-      if (quizQuestionAnswered || !currentQuizQuestion) return;
-      quizQuestionAnswered = true;
-      quizAnsweredCount++;
-      document.getElementById('quizAnsweredText').textContent = quizAnsweredCount;
+    window.submitQuizChoice = function(chosenId, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
 
-      const chosen = currentQuizQuestion.choices[idx];
-      const isCorrect = chosen === currentQuizQuestion.correctAnswer;
-      const fb = document.getElementById('quizFeedbackBox');
-
-      currentQuizQuestion.choices.forEach((c, i) => {
-        const btn = document.getElementById(`quizChoiceBtn-${i}`);
-        if (!btn) return;
-        btn.disabled = true;
-        if (c === currentQuizQuestion.correctAnswer) {
-          btn.className = 'p-4 rounded-2xl border-2 border-matcha bg-emerald-50 font-jp font-bold text-base sm:text-lg text-matcha flex items-center gap-3';
-        } else if (i === idx && !isCorrect) {
-          btn.className = 'p-4 rounded-2xl border-2 border-vermilion bg-rose-50 font-jp font-bold text-base sm:text-lg text-vermilion flex items-center gap-3';
-        }
-      });
+      const isCorrect = chosenId === currentQuizItem.id;
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("hidden");
 
       if (isCorrect) {
-        quizStreak++;
-        const bonus = quizStreak >= 3 ? 5 : 0;
-        const earned = 10 + bonus;
-        awardPoints(earned, quizStreak);
-        fb.className = 'mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-left flex flex-wrap items-center justify-between gap-3';
-        fb.innerHTML = `
-          <div>
-            <p class="font-extrabold text-matcha text-sm">✓ Correct! +${earned} pts ${bonus ? '(🔥 Streak Bonus!)' : ''}</p>
-            <p class="text-xs text-stone-600 mt-0.5">${currentQuizQuestion.target.kanji} (${currentQuizQuestion.target.readings.join(' / ')}) — ${currentQuizQuestion.target.meaning}</p>
-          </div>
-          <button onclick="renderNextQuizQuestion()" class="px-4 py-2 rounded-xl bg-matcha text-white text-xs font-bold hover:opacity-90 cursor-pointer">
-            Next Question →
-          </button>`;
-      } else {
-        quizStreak = 0;
-        if (currentStudentProfile) {
-          currentStudentProfile.needsPractice[currentQuizQuestion.target.id] = true;
-          saveActiveStudentProfile();
+        btnEl.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+        activeStudent.score += 10;
+        activeStudent.streak += 1;
+        if (activeStudent.streak > activeStudent.bestStreak) {
+          activeStudent.bestStreak = activeStudent.streak;
         }
-        fb.className = 'mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-left flex flex-wrap items-center justify-between gap-3';
-        fb.innerHTML = `
-          <div>
-            <p class="font-extrabold text-vermilion text-sm">✗ Correct answer: <span class="font-jp">${escapeHtml(currentQuizQuestion.correctAnswer)}</span></p>
-            <p class="text-xs text-stone-600 mt-0.5">Added ${currentQuizQuestion.target.kanji} to ★ Needs Practice.</p>
-          </div>
-          <button onclick="renderNextQuizQuestion()" class="px-4 py-2 rounded-xl bg-vermilion text-white text-xs font-bold hover:opacity-90 cursor-pointer">
-            Next Question →
-          </button>`;
+        fb.className = "mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm font-medium";
+        fb.innerHTML = `✅ <strong>Correct! (+10 pts)</strong> — <span class="jp font-bold">${currentQuizItem.kanji}</span> (${currentQuizItem.reading}) = <strong>${currentQuizItem.meaning}</strong> • <span class="jp text-xs">${currentQuizItem.example}</span>`;
+      } else {
+        btnEl.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+        activeStudent.streak = 0;
+        if (!activeStudent.needsPractice.includes(currentQuizItem.id)) {
+          activeStudent.needsPractice.push(currentQuizItem.id);
+        }
+        fb.className = "mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900 text-sm font-medium";
+        fb.innerHTML = `❌ <strong>Not quite!</strong> <span class="jp font-bold">${currentQuizItem.kanji}</span> is read <span class="jp font-bold">${currentQuizItem.reading}</span> and means <strong>${currentQuizItem.meaning}</strong>. (Added to 🎯 Needs Practice)`;
       }
 
-      document.getElementById('quizStreakText').textContent = quizStreak;
-      fb.classList.remove('hidden');
+      updateQuizFocusBtn();
+      scheduleBackgroundSave();
     };
 
-    // =========================================================================
-    // ACTIVITY 2: SPEED MATCH GAME
-    // =========================================================================
-    let matchTiles = [];
-    let selectedMatchTileIndex = null;
-    let matchedPairCount = 0;
-    let matchStartTime = 0;
-    let matchTimerInterval = null;
-
-    window.startNewMatchRound = function () {
-      if (matchTimerInterval) clearInterval(matchTimerInterval);
-      const pool = getFilteredKanjiPool();
-      const chosen = pickRandomItems(pool, Math.min(6, pool.length));
-      matchedPairCount = 0;
-      selectedMatchTileIndex = null;
-
-      document.getElementById('matchCompleteBanner').classList.add('hidden');
-
-      const rawTiles = [];
-      chosen.forEach((item) => {
-        rawTiles.push({ pairId: item.id, type: 'kanji', text: item.kanji, matched: false });
-        rawTiles.push({
-          pairId: item.id,
-          type: 'clue',
-          text: `${item.readings[0]} • ${item.meaning}`,
-          matched: false
-        });
-      });
-
-      matchTiles = pickRandomItems(rawTiles, rawTiles.length);
-      renderMatchGrid();
-
-      matchStartTime = performance.now();
-      matchTimerInterval = setInterval(() => {
-        const elapsed = ((performance.now() - matchStartTime) / 1000).toFixed(1);
-        const timerEl = document.getElementById('matchTimerText');
-        if (timerEl) timerEl.textContent = elapsed;
-      }, 100);
+    window.toggleCurrentQuizFocus = function() {
+      if (!activeStudent || !currentQuizItem) return;
+      const idx = activeStudent.needsPractice.indexOf(currentQuizItem.id);
+      if (idx === -1) activeStudent.needsPractice.push(currentQuizItem.id);
+      else activeStudent.needsPractice.splice(idx, 1);
+      updateQuizFocusBtn();
+      scheduleBackgroundSave();
     };
 
-    function renderMatchGrid() {
-      const grid = document.getElementById('matchCardsGrid');
-      if (!grid) return;
-      grid.innerHTML = matchTiles
-        .map((tile, idx) => {
-          if (tile.matched) {
-            return `<div class="h-24 sm:h-28 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex items-center justify-center text-matcha font-bold text-xs opacity-60">✓ Matched</div>`;
-          }
-          const isSelected = selectedMatchTileIndex === idx;
-          const baseStyle = isSelected
-            ? 'border-indigoJp bg-indigo-50 ring-2 ring-indigoJp text-indigoJp'
-            : 'border-stone-200 bg-white hover:border-indigo-300 text-sumi';
-          const fontStyle = tile.type === 'kanji' ? 'font-jp text-3xl sm:text-4xl font-black' : 'font-jp text-xs sm:text-sm font-bold px-2';
-          return `
-            <button onclick="handleMatchTileTap(${idx})" class="h-24 sm:h-28 rounded-2xl border-2 ${baseStyle} ${fontStyle} shadow-xs flex items-center justify-center text-center transition cursor-pointer">
-              ${escapeHtml(tile.text)}
-            </button>`;
-        })
-        .join('');
+    function updateQuizFocusBtn() {
+      if (!activeStudent || !currentQuizItem) return;
+      const flagged = activeStudent.needsPractice.includes(currentQuizItem.id);
+      const btn = document.getElementById("quizFocusBtn");
+      btn.textContent = flagged ? "★ Flagged in Needs Practice" : "☆ Flag for Extra Practice";
+      btn.className = flagged
+        ? "text-xs font-bold text-rose-600 cursor-pointer"
+        : "text-xs font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer";
     }
 
-    window.handleMatchTileTap = function (idx) {
-      const tile = matchTiles[idx];
-      if (!tile || tile.matched) return;
+    // =========================================================================
+    // ACTIVITY 2: SPEED MATCH
+    // =========================================================================
+    window.startSpeedMatch = function() {
+      clearInterval(speedTimerInterval);
+      speedSecondsLeft = 60;
+      document.getElementById("speedTimer").textContent = "60";
+      document.getElementById("speedSummary").classList.add("hidden");
+      document.getElementById("speedBoard").classList.remove("hidden");
 
-      if (selectedMatchTileIndex === null) {
-        selectedMatchTileIndex = idx;
-        renderMatchGrid();
-        return;
-      }
+      loadSpeedMatchBatch();
 
-      if (selectedMatchTileIndex === idx) {
-        selectedMatchTileIndex = null;
-        renderMatchGrid();
-        return;
-      }
-
-      const first = matchTiles[selectedMatchTileIndex];
-      if (first.pairId === tile.pairId && first.type !== tile.type) {
-        first.matched = true;
-        tile.matched = true;
-        matchedPairCount++;
-        selectedMatchTileIndex = null;
-        renderMatchGrid();
-
-        const totalPairs = matchTiles.length / 2;
-        if (matchedPairCount >= totalPairs) {
-          clearInterval(matchTimerInterval);
-          const finalSec = Number(((performance.now() - matchStartTime) / 1000).toFixed(1));
-          const speedBonus = finalSec < 25 ? 25 : 0;
-          const totalPts = 50 + speedBonus;
-          awardPoints(totalPts);
-
-          const banner = document.getElementById('matchCompleteBanner');
-          const msg = document.getElementById('matchCompleteMsg');
-          msg.textContent = `🎉 Cleared in ${finalSec}s! Earned +${totalPts} pts ${speedBonus ? '(⚡ Speed Bonus +25!)' : ''}`;
-          banner.classList.remove('hidden');
+      speedTimerInterval = setInterval(() => {
+        speedSecondsLeft--;
+        document.getElementById("speedTimer").textContent = String(speedSecondsLeft);
+        if (speedSecondsLeft <= 0) {
+          clearInterval(speedTimerInterval);
+          speedTimerInterval = null;
+          document.getElementById("speedBoard").classList.add("hidden");
+          document.getElementById("speedSummary").classList.remove("hidden");
+          document.getElementById("speedSummaryText").textContent = `Time's up! Your total score is now ${activeStudent.score} pts.`;
         }
-      } else {
-        selectedMatchTileIndex = idx;
-        renderMatchGrid();
+      }, 1000);
+    };
+
+    function loadSpeedMatchBatch() {
+      const pool = getFilteredPool();
+      speedCurrentPairs = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+      speedMatchedIds = new Set();
+      speedSelectedKanji = null;
+      speedSelectedMeaning = null;
+      renderSpeedTiles();
+    }
+
+    function renderSpeedTiles() {
+      const kCol = document.getElementById("speedKanjiCol");
+      const mCol = document.getElementById("speedMeaningCol");
+
+      const shuffledMeanings = [...speedCurrentPairs].sort((a, b) => a.meaning.localeCompare(b.meaning));
+
+      kCol.innerHTML = speedCurrentPairs.map(item => {
+        const matched = speedMatchedIds.has(item.id);
+        const selected = speedSelectedKanji === item.id;
+        return `
+          <button onclick="selectSpeedTile('kanji', ${item.id})" ${matched ? "disabled" : ""}
+            class="w-full py-3.5 px-4 rounded-2xl border-2 font-black jp text-2xl transition cursor-pointer ${
+              matched ? "bg-emerald-50 border-emerald-200 text-emerald-400 opacity-50" :
+              selected ? "bg-indigo-600 border-indigo-600 text-white shadow" :
+              "bg-white border-slate-200 hover:border-indigo-400 text-slate-900"
+            }">
+            ${item.kanji}
+          </button>
+        `;
+      }).join("");
+
+      mCol.innerHTML = shuffledMeanings.map(item => {
+        const matched = speedMatchedIds.has(item.id);
+        const selected = speedSelectedMeaning === item.id;
+        return `
+          <button onclick="selectSpeedTile('meaning', ${item.id})" ${matched ? "disabled" : ""}
+            class="w-full py-4 px-4 rounded-2xl border-2 font-bold text-sm transition cursor-pointer ${
+              matched ? "bg-emerald-50 border-emerald-200 text-emerald-400 opacity-50" :
+              selected ? "bg-indigo-600 border-indigo-600 text-white shadow" :
+              "bg-white border-slate-200 hover:border-indigo-400 text-slate-800"
+            }">
+            ${escapeHtml(item.meaning)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.selectSpeedTile = function(side, id) {
+      if (side === "kanji") speedSelectedKanji = id;
+      else speedSelectedMeaning = id;
+
+      if (speedSelectedKanji !== null && speedSelectedMeaning !== null) {
+        if (speedSelectedKanji === speedSelectedMeaning) {
+          speedMatchedIds.add(id);
+          activeStudent.score += 15;
+          activeStudent.streak += 1;
+          if (activeStudent.streak > activeStudent.bestStreak) {
+            activeStudent.bestStreak = activeStudent.streak;
+          }
+          scheduleBackgroundSave();
+          if (speedMatchedIds.size === speedCurrentPairs.length) {
+            setTimeout(loadSpeedMatchBatch, 250);
+          }
+        } else {
+          activeStudent.streak = 0;
+          updateHeaderStats();
+        }
+        speedSelectedKanji = null;
+        speedSelectedMeaning = null;
       }
+      renderSpeedTiles();
     };
 
     // =========================================================================
     // ACTIVITY 3: FLASHCARDS
     // =========================================================================
-    let flashcardDeck = [...KANJI_DATA];
-    let flashcardIndex = 0;
-    let flashcardFlipped = false;
-
     function renderFlashcard() {
-      if (flashcardDeck.length === 0) flashcardDeck = [...KANJI_DATA];
-      if (flashcardIndex >= flashcardDeck.length) flashcardIndex = 0;
-      const item = flashcardDeck[flashcardIndex];
+      if (!flashcardDeck.length) flashcardDeck = [...KANJI_DATA];
+      const item = flashcardDeck[flashcardIndex % flashcardDeck.length];
+      document.getElementById("flashcardCounter").textContent = `Card ${(flashcardIndex % flashcardDeck.length) + 1} of ${flashcardDeck.length}`;
+      document.getElementById("fcBookletFront").textContent = item.booklet;
+      document.getElementById("fcKanji").textContent = item.kanji;
+      document.getElementById("fcKanjiBack").textContent = item.kanji;
+      document.getElementById("fcMeaning").textContent = item.meaning;
+      document.getElementById("fcReading").textContent = item.reading;
+      document.getElementById("fcExample").textContent = item.example;
 
-      flashcardFlipped = false;
-      const inner = document.getElementById('flashcardInner');
-      if (inner) inner.classList.remove('rotate-y-180');
+      const inner = document.getElementById("flashcardInner");
+      inner.classList.toggle("rotate-y-180", flashcardFlipped);
 
-      document.getElementById('flashcardCounterText').textContent = `Card ${flashcardIndex + 1} of ${flashcardDeck.length}`;
-      document.getElementById('fcFrontBadge').textContent = `#${item.id} • ${item.unit}`;
-      document.getElementById('fcFrontKanji').textContent = item.kanji;
-
-      document.getElementById('fcBackKanji').textContent = item.kanji;
-      document.getElementById('fcBackMeaning').textContent = item.meaning;
-      document.getElementById('fcBackReadings').textContent = item.readings.join(' / ');
-      document.getElementById('fcBackUnit').textContent = `#${item.id} • ${item.unit}`;
-
-      document.getElementById('fcBackExamples').innerHTML = (item.examples || [])
-        .map(
-          (ex) => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 text-xs">
-            <span class="font-jp font-bold text-sumi text-sm">${escapeHtml(ex.w)} <span class="text-stone-400 font-normal">(${escapeHtml(ex.r)})</span></span>
-            <span class="font-semibold text-stone-600">${escapeHtml(ex.m)}</span>
-          </div>`
-        )
-        .join('');
-
-      const isStarred = !!currentStudentProfile?.needsPractice?.[item.id];
-      const starBtn = document.getElementById('flashcardStarBtn');
-      starBtn.textContent = isStarred ? '★ Needs Practice' : '☆ Needs Practice';
-      starBtn.className = isStarred
-        ? 'px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 text-xs font-extrabold cursor-pointer'
-        : 'px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer';
+      const rw = activeStudent && activeStudent.rwMap[item.id];
+      const isDone = rw && rw.r && rw.w;
+      const btn = document.getElementById("fcMasterBtn");
+      btn.textContent = isDone ? "★ Mastered (R & W)" : "✓ Mark R & W Done";
     }
 
-    window.flipCurrentFlashcard = function () {
+    window.flipFlashcard = function() {
       flashcardFlipped = !flashcardFlipped;
-      const inner = document.getElementById('flashcardInner');
-      if (inner) inner.classList.toggle('rotate-y-180', flashcardFlipped);
-    };
-
-    window.stepFlashcard = function (delta) {
-      flashcardIndex = (flashcardIndex + delta + flashcardDeck.length) % flashcardDeck.length;
       renderFlashcard();
     };
 
-    window.shuffleFlashcards = function () {
-      flashcardDeck = pickRandomItems(flashcardDeck, flashcardDeck.length);
+    window.nextFlashcard = function() {
+      flashcardFlipped = false;
+      flashcardIndex = (flashcardIndex + 1) % flashcardDeck.length;
+      renderFlashcard();
+    };
+
+    window.prevFlashcard = function() {
+      flashcardFlipped = false;
+      flashcardIndex = (flashcardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
+      renderFlashcard();
+    };
+
+    window.shuffleFlashcards = function() {
+      flashcardDeck.sort(() => Math.random() - 0.5);
       flashcardIndex = 0;
+      flashcardFlipped = false;
       renderFlashcard();
     };
 
-    window.toggleCurrentFlashcardPractice = function () {
-      if (!currentStudentProfile) return;
-      const item = flashcardDeck[flashcardIndex];
-      const current = !!currentStudentProfile.needsPractice[item.id];
-      if (current) delete currentStudentProfile.needsPractice[item.id];
-      else currentStudentProfile.needsPractice[item.id] = true;
-      saveActiveStudentProfile();
+    window.markFlashcardMastered = function() {
+      const item = flashcardDeck[flashcardIndex % flashcardDeck.length];
+      activeStudent.rwMap[item.id] = { r: true, w: true };
+      activeStudent.score += 5;
+      scheduleBackgroundSave();
       renderFlashcard();
     };
 
     // =========================================================================
-    // ACTIVITY 4: BOOKLET CHECKLIST & CANVAS STROKE PRACTICE PAD
+    // ACTIVITY 4: BOOKLET CHECKLIST & STROKE PAD
     // =========================================================================
-    let selectedPadKanji = KANJI_DATA[0];
-    let showPadGuide = true;
-    let isDrawingStroke = false;
+    const canvas = document.getElementById("strokeCanvas");
+    const ctx = canvas.getContext("2d");
+    let isDrawing = false;
 
-    function renderBookletList() {
-      const container = document.getElementById('bookletKanjiList');
-      if (!container) return;
-      const query = (document.getElementById('bookletSearchInput')?.value || '').trim().toLowerCase();
-      const pool = getFilteredKanjiPool().filter((item) => {
-        if (!query) return true;
-        return (
-          item.kanji.includes(query) ||
-          item.meaning.toLowerCase().includes(query) ||
-          item.readings.some((r) => r.includes(query)) ||
-          String(item.id) === query
-        );
-      });
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#1e1b4b";
 
-      const rwMap = currentStudentProfile?.rwMap || {};
-
-      container.innerHTML = pool
-        .map((item) => {
-          const state = rwMap[item.id] || { r: false, w: false };
-          const activeBorder = selectedPadKanji.id === item.id ? 'border-indigoJp bg-indigo-50/40' : 'border-stone-200 bg-white hover:bg-stone-50';
-          return `
-            <div onclick="selectKanjiForPad(${item.id})" class="p-3.5 rounded-2xl border ${activeBorder} flex items-center justify-between gap-3 transition cursor-pointer">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center font-jp text-2xl font-black text-sumi shrink-0">
-                  ${item.kanji}
-                </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold text-indigoJp">#${item.id}</span>
-                    <span class="text-xs font-bold text-stone-400 truncate">${item.unit}</span>
-                  </div>
-                  <p class="text-sm font-extrabold text-sumi truncate">${escapeHtml(item.meaning)}</p>
-                  <p class="font-jp text-xs font-semibold text-vermilion truncate">${escapeHtml(item.readings.join(' / '))}</p>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-                <label class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border ${state.r ? 'bg-emerald-50 border-emerald-300 text-matcha' : 'bg-stone-50 border-stone-200 text-stone-500'} text-xs font-extrabold cursor-pointer">
-                  <input type="checkbox" ${state.r ? 'checked' : ''} onchange="toggleKanjiRW(${item.id}, 'r', this.checked)" class="accent-emerald-600" />
-                  <span>R</span>
-                </label>
-                <label class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border ${state.w ? 'bg-emerald-50 border-emerald-300 text-matcha' : 'bg-stone-50 border-stone-200 text-stone-500'} text-xs font-extrabold cursor-pointer">
-                  <input type="checkbox" ${state.w ? 'checked' : ''} onchange="toggleKanjiRW(${item.id}, 'w', this.checked)" class="accent-emerald-600" />
-                  <span>W</span>
-                </label>
-              </div>
-            </div>`;
-        })
-        .join('');
-    }
-
-    window.toggleKanjiRW = function (kanjiId, field, checked) {
-      if (!currentStudentProfile) return;
-      if (!currentStudentProfile.rwMap[kanjiId]) {
-        currentStudentProfile.rwMap[kanjiId] = { r: false, w: false };
-      }
-      const prev = !!currentStudentProfile.rwMap[kanjiId][field];
-      currentStudentProfile.rwMap[kanjiId][field] = checked;
-
-      if (checked && !prev) {
-        awardPoints(5);
-      } else {
-        syncHeaderUI();
-        saveActiveStudentProfile();
-      }
-      renderBookletList();
-    };
-
-    window.selectKanjiForPad = function (kanjiId) {
-      const found = KANJI_DATA.find((k) => k.id === kanjiId);
-      if (!found) return;
-      selectedPadKanji = found;
-      document.getElementById('padKanjiMeta').textContent = `#${found.id} • ${found.unit}`;
-      document.getElementById('padKanjiTitle').textContent = `Practice: ${found.kanji} (${found.meaning})`;
-      document.getElementById('padTraceGhost').textContent = found.kanji;
-      document.getElementById('padExamplesBox').innerHTML = (found.examples || [])
-        .map(
-          (ex) => `
-          <div class="flex justify-between text-stone-600">
-            <span class="font-jp font-bold text-sumi">${escapeHtml(ex.w)} (${escapeHtml(ex.r)})</span>
-            <span>${escapeHtml(ex.m)}</span>
-          </div>`
-        )
-        .join('');
-      clearStrokeCanvas();
-      renderBookletList();
-    };
-
-    window.togglePadGuide = function () {
-      showPadGuide = !showPadGuide;
-      document.getElementById('padTraceGhost').classList.toggle('hidden', !showPadGuide);
-      document.getElementById('padGuideToggleBtn').textContent = showPadGuide ? 'Guide: ON' : 'Guide: OFF';
-    };
-
-    window.markPadKanjiWritten = function () {
-      toggleKanjiRW(selectedPadKanji.id, 'w', true);
-    };
-
-    function resizeStrokeCanvas() {
-      const canvas = document.getElementById('strokePracticeCanvas');
-      if (!canvas) return;
+    function getCanvasPos(e) {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-      }
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
     }
 
-    window.clearStrokeCanvas = function () {
-      const canvas = document.getElementById('strokePracticeCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+    canvas.addEventListener("pointerdown", (e) => {
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      const pos = getCanvasPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+    window.addEventListener("pointerup", () => { isDrawing = false; });
+
+    window.clearStrokeCanvas = function() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     };
 
-    function setupStrokeCanvasEvents() {
-      const canvas = document.getElementById('strokePracticeCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+    window.togglePadGuide = function() {
+      padShowGuide = !padShowGuide;
+      document.getElementById("padWatermark").classList.toggle("hidden", !padShowGuide);
+      document.getElementById("padGuideBtn").textContent = padShowGuide ? "👁️ Hide Guide" : "👁️ Show Guide";
+    };
 
-      const getPos = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
-      };
+    window.selectPadKanji = function(id) {
+      const item = KANJI_DATA.find(k => k.id === id) || KANJI_DATA[0];
+      padCurrentKanji = item;
+      document.getElementById("padKanjiTitle").textContent = `${item.kanji} — ${item.meaning}`;
+      document.getElementById("padReading").textContent = item.reading;
+      document.getElementById("padWatermark").textContent = item.kanji;
+      document.getElementById("padExample").textContent = `Example: ${item.example}`;
+      clearStrokeCanvas();
+    };
 
-      const startDraw = (e) => {
-        if (canvas.width === 0) resizeStrokeCanvas();
-        isDrawingStroke = true;
-        const pos = getPos(e);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = '#1E293B';
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-      };
+    window.awardStrokePractice = function() {
+      if (!activeStudent || !padCurrentKanji) return;
+      const prev = activeStudent.rwMap[padCurrentKanji.id] || { r: false, w: false };
+      activeStudent.rwMap[padCurrentKanji.id] = { r: prev.r, w: true };
+      activeStudent.score += 5;
+      clearStrokeCanvas();
+      renderBookletList();
+      scheduleBackgroundSave();
+    };
 
-      const moveDraw = (e) => {
-        if (!isDrawingStroke) return;
-        e.preventDefault();
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-      };
+    window.toggleRW = function(id, type) {
+      const prev = activeStudent.rwMap[id] || { r: false, w: false };
+      prev[type] = !prev[type];
+      activeStudent.rwMap[id] = prev;
+      if (prev[type]) activeStudent.score += 5;
+      scheduleBackgroundSave();
+    };
 
-      const endDraw = () => {
-        isDrawingStroke = false;
-      };
+    window.toggleFocusItem = function(id) {
+      const idx = activeStudent.needsPractice.indexOf(id);
+      if (idx === -1) activeStudent.needsPractice.push(id);
+      else activeStudent.needsPractice.splice(idx, 1);
+      renderBookletList();
+      scheduleBackgroundSave();
+    };
 
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', endDraw);
-      window.addEventListener('resize', resizeStrokeCanvas);
-    }
+    window.renderBookletList = function() {
+      const query = (document.getElementById("bookletSearch").value || "").trim().toLowerCase();
+      const pool = getFilteredPool().filter(k =>
+        !query ||
+        k.kanji.includes(query) ||
+        k.meaning.toLowerCase().includes(query) ||
+        k.reading.toLowerCase().includes(query)
+      );
+
+      const tbody = document.getElementById("bookletTableBody");
+      tbody.innerHTML = pool.map(k => {
+        const rw = (activeStudent && activeStudent.rwMap[k.id]) || { r: false, w: false };
+        const isFocus = activeStudent && activeStudent.needsPractice.includes(k.id);
+        return `
+          <tr class="hover:bg-indigo-50/40 transition">
+            <td onclick="selectPadKanji(${k.id})" class="py-2.5 px-3 jp text-2xl font-black text-indigo-700 cursor-pointer hover:underline" title="Click to trace on pad">
+              ${k.kanji}
+            </td>
+            <td onclick="selectPadKanji(${k.id})" class="py-2.5 px-3 cursor-pointer">
+              <div class="font-bold text-slate-800 text-xs sm:text-sm">${escapeHtml(k.meaning)}</div>
+              <div class="jp text-xs text-slate-500">${escapeHtml(k.reading)}</div>
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">${k.booklet}</span>
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <input type="checkbox" ${rw.r ? "checked" : ""} onchange="toggleRW(${k.id}, 'r')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <input type="checkbox" ${rw.w ? "checked" : ""} onchange="toggleRW(${k.id}, 'w')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <button onclick="toggleFocusItem(${k.id})" class="text-base cursor-pointer ${isFocus ? "text-rose-600" : "text-slate-300 hover:text-rose-400"}">
+                ${isFocus ? "★" : "☆"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
 
     // =========================================================================
-    // ACTIVITY 5: CLASS LEADERBOARD
+    // ACTIVITY 5: LIVE CLASS LEADERBOARD
     // =========================================================================
-    function getSortedLeaderboardRows() {
-      const mergedMap = {};
-      Object.values(readAllAccountsSync()).forEach((acc) => {
-        if (acc && acc.email) {
-          mergedMap[acc.email] = {
-            email: acc.email,
-            name: acc.name || acc.email.split('@')[0],
-            score: Number(acc.score) || 0,
-            masteredCount: computeMasteredFromRwMap(acc.rwMap || {}),
-            bestStreak: Number(acc.bestStreak) || 0
-          };
-        }
-      });
+    function renderLeaderboardTable() {
+      const tbody = document.getElementById("leaderboardBody");
+      if (!tbody) return;
 
-      leaderboardRecords.forEach((rec) => {
-        if (rec && rec.email) {
-          const em = normalizeEmail(rec.email);
-          const existing = mergedMap[em];
-          if (!existing || (Number(rec.score) || 0) >= existing.score) {
-            mergedMap[em] = {
-              email: em,
-              name: rec.name || em.split('@')[0],
-              score: Number(rec.score) || 0,
-              masteredCount: Number(rec.masteredCount) || 0,
-              bestStreak: Number(rec.bestStreak) || 0
-            };
-          }
-        }
-      });
-
-      if (currentStudentProfile) {
-        mergedMap[currentStudentProfile.email] = {
-          email: currentStudentProfile.email,
-          name: currentStudentProfile.name,
-          score: Number(currentStudentProfile.score) || 0,
-          masteredCount: computeMasteredFromRwMap(currentStudentProfile.rwMap),
-          bestStreak: Number(currentStudentProfile.bestStreak) || 0
-        };
+      let rows = [...leaderboardRows];
+      if (activeStudent && !rows.some(r => r.email === activeStudent.email)) {
+        rows.push({
+          email: activeStudent.email,
+          name: activeStudent.name,
+          score: activeStudent.score,
+          bestStreak: activeStudent.bestStreak,
+          masteredCount: getMasteredCount(activeStudent.rwMap)
+        });
+        rows.sort((a, b) => (b.score || 0) - (a.score || 0));
       }
 
-      return Object.values(mergedMap).sort((a, b) => b.score - a.score || b.masteredCount - a.masteredCount);
-    }
-
-    function renderLeaderboardView() {
-      if (currentStudentProfile) {
-        document.getElementById('lbStudentHeading').textContent = `${currentStudentProfile.name} (${currentStudentProfile.email})`;
-        document.getElementById('lbMyScore').textContent = currentStudentProfile.score || 0;
-        document.getElementById('lbMyMastered').textContent = computeMasteredFromRwMap(currentStudentProfile.rwMap);
-        document.getElementById('lbMyStreak').textContent = currentStudentProfile.bestStreak || 0;
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No student scores recorded yet. Complete a quiz question to appear on the board!</td></tr>`;
+        return;
       }
 
-      const sorted = getSortedLeaderboardRows();
-      document.getElementById('lbParticipantCount').textContent = `${sorted.length} student${sorted.length === 1 ? '' : 's'}`;
-
-      const tbody = document.getElementById('leaderboardTableBody');
-      tbody.innerHTML = sorted
-        .map((row, idx) => {
-          const isMe = currentStudentProfile && row.email === currentStudentProfile.email;
-          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-          return `
-            <tr class="${isMe ? 'bg-indigo-50/70 font-bold' : 'hover:bg-stone-50'}">
-              <td class="py-3.5 px-5 font-extrabold text-sumi">${medal}</td>
-              <td class="py-3.5 px-5">
-                <span class="text-sumi font-bold">${escapeHtml(row.name)}</span>
-                ${isMe ? '<span class="ml-2 px-2 py-0.5 rounded-full bg-indigoJp text-white text-[10px] font-extrabold">YOU</span>' : ''}
-              </td>
-              <td class="py-3.5 px-5 text-right font-extrabold text-amber-700">${row.score} pts</td>
-              <td class="py-3.5 px-5 text-right font-bold text-indigoJp">${row.masteredCount}/105</td>
-              <td class="py-3.5 px-5 text-right font-bold text-orange-600">🔥 ${row.bestStreak}</td>
-            </tr>`;
-        })
-        .join('');
+      tbody.innerHTML = rows.map((r, i) => {
+        const isMe = activeStudent && r.email === activeStudent.email;
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+        return `
+          <tr class="${isMe ? "bg-indigo-50/70 font-bold" : "hover:bg-slate-50"}">
+            <td class="py-3 px-4 font-extrabold text-slate-700">${medal}</td>
+            <td class="py-3 px-4 text-slate-900">
+              ${escapeHtml(r.name || "Student")}
+              ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-indigo-600 text-white">You</span>' : ""}
+            </td>
+            <td class="py-3 px-4 text-right font-extrabold text-indigo-700">${r.score || 0} pts</td>
+            <td class="py-3 px-4 text-center text-amber-700 font-bold">${r.bestStreak || 0} 🔥</td>
+            <td class="py-3 px-4 text-center text-emerald-700 font-bold">${r.masteredCount || 0}/105</td>
+          </tr>
+        `;
+      }).join("");
     }
+
+    window.refreshLeaderboardNow = async function() {
+      await flushSaveToCloud();
+      renderLeaderboardTable();
+    };
+
+    window.exportLeaderboardCSV = function() {
+      const headers = ["Rank", "Name", "Email", "Points", "Best Streak", "Kanji Mastered (of 105)"];
+      const csvRows = [headers.join(",")];
+      leaderboardRows.forEach((r, idx) => {
+        csvRows.push([
+          idx + 1,
+          `"${(r.name || "").replace(/"/g, '""')}"`,
+          `"${(r.email || "").replace(/"/g, '""')}"`,
+          r.score || 0,
+          r.bestStreak || 0,
+          r.masteredCount || 0
+        ].join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `year10_kanji_leaderboard_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    // =========================================================================
-    // KEYBOARD SHORTCUTS, AUTOMATIC LIFECYCLE SAVES & STARTUP
-    // =========================================================================
-    document.addEventListener('keydown', (e) => {
-      if (!currentStudentProfile) return;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-
-      if (activeTab === 'quiz') {
-        if (['1', '2', '3', '4'].includes(e.key) && !quizQuestionAnswered) {
-          submitQuizAnswer(Number(e.key) - 1);
-        } else if (e.key === 'Enter' && quizQuestionAnswered) {
-          renderNextQuizQuestion();
-        }
-      } else if (activeTab === 'flashcards') {
-        if (e.code === 'Space') {
-          e.preventDefault();
-          flipCurrentFlashcard();
-        } else if (e.key === 'ArrowRight') {
-          stepFlashcard(1);
-        } else if (e.key === 'ArrowLeft') {
-          stepFlashcard(-1);
-        }
-      }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden' && currentStudentProfile) {
-        saveActiveStudentProfile();
-      }
-    });
-
-    window.addEventListener('pagehide', () => {
-      if (currentStudentProfile) saveActiveStudentProfile();
-    });
-
-    window.addEventListener('beforeunload', () => {
-      if (currentStudentProfile) saveActiveStudentProfile();
-    });
-
-    // Boot App
-    setupStrokeCanvasEvents();
-    selectKanjiForPad(1);
-    updateScopeCountBadge();
-    initPermanentAuthBoot();
+    // Boot
+    initFirebase();
   </script>
 </body>
 </html>
