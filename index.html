@@ -121,7 +121,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Year 10 Kanji Dojo</h1>
+              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">SPC Kanji Dojo</h1>
               <span id="syncStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 ☁️ Synced
               </span>
@@ -380,7 +380,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-6 bg-gradient-to-r from-indigo-900 to-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-extrabold">🏆 Year 10 Live Class Leaderboard</h2>
+              <h2 class="text-xl font-extrabold">🏆 SPC Live Student Leaderboard</h2>
               <p class="text-xs text-indigo-200 mt-0.5">Synced live via Firebase (<code class="text-amber-300">kanji-website-97ce6</code>) across all student devices.</p>
             </div>
             <div class="flex items-center gap-2">
@@ -1425,7 +1425,7 @@
       const url = URL.createObjectURL(new Blob(["\ufeff" + csvRows.join("\n")], { type: "text/csv;charset=utf-8" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = `year10_kanji_results_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `spc_kanji_results_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     };
