@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPC Kanji Dojo — iiTomo 105 Kanji</title>
+  <title>Year 10 Kanji Dojo — iiTomo Kanji</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm text-3xl jp font-black mb-2 shadow-inner">
           漢
         </div>
-        <h1 class="text-2xl font-extrabold tracking-tight">SPC Kanji Dojo</h1>
-        <p class="text-indigo-100 text-sm mt-1">iiTomo 1–4 &amp; Extra • 105 Kanji Mastery</p>
+        <h1 class="text-2xl font-extrabold tracking-tight">Year 10 Kanji Dojo</h1>
+        <p class="text-indigo-100 text-sm mt-1">iiTomo 1–4, Extra &amp; Senior • Kanji Mastery</p>
       </div>
 
       <div class="p-6 sm:p-8">
@@ -121,7 +121,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">SPC Kanji Dojo</h1>
+              <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Year 10 Kanji Dojo</h1>
               <span id="syncStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 ☁️ Synced
               </span>
@@ -142,7 +142,7 @@
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
             <div class="text-[10px] font-bold uppercase text-emerald-600">Mastered</div>
-            <div id="statMastered" class="text-sm sm:text-base font-extrabold text-emerald-700">0/105</div>
+            <div id="statMastered" class="text-sm sm:text-base font-extrabold text-emerald-700">0</div>
           </div>
           <button onclick="logoutStudent()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold transition cursor-pointer">
             Sign Out
@@ -155,16 +155,17 @@
         <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5" id="bookletFilters">
             <span class="text-xs font-bold text-slate-500 mr-1">Set:</span>
-            <button onclick="setBookletFilter('ALL')" data-filter="ALL" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">All (105)</button>
+            <button onclick="setBookletFilter('ALL')" data-filter="ALL" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">All</button>
             <button onclick="setBookletFilter('iiTomo 1')" data-filter="iiTomo 1" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 1</button>
             <button onclick="setBookletFilter('iiTomo 2')" data-filter="iiTomo 2" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 2</button>
             <button onclick="setBookletFilter('iiTomo 3')" data-filter="iiTomo 3" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 3</button>
             <button onclick="setBookletFilter('iiTomo 4')" data-filter="iiTomo 4" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">iiTomo 4</button>
             <button onclick="setBookletFilter('Extra')" data-filter="Extra" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Extra</button>
+            <button onclick="setBookletFilter('iiTomo Senior')" data-filter="iiTomo Senior" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Senior</button>
             <button onclick="setBookletFilter('FOCUS')" data-filter="FOCUS" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">🎯 Needs Practice (<span id="focusCount">0</span>)</button>
           </div>
           <div class="text-xs text-slate-500 font-medium">
-            Active Pool: <strong id="activePoolCount" class="text-slate-800">105</strong> kanji
+            Active Pool: <strong id="activePoolCount" class="text-slate-800">0</strong> kanji
           </div>
         </div>
       </div>
@@ -184,7 +185,7 @@
           ✍️ Booklet &amp; Stroke Pad
         </button>
         <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-          🏆 Leaderboard
+          🏆 Class Leaderboard
         </button>
       </nav>
     </header>
@@ -265,12 +266,12 @@
       <!-- TAB 3: FLASHCARDS -->
       <section id="tab-flashcards" class="tab-panel hidden max-w-xl mx-auto">
         <div class="flex items-center justify-between mb-3 px-1">
-          <span id="flashcardCounter" class="text-xs font-bold text-slate-500">Card 1 of 105</span>
+          <span id="flashcardCounter" class="text-xs font-bold text-slate-500">Card 1</span>
           <button onclick="shuffleFlashcards()" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">🔀 Shuffle Deck</button>
         </div>
 
         <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
-          <div id="flashcardInner" class="flashcard-inner relative w-full h-80 transform-style-3d">
+          <div id="flashcardInner" class="flashcard-inner relative w-full h-96 transform-style-3d">
             <!-- Front -->
             <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-md border border-slate-200 p-6 flex flex-col items-center justify-center">
               <span id="fcBookletFront" class="absolute top-5 left-5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">iiTomo 1</span>
@@ -285,7 +286,9 @@
               <div id="fcMeaning" class="text-2xl font-extrabold mb-2">One</div>
               <div class="space-y-1 text-sm">
                 <p><span class="text-indigo-300 font-bold">Reading:</span> <span id="fcReading" class="jp font-bold">いち / ひと(つ)</span></p>
-                <p><span class="text-indigo-300 font-bold">Example:</span> <span id="fcExample" class="jp">一月 (いちがつ) — January</span></p>
+                <p class="text-indigo-300 font-bold pt-1">Vocabulary:</p>
+                <div id="fcVocab" class="jp text-xs space-y-0.5"></div>
+                <p id="fcMeta" class="text-[11px] text-indigo-300/80 pt-1"></p>
               </div>
             </div>
           </div>
@@ -344,12 +347,12 @@
             </div>
           </div>
 
-          <!-- Right: 105 Kanji Booklet Table -->
+          <!-- Right: Kanji Booklet Table -->
           <div class="lg:col-span-7">
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
               <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 class="font-extrabold text-slate-900 text-base">iiTomo 105 Kanji Mastery Checklist</h2>
+                  <h2 class="font-extrabold text-slate-900 text-base">iiTomo Kanji Mastery Checklist</h2>
                   <p class="text-xs text-slate-500">Tick <strong>R</strong> (Reading) &amp; <strong>W</strong> (Writing). Click any kanji to trace it on the pad.</p>
                 </div>
                 <input id="bookletSearch" oninput="renderBookletList()" type="text" placeholder="Search kanji, meaning, reading..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -380,7 +383,7 @@
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-6 bg-gradient-to-r from-indigo-900 to-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-extrabold">🏆 SPC Live Student Leaderboard</h2>
+              <h2 class="text-xl font-extrabold">🏆 Year 10 Live Class Leaderboard</h2>
               <p class="text-xs text-indigo-200 mt-0.5">Synced live via Firebase (<code class="text-amber-300">kanji-website-97ce6</code>) across all student devices.</p>
             </div>
             <div class="flex items-center gap-2">
@@ -450,7 +453,7 @@
     enableIndexedDbPersistence(db).catch(() => {});
 
     // =========================================================================
-    // COMPLETE 105 KANJI DATASET (iiTomo 1–4 & Extra)
+    // COMPLETE KANJI DATASET (iiTomo 1–4, Extra & Senior)
     // =========================================================================
     const KANJI_DATA = [
       // iiTomo 1 (20)
@@ -496,29 +499,29 @@
       { id: 38, kanji: "女", reading: "おんな / じょ", meaning: "Female / Woman / Girl", example: "女の子 (おんなのこ) — Girl", booklet: "iiTomo 2" },
       { id: 39, kanji: "友", reading: "とも / ゆう", meaning: "Friend", example: "友達 (ともだち) — Friend", booklet: "iiTomo 2" },
       { id: 40, kanji: "何", reading: "なに / なん", meaning: "What", example: "何時 (なんじ) — What time?", booklet: "iiTomo 2" },
-      { id: 41, kanji: "名", reading: "な / めい", meaning: "Name", example: "名前 (なまえ) — Name", booklet: "iiTomo 2" },
+      { id: 41, kanji: "名", reading: "な / めい / みょう", meaning: "Name", example: "名前 (なまえ) — Name", vocab: ["名前 (なまえ) — Name", "有名な (ゆうめいな) — Famous", "名字 (みょうじ) — Family name"], strokes: 6, radical: "口", booklet: "iiTomo 2" },
       { id: 42, kanji: "前", reading: "まえ / ぜん", meaning: "Before / In front", example: "午前 (ごぜん) — AM / Morning", booklet: "iiTomo 2" },
       { id: 43, kanji: "後", reading: "あと / うし(ろ) / ご", meaning: "After / Behind", example: "午後 (ごご) — PM / Afternoon", booklet: "iiTomo 2" },
-      { id: 44, kanji: "午", reading: "ご", meaning: "Noon", example: "午前 (ごぜん) — Morning", booklet: "iiTomo 2" },
+      { id: 44, kanji: "午", reading: "ご", meaning: "Noon", example: "午前 (ごぜん) — Morning", vocab: ["午前 (ごぜん) — Morning", "午後 (ごご) — Afternoon"], strokes: 4, radical: "十", booklet: "iiTomo 2" },
       { id: 45, kanji: "本", reading: "ほん / もと", meaning: "Book / Origin / Japan", example: "日本 (にほん) — Japan", booklet: "iiTomo 2" },
 
       // iiTomo 3 (25)
       { id: 46, kanji: "大", reading: "おお(きい) / だい", meaning: "Big / Large", example: "大きい (おおきい) — Big", booklet: "iiTomo 3" },
       { id: 47, kanji: "小", reading: "ちい(さい) / しょう", meaning: "Small / Little", example: "小学校 (しょうがっこう) — Primary school", booklet: "iiTomo 3" },
       { id: 48, kanji: "中", reading: "なか / ちゅう", meaning: "Inside / Middle", example: "中学校 (ちゅうがっこう) — Junior high", booklet: "iiTomo 3" },
-      { id: 49, kanji: "上", reading: "うえ / あ(がる) / じょう", meaning: "Up / Above / On", example: "上手 (じょうず) — Good at", booklet: "iiTomo 3" },
-      { id: 50, kanji: "下", reading: "した / さ(がる) / か", meaning: "Down / Below / Under", example: "下手 (へた) — Bad at", booklet: "iiTomo 3" },
-      { id: 51, kanji: "左", reading: "ひだり / さ", meaning: "Left", example: "左側 (ひだりがわ) — Left side", booklet: "iiTomo 3" },
-      { id: 52, kanji: "右", reading: "みぎ / う", meaning: "Right", example: "右手 (みぎて) — Right hand", booklet: "iiTomo 3" },
+      { id: 49, kanji: "上", reading: "うえ / うわ / かみ / あ(げる) / のぼ(る) / じょう / しょう", meaning: "Up / Above / On / Upper", example: "上 (うえ) — On, above, upper", vocab: ["上 (うえ) — On, above, upper", "上手 (じょうず) — Good at"], strokes: 3, radical: "一", booklet: "iiTomo 3" },
+      { id: 50, kanji: "下", reading: "した / しも / もと / さ(げる) / くだ(る) / お(りる) / か / げ", meaning: "Down / Below / Lower", example: "下 (した) — Below, lower", vocab: ["下 (した) — Below, lower", "下手 (へた) — Bad at"], strokes: 3, radical: "ト", booklet: "iiTomo 3" },
+      { id: 51, kanji: "左", reading: "ひだり / さ", meaning: "Left", example: "左側 (ひだりがわ) — Left side", vocab: ["左手 (ひだりて) — Left hand", "左足 (ひだりあし) — Left foot / leg", "左右 (さゆう) — Left and right"], strokes: 5, radical: "工", booklet: "iiTomo 3" },
+      { id: 52, kanji: "右", reading: "みぎ / う / ゆう", meaning: "Right", example: "右手 (みぎて) — Right hand", vocab: ["右手 (みぎて) — Right hand", "右足 (みぎあし) — Right foot / leg", "左右 (さゆう) — Left and right"], strokes: 5, radical: "口", booklet: "iiTomo 3" },
       { id: 53, kanji: "山", reading: "やま / さん", meaning: "Mountain", example: "富士山 (ふじさん) — Mt Fuji", booklet: "iiTomo 3" },
       { id: 54, kanji: "川", reading: "かわ / がわ", meaning: "River", example: "川 (かわ) — River", booklet: "iiTomo 3" },
-      { id: 55, kanji: "田", reading: "た / だ", meaning: "Rice field", example: "田中さん (たなかさん) — Tanaka", booklet: "iiTomo 3" },
-      { id: 56, kanji: "天", reading: "てん", meaning: "Heaven / Sky", example: "天気 (てんき) — Weather", booklet: "iiTomo 3" },
+      { id: 55, kanji: "田", reading: "た / だ / でん", meaning: "Rice field", example: "田中さん (たなかさん) — Tanaka", vocab: ["田畑 (たはた) — Rice and vegetable field", "水田 (すいでん) — Rice field filled with water", "田中 (たなか) — Tanaka, a family name"], strokes: 5, radical: "田", booklet: "iiTomo 3" },
+      { id: 56, kanji: "天", reading: "てん / あま / あめ", meaning: "Heaven / Sky", example: "天気 (てんき) — Weather", vocab: ["天気 (てんき) — Weather", "天候 (てんこう) — Climate"], strokes: 4, radical: "大", booklet: "iiTomo 3" },
       { id: 57, kanji: "気", reading: "き / け", meaning: "Spirit / Energy / Mood", example: "元気 (げんき) — Healthy / Energetic", booklet: "iiTomo 3" },
-      { id: 58, kanji: "雨", reading: "あめ / う", meaning: "Rain", example: "雨 (あめ) — Rain", booklet: "iiTomo 3" },
+      { id: 58, kanji: "雨", reading: "あめ / あま / う", meaning: "Rain", example: "雨 (あめ) — Rain", vocab: ["雨 (あめ) — Rain", "大雨 (おおあめ) — Heavy rain", "雨水 (あまみず) — Rainwater"], strokes: 8, radical: "雨", booklet: "iiTomo 3" },
       { id: 59, kanji: "電", reading: "でん", meaning: "Electricity", example: "電車 (でんしゃ) — Train", booklet: "iiTomo 3" },
       { id: 60, kanji: "車", reading: "くるま / しゃ", meaning: "Car / Vehicle", example: "自転車 (じてんしゃ) — Bicycle", booklet: "iiTomo 3" },
-      { id: 61, kanji: "駅", reading: "えき", meaning: "Train station", example: "東京駅 (とうきょうえき) — Tokyo Station", booklet: "iiTomo 3" },
+      { id: 61, kanji: "駅", reading: "えき", meaning: "Train station", example: "東京駅 (とうきょうえき) — Tokyo Station", vocab: ["駅前 (えきまえ) — In front of the station", "駅長 (えきちょう) — Station master", "駅弁 (えきべん) — Lunch boxes sold on the train or at the station"], strokes: 14, radical: "馬", booklet: "iiTomo 3" },
       { id: 62, kanji: "国", reading: "くに / こく", meaning: "Country", example: "外国 (がいこく) — Foreign country", booklet: "iiTomo 3" },
       { id: 63, kanji: "語", reading: "ご / かた(る)", meaning: "Language / Word", example: "日本語 (にほんご) — Japanese language", booklet: "iiTomo 3" },
       { id: 64, kanji: "英", reading: "えい", meaning: "English / Britain", example: "英語 (えいご) — English", booklet: "iiTomo 3" },
@@ -527,7 +530,7 @@
       { id: 67, kanji: "見", reading: "み(る) / けん", meaning: "See / Look / Watch", example: "見ます (みます) — To watch", booklet: "iiTomo 3" },
       { id: 68, kanji: "聞", reading: "き(く) / ぶん", meaning: "Hear / Listen / Ask", example: "聞きます (ききます) — To listen", booklet: "iiTomo 3" },
       { id: 69, kanji: "食", reading: "た(べる) / しょく", meaning: "Eat / Food", example: "食べます (たべます) — To eat", booklet: "iiTomo 3" },
-      { id: 70, kanji: "飲", reading: "の(む) / いん", meaning: "Drink", example: "飲み物 (のみもの) — Drink / Beverage", booklet: "iiTomo 3" },
+      { id: 70, kanji: "飲", reading: "の(む) / いん", meaning: "Drink", example: "飲み物 (のみもの) — Drink / Beverage", vocab: ["飲みます(飲む) (のみます) — To drink", "飲み物 (のみもの) — Drink", "飲食店 (いんしょくてん) — Restaurant"], strokes: 12, radical: "食", booklet: "iiTomo 3" },
 
       // iiTomo 4 (20)
       { id: 71, kanji: "買", reading: "か(う) / ばい", meaning: "Buy", example: "買い物 (かいもの) — Shopping", booklet: "iiTomo 4" },
@@ -536,8 +539,8 @@
       { id: 74, kanji: "話", reading: "はな(す) / はなし / わ", meaning: "Speak / Talk / Story", example: "電話 (でんわ) — Telephone", booklet: "iiTomo 4" },
       { id: 75, kanji: "休", reading: "やす(む) / きゅう", meaning: "Rest / Holiday", example: "夏休み (なつやすみ) — Summer holiday", booklet: "iiTomo 4" },
       { id: 76, kanji: "会", reading: "あ(う) / かい", meaning: "Meet / Association", example: "会社 (かいしゃ) — Company", booklet: "iiTomo 4" },
-      { id: 77, kanji: "入", reading: "はい(る) / い(れる) / にゅう", meaning: "Enter / Put in", example: "入口 (いりぐち) — Entrance", booklet: "iiTomo 4" },
-      { id: 78, kanji: "出", reading: "で(る) / だ(す) / しゅつ", meaning: "Exit / Leave / Put out", example: "出口 (でぐち) — Exit", booklet: "iiTomo 4" },
+      { id: 77, kanji: "入", reading: "はい(る) / い(れる) / にゅう", meaning: "Enter / Put in", example: "入口 (いりぐち) — Entrance", vocab: ["入学 (にゅうがく) — Entering / enrolling in a school", "入口 (いりぐち) — Entrance", "入国 (にゅうこく) — Entering a country"], strokes: 2, radical: "入", booklet: "iiTomo 4" },
+      { id: 78, kanji: "出", reading: "で(る) / だ(す) / しゅつ", meaning: "Exit / Leave / Put out", example: "出口 (でぐち) — Exit", vocab: ["出口 (でぐち) — Exit", "出ます(出る) (でます) — To exit, go out", "出国 (しゅっこく) — Leaving a country"], strokes: 5, radical: "凵", booklet: "iiTomo 4" },
       { id: 79, kanji: "口", reading: "くち / ぐち / こう", meaning: "Mouth / Opening", example: "人口 (じんこう) — Population", booklet: "iiTomo 4" },
       { id: 80, kanji: "目", reading: "め / もく", meaning: "Eye", example: "一日目 (いちにちめ) — First day", booklet: "iiTomo 4" },
       { id: 81, kanji: "耳", reading: "みみ / じ", meaning: "Ear", example: "耳 (みみ) — Ear", booklet: "iiTomo 4" },
@@ -545,32 +548,144 @@
       { id: 83, kanji: "足", reading: "あし / た(りる) / そく", meaning: "Foot / Leg / Enough", example: "遠足 (えんそく) — Excursion", booklet: "iiTomo 4" },
       { id: 84, kanji: "高", reading: "たか(い) / こう", meaning: "High / Tall / Expensive", example: "高校生 (こうこうせい) — High schooler", booklet: "iiTomo 4" },
       { id: 85, kanji: "安", reading: "やす(い) / あん", meaning: "Cheap / Safe / Peaceful", example: "安い (やすい) — Cheap", booklet: "iiTomo 4" },
-      { id: 86, kanji: "新", reading: "あたら(しい) / しん", meaning: "New", example: "新聞 (しんぶん) — Newspaper", booklet: "iiTomo 4" },
-      { id: 87, kanji: "古", reading: "ふる(い) / こ", meaning: "Old (things)", example: "古い (ふるい) — Old", booklet: "iiTomo 4" },
-      { id: 88, kanji: "長", reading: "なが(い) / ちょう", meaning: "Long / Leader", example: "校長 (こうちょう) — Principal", booklet: "iiTomo 4" },
-      { id: 89, kanji: "白", reading: "しろ(い) / はく", meaning: "White", example: "白い (しろい) — White", booklet: "iiTomo 4" },
-      { id: 90, kanji: "黒", reading: "くろ(い) / こく", meaning: "Black", example: "黒い (くろい) — Black", booklet: "iiTomo 4" },
+      { id: 86, kanji: "新", reading: "あたら(しい) / しん / あら(た) / にい", meaning: "New", example: "新聞 (しんぶん) — Newspaper", vocab: ["新しい (あたらしい) — New", "新聞 (しんぶん) — Newspaper", "新幹線 (しんかんせん) — Shinkansen", "新年 (しんねん) — New year"], strokes: 13, radical: "斤", booklet: "iiTomo 4" },
+      { id: 87, kanji: "古", reading: "ふる(い) / こ", meaning: "Old (things)", example: "古い (ふるい) — Old", vocab: ["古着 (ふるぎ) — Second-hand clothes, old clothes", "古都 (こと) — Old capital"], strokes: 5, radical: "口", booklet: "iiTomo 4" },
+      { id: 88, kanji: "長", reading: "なが(い) / ちょう", meaning: "Long / Leader", example: "校長 (こうちょう) — Principal", vocab: ["身長 (しんちょう) — Height", "社長 (しゃちょう) — President", "校長 (こうちょう) — Principal", "長い間 (ながいあいだ) — Long time"], strokes: 8, radical: "長", booklet: "iiTomo 4" },
+      { id: 89, kanji: "白", reading: "しろ(い) / はく / しら / ばく", meaning: "White", example: "白い (しろい) — White", vocab: ["白い (しろい) — White", "面白い (おもしろい) — Interesting", "白黒 (しろくろ) — Black and white"], strokes: 5, radical: "白", booklet: "iiTomo 4" },
+      { id: 90, kanji: "黒", reading: "くろ(い) / こく", meaning: "Black", example: "黒い (くろい) — Black", vocab: ["黒い (くろい) — Black", "黒板 (こくばん) — Blackboard", "黒豆 (くろまめ) — Black bean", "黒帯 (くろおび) — Black belt (martial arts)"], strokes: 11, radical: "黒", booklet: "iiTomo 4" },
 
       // Extra (15)
-      { id: 91, kanji: "赤", reading: "あか(い) / せき", meaning: "Red", example: "赤ちゃん (あかちゃん) — Baby", booklet: "Extra" },
-      { id: 92, kanji: "青", reading: "あお(い) / せい", meaning: "Blue", example: "青い (あおい) — Blue", booklet: "Extra" },
-      { id: 93, kanji: "花", reading: "はな / か", meaning: "Flower", example: "花火 (はなび) — Fireworks", booklet: "Extra" },
+      { id: 91, kanji: "赤", reading: "あか(い) / せき / しゃく", meaning: "Red", example: "赤ちゃん (あかちゃん) — Baby", vocab: ["赤い (あかい) — Red", "赤信号 (あかしんごう) — Red traffic light", "赤ちゃん (あかちゃん) — Baby", "赤飯 (せきはん) — Steamed rice with boiled red beans, eaten at festive events"], strokes: 7, radical: "赤", booklet: "Extra" },
+      { id: 92, kanji: "青", reading: "あお(い) / せい / しょう", meaning: "Blue", example: "青い (あおい) — Blue", vocab: ["青い (あおい) — Blue", "青信号 (あおしんごう) — Green traffic light", "青空 (あおぞら) — Blue sky", "青春 (せいしゅん) — Adolescence"], strokes: 8, radical: "青", booklet: "Extra" },
+      { id: 93, kanji: "花", reading: "はな / か", meaning: "Flower", example: "花火 (はなび) — Fireworks", vocab: ["花見 (はなみ) — Cherry blossom viewing", "生け花 (いけばな) — Flower arrangement"], strokes: 7, radical: "艹", booklet: "Extra" },
       { id: 94, kanji: "犬", reading: "いぬ / けん", meaning: "Dog", example: "子犬 (こいぬ) — Puppy", booklet: "Extra" },
       { id: 95, kanji: "魚", reading: "さかな / ぎょ", meaning: "Fish", example: "金魚 (きんぎょ) — Goldfish", booklet: "Extra" },
       { id: 96, kanji: "肉", reading: "にく", meaning: "Meat", example: "牛肉 (ぎゅうにく) — Beef", booklet: "Extra" },
-      { id: 97, kanji: "茶", reading: "ちゃ / さ", meaning: "Tea", example: "お茶 (おちゃ) — Green tea", booklet: "Extra" },
+      { id: 97, kanji: "茶", reading: "ちゃ / さ", meaning: "Tea", example: "お茶 (おちゃ) — Green tea", vocab: ["抹茶 (まっちゃ) — Powdered green tea", "茶道 (さどう) — Tea ceremony"], strokes: 9, radical: "艹", booklet: "Extra" },
       { id: 98, kanji: "店", reading: "みせ / てん", meaning: "Shop / Store", example: "店員 (てんいん) — Shop assistant", booklet: "Extra" },
-      { id: 99, kanji: "社", reading: "しゃ / やしろ", meaning: "Company / Shrine", example: "神社 (じんじゃ) — Shinto shrine", booklet: "Extra" },
-      { id: 100, kanji: "道", reading: "みち / どう", meaning: "Road / Way", example: "柔道 (じゅうどう) — Judo", booklet: "Extra" },
+      { id: 99, kanji: "社", reading: "しゃ / やしろ / じゃ", meaning: "Company / Shrine", example: "神社 (じんじゃ) — Shinto shrine", vocab: ["神社 (じんじゃ) — Shrine", "社会 (しゃかい) — Society", "会社 (かいしゃ) — Company"], strokes: 7, radical: "礻", booklet: "Extra" },
+      { id: 100, kanji: "道", reading: "みち / どう", meaning: "Road / Way", example: "柔道 (じゅうどう) — Judo", vocab: ["道 (みち) — Road, path", "道路 (どうろ) — Road, street", "書道 (しょどう) — Calligraphy"], strokes: 12, radical: "辶", booklet: "Extra" },
+      { id: 101, kanji: "駅", reading: "えき", meaning: "Station", example: "駅前 (えきまえ) — In front of station", booklet: "Extra" },
       { id: 102, kanji: "東", reading: "ひがし / とう", meaning: "East", example: "東京 (とうきょう) — Tokyo", booklet: "Extra" },
-      { id: 103, kanji: "西", reading: "にし / せい / さい", meaning: "West", example: "関西 (かんさい) — Kansai region", booklet: "Extra" },
-      { id: 104, kanji: "南", reading: "みなみ / なん", meaning: "South", example: "南口 (みなみぐち) — South exit", booklet: "Extra" },
-      { id: 105, kanji: "北", reading: "きた / ほく", meaning: "North", example: "北海道 (ほっかいどう) — Hokkaido", booklet: "Extra" }
+      { id: 103, kanji: "西", reading: "にし / せい / さい", meaning: "West", example: "関西 (かんさい) — Kansai region", vocab: ["西日本 (にしにほん) — Western part of Japan", "西洋 (せいよう) — The West, Western countries", "関西 (かんさい) — Kansai area in Japan"], strokes: 6, radical: "西", booklet: "Extra" },
+      { id: 104, kanji: "南", reading: "みなみ / なん", meaning: "South", example: "南口 (みなみぐち) — South exit", vocab: ["南太平洋 (みなみたいへいよう) — South Pacific Ocean", "南西 (なんせい) — Southwest"], strokes: 9, radical: "十", booklet: "Extra" },
+      { id: 105, kanji: "北", reading: "きた / ほく", meaning: "North", example: "北海道 (ほっかいどう) — Hokkaido", vocab: ["北海道 (ほっかいどう) — Hokkaido", "東北 (とうほく) — Tohoku area", "北極 (ほっきょく) — North Pole"], strokes: 5, radical: "匕", booklet: "Extra" },
+
+      // iiTomo Senior (7)
+      { id: 106, kanji: "春", reading: "はる / しゅん", meaning: "Spring", example: "春休み (はるやすみ) — Spring holidays", vocab: ["春休み (はるやすみ) — Spring holidays", "春分の日 (しゅんぶんのひ) — Spring equinox day"], strokes: 9, radical: "日", booklet: "iiTomo Senior" },
+      { id: 107, kanji: "夏", reading: "なつ / か / げ", meaning: "Summer", example: "夏休み (なつやすみ) — Summer holidays", vocab: ["夏休み (なつやすみ) — Summer holidays", "夏休みの間に (なつやすみのあいだに) — During the summer holidays"], strokes: 10, radical: "夂", booklet: "iiTomo Senior" },
+      { id: 108, kanji: "秋", reading: "あき / しゅう", meaning: "Autumn", example: "秋休み (あきやすみ) — Autumn holidays", vocab: ["秋休み (あきやすみ) — Autumn holidays", "秋分の日 (しゅうぶんのひ) — Autumn equinox day"], strokes: 9, radical: "禾", booklet: "iiTomo Senior" },
+      { id: 109, kanji: "冬", reading: "ふゆ / とう", meaning: "Winter", example: "冬休み (ふゆやすみ) — Winter holidays", vocab: ["冬休み (ふゆやすみ) — Winter holidays", "冬の間に (ふゆのあいだに) — While it's winter"], strokes: 5, radical: "冫", booklet: "iiTomo Senior" },
+      { id: 110, kanji: "物", reading: "もの / ぶつ / もつ", meaning: "Thing", example: "物 (もの) — Thing", vocab: ["物 (もの) — Thing", "食べ物 (たべもの) — Food", "飲み物 (のみもの) — Drink", "買い物 (かいもの) — Shopping", "動物 (どうぶつ) — Animal"], strokes: 8, radical: "牛", booklet: "iiTomo Senior" },
+      { id: 111, kanji: "海", reading: "うみ / かい", meaning: "Sea / Ocean", example: "海 (うみ) — Sea, ocean", vocab: ["海 (うみ) — Sea, ocean", "海岸 (かいがん) — Coastline", "海外 (かいがい) — Overseas, abroad"], strokes: 9, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 112, kanji: "雪", reading: "ゆき / せつ", meaning: "Snow", example: "雪 (ゆき) — Snow", vocab: ["雪 (ゆき) — Snow", "大雪 (おおゆき) — Heavy snow", "雪まつり (ゆきまつり) — Snow festival"], strokes: 11, radical: "雨", booklet: "iiTomo Senior" },
+      { id: 113, kanji: "兄", reading: "あに / けい / きょう", meaning: "Elder brother", example: "お兄さん (おにいさん) — Elder brother", vocab: ["お兄さん (おにいさん) — Elder brother", "兄 (あに) — My elder brother"], strokes: 5, radical: "儿", booklet: "iiTomo Senior" },
+      { id: 114, kanji: "弟", reading: "おとうと / てい / だい / で", meaning: "Younger brother", example: "弟さん (おとうとさん) — Younger brother", vocab: ["弟さん (おとうとさん) — Younger brother", "弟 (おとうと) — My younger brother", "兄弟 (きょうだい) — Siblings"], strokes: 7, radical: "弓", booklet: "iiTomo Senior" },
+      { id: 115, kanji: "姉", reading: "あね / し", meaning: "Elder sister", example: "お姉さん (おねえさん) — Elder sister", vocab: ["お姉さん (おねえさん) — Elder sister", "姉 (あね) — My elder sister"], strokes: 8, radical: "女", booklet: "iiTomo Senior" },
+      { id: 116, kanji: "妹", reading: "いもうと / まい", meaning: "Younger sister", example: "妹さん (いもうとさん) — Younger sister", vocab: ["妹さん (いもうとさん) — Younger sister", "妹 (いもうと) — My younger sister", "姉妹 (しまい) — Sisters"], strokes: 8, radical: "女", booklet: "iiTomo Senior" },
+      { id: 117, kanji: "歩", reading: "ある(く) / あゆ(む) / ほ / ぶ / ふ", meaning: "Walk", example: "歩きます(歩く) (あるきます) — To walk", vocab: ["歩きます(歩く) (あるきます) — To walk", "散歩 (さんぽ) — Walk, stroll", "歩行 (ほこう) — Walking"], strokes: 8, radical: "止", booklet: "iiTomo Senior" },
+      { id: 118, kanji: "思", reading: "おも(う) / し", meaning: "Think", example: "思います(思う) (おもいます) — To think", vocab: ["思います(思う) (おもいます) — To think", "思い出 (おもいで) — Memories"], strokes: 9, radical: "心", booklet: "iiTomo Senior" },
+      { id: 119, kanji: "言", reading: "い(う) / こと / げん / ごん", meaning: "Say", example: "言います(言う) (いいます) — To say", vocab: ["言います(言う) (いいます) — To say", "言語 (げんご) — Language(s)"], strokes: 7, radical: "言", booklet: "iiTomo Senior" },
+      { id: 120, kanji: "元", reading: "もと / げん / がん", meaning: "Beginning / Origin", example: "地元 (じもと) — Local area", vocab: ["地元 (じもと) — Local area", "元気な (げんきな) — Healthy, well"], strokes: 4, radical: "儿", booklet: "iiTomo Senior" },
+      { id: 121, kanji: "朝", reading: "あさ / ちょう", meaning: "Morning", example: "朝ご飯 (あさごはん) — Breakfast", vocab: ["朝ご飯 (あさごはん) — Breakfast", "毎朝 (まいあさ) — Every morning", "朝食 (ちょうしょく) — Breakfast", "今朝 (けさ) — This morning"], strokes: 12, radical: "月", booklet: "iiTomo Senior" },
+      { id: 122, kanji: "昼", reading: "ひる / ちゅう", meaning: "Daytime", example: "昼休み (ひるやすみ) — Lunch break", vocab: ["昼休み (ひるやすみ) — Lunch break", "昼ご飯 (ひるごはん) — Lunch", "昼食 (ちゅうしょく) — Lunch"], strokes: 9, radical: "日", booklet: "iiTomo Senior" },
+      { id: 123, kanji: "晩", reading: "ばん", meaning: "Evening", example: "毎晩 (まいばん) — Every night", vocab: ["毎晩 (まいばん) — Every night", "今晩 (こんばん) — Tonight", "晩ご飯 (ばんごはん) — Dinner"], strokes: 12, radical: "日", booklet: "iiTomo Senior" },
+      { id: 124, kanji: "勉", reading: "べん", meaning: "Endeavour", example: "勉強します(勉強する) (べんきょうします) — To study", vocab: ["勉強します(勉強する) (べんきょうします) — To study", "勤勉な (きんべんな) — Diligent"], strokes: 10, radical: "力", booklet: "iiTomo Senior" },
+      { id: 125, kanji: "強", reading: "つよ(い) / し(いる) / きょう / ごう", meaning: "Strong", example: "強い (つよい) — Strong", vocab: ["強い (つよい) — Strong", "勉強します(勉強する) (べんきょうします) — To study"], strokes: 11, radical: "弓", booklet: "iiTomo Senior" },
+      { id: 126, kanji: "飯", reading: "めし / はん", meaning: "Rice / Meal", example: "ご飯 (ごはん) — Rice / meal", vocab: ["ご飯 (ごはん) — Rice / meal", "昼ご飯 (ひるごはん) — Lunch", "晩ご飯 (ばんごはん) — Evening meal, dinner"], strokes: 12, radical: "食", booklet: "iiTomo Senior" },
+      { id: 127, kanji: "同", reading: "おな(じ) / どう", meaning: "Same", example: "同じ (おなじ) — Same", vocab: ["同じ (おなじ) — Same", "同時に (どうじに) — Simultaneously", "同一 (どういつ) — Identical"], strokes: 6, radical: "口", booklet: "iiTomo Senior" },
+      { id: 128, kanji: "立", reading: "た(つ) / りつ / りゅう", meaning: "Stand", example: "立ちます(立つ) (たちます) — To stand", vocab: ["立ちます(立つ) (たちます) — To stand", "私立 (しりつ) — Private", "公立 (こうりつ) — Public"], strokes: 5, radical: "立", booklet: "iiTomo Senior" },
+      { id: 129, kanji: "教", reading: "おし(える) / おそ(わる) / きょう", meaning: "Teach", example: "教えます(教える) (おしえます) — To teach", vocab: ["教えます(教える) (おしえます) — To teach", "教会 (きょうかい) — Church", "教室 (きょうしつ) — Classroom"], strokes: 11, radical: "攵", booklet: "iiTomo Senior" },
+      { id: 130, kanji: "室", reading: "むろ / しつ", meaning: "Room", example: "教室 (きょうしつ) — Classroom", vocab: ["教室 (きょうしつ) — Classroom", "和室 (わしつ) — Japanese-style room"], strokes: 9, radical: "宀", booklet: "iiTomo Senior" },
+      { id: 131, kanji: "漢", reading: "かん", meaning: "China / Han", example: "漢字 (かんじ) — Kanji", vocab: ["漢字 (かんじ) — Kanji", "漢文 (かんぶん) — Chinese classics, Chinese writing"], strokes: 13, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 132, kanji: "字", reading: "あざ / じ", meaning: "Character", example: "漢字 (かんじ) — Kanji", vocab: ["漢字 (かんじ) — Kanji", "文字 (もじ) — Character / letter"], strokes: 6, radical: "子", booklet: "iiTomo Senior" },
+      { id: 133, kanji: "始", reading: "はじ(まる) / し", meaning: "Start", example: "始めます(始める) (はじめます) — To begin, start", vocab: ["始めます(始める) (はじめます) — To begin, start", "始まります(始まる) (はじまります) — To begin, start"], strokes: 8, radical: "女", booklet: "iiTomo Senior" },
+      { id: 134, kanji: "終", reading: "お(わる) / しゅう", meaning: "Finish", example: "終わります(終わる) (おわります) — To finish", vocab: ["終わります(終わる) (おわります) — To finish"], strokes: 11, radical: "糸", booklet: "iiTomo Senior" },
+      { id: 135, kanji: "運", reading: "はこ(ぶ) / うん", meaning: "Transport", example: "運動します(運動する) (うんどうします) — To exercise", vocab: ["運動します(運動する) (うんどうします) — To exercise", "運びます(運ぶ) (はこびます) — To carry, to transport"], strokes: 12, radical: "辶", booklet: "iiTomo Senior" },
+      { id: 136, kanji: "動", reading: "うご(く) / どう", meaning: "Move", example: "動物 (どうぶつ) — Animal", vocab: ["動物 (どうぶつ) — Animal", "自動車 (じどうしゃ) — Automobile", "動きます(動く) (うごきます) — To move"], strokes: 11, radical: "力", booklet: "iiTomo Senior" },
+      { id: 137, kanji: "文", reading: "ふみ / ぶん / もん", meaning: "Sentence", example: "文章 (ぶんしょう) — Sentence", vocab: ["文章 (ぶんしょう) — Sentence", "文化 (ぶんか) — Culture", "文法 (ぶんぽう) — Grammar", "文学 (ぶんがく) — Literature", "作文 (さくぶん) — Essay, composition"], strokes: 4, radical: "文", booklet: "iiTomo Senior" },
+      { id: 138, kanji: "点", reading: "てん", meaning: "Point", example: "いい点 (いいてん) — Good point(s)", vocab: ["いい点 (いいてん) — Good point(s)", "悪い点 (わるいてん) — Bad point(s)"], strokes: 9, radical: "灬", booklet: "iiTomo Senior" },
+      { id: 139, kanji: "回", reading: "まわ(る) / かい", meaning: "Turn", example: "何回 (なんかい) — How many times?", vocab: ["何回 (なんかい) — How many times?", "回ります(回る) (まわります) — To turn"], strokes: 6, radical: "口", booklet: "iiTomo Senior" },
+      { id: 140, kanji: "洗", reading: "あら(う) / せん", meaning: "Wash", example: "洗います(洗う) (あらいます) — To wash", vocab: ["洗います(洗う) (あらいます) — To wash", "洗濯機 (せんたくき) — Washing machine", "洗濯物 (せんたくもの) — Laundry"], strokes: 9, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 141, kanji: "達", reading: "たつ / だち / たち", meaning: "Attain", example: "友達 (ともだち) — Friend(s)", vocab: ["友達 (ともだち) — Friend(s)", "私達 (わたしたち) — We"], strokes: 12, radical: "辶", booklet: "iiTomo Senior" },
+      { id: 142, kanji: "通", reading: "とお(る) / かよ(う) / つう / つ", meaning: "Pass / Commute", example: "通ります(通る) (とおります) — To pass", vocab: ["通ります(通る) (とおります) — To pass", "通います(通う) (かよいます) — To commute", "通学する (つうがくする) — To attend school"], strokes: 10, radical: "辶", booklet: "iiTomo Senior" },
+      { id: 143, kanji: "活", reading: "かつ", meaning: "Energy", example: "生活 (せいかつ) — Life", vocab: ["生活 (せいかつ) — Life", "活動 (かつどう) — Activity", "部活 (ぶかつ) — Club activity"], strokes: 9, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 144, kanji: "泊", reading: "と(まる) / はく", meaning: "Stay the night", example: "一泊 (いっぱく) — Staying for a night", vocab: ["一泊 (いっぱく) — Staying for a night", "二泊 (にはく) — Staying for two nights", "泊まります(泊まる) (とまります) — To stay for the night", "泊めます(泊める) (とめます) — To let someone stay for the night"], strokes: 8, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 145, kanji: "宿", reading: "やど / しゅく", meaning: "Lodging, inn", example: "民宿 (みんしゅく) — Guesthouse", vocab: ["民宿 (みんしゅく) — Guesthouse", "宿題 (しゅくだい) — Homework", "新宿 (しんじゅく) — Shinjuku"], strokes: 11, radical: "宀", booklet: "iiTomo Senior" },
+      { id: 146, kanji: "乗", reading: "の(る) / じょう", meaning: "Ride", example: "乗客 (じょうきゃく) — Passenger", vocab: ["乗客 (じょうきゃく) — Passenger", "乗り物 (のりもの) — Transport", "乗り場 (のりば) — Stop / platform"], strokes: 9, radical: "ノ", booklet: "iiTomo Senior" },
+      { id: 147, kanji: "和", reading: "なご(やか) / やわ(らぐ) / わ", meaning: "Sum / Peace / Japanese", example: "和食 (わしょく) — Japanese food", vocab: ["和食 (わしょく) — Japanese food", "和室 (わしつ) — Japanese room", "平和 (へいわ) — Peace"], strokes: 8, radical: "口", booklet: "iiTomo Senior" },
+      { id: 148, kanji: "着", reading: "き(る) / つ(く) / ちゃく", meaning: "Arrive / Put on", example: "到着 (とうちゃく) — Arrival", vocab: ["到着 (とうちゃく) — Arrival", "着きます(着く) (つきます) — To arrive", "着ます(着る) (きます) — To wear", "着物 (きもの) — Kimono"], strokes: 12, radical: "羊", booklet: "iiTomo Senior" },
+      { id: 149, kanji: "旅", reading: "たび / りょ", meaning: "Travel", example: "旅行 (りょこう) — Trip, travel", vocab: ["旅行 (りょこう) — Trip, travel", "旅館 (りょかん) — Japanese traditional inn", "一人旅 (ひとりたび) — Travelling alone"], strokes: 10, radical: "方", booklet: "iiTomo Senior" },
+      { id: 150, kanji: "洋", reading: "よう", meaning: "Vast / Western", example: "洋室 (ようしつ) — Western room", vocab: ["洋室 (ようしつ) — Western room", "洋食 (ようしょく) — Western-inspired food", "洋ふく (ようふく) — Clothes"], strokes: 9, radical: "氵", booklet: "iiTomo Senior" },
+      { id: 151, kanji: "持", reading: "も(つ) / じ", meaning: "Have, hold", example: "持ちます(持つ) (もちます) — To have, hold", vocab: ["持ちます(持つ) (もちます) — To have, hold", "持ち帰り (もちかえり) — Takeaway", "気持ち (きもち) — Feeling", "金持ち (かねもち) — Rich person"], strokes: 9, radical: "扌", booklet: "iiTomo Senior" },
+      { id: 152, kanji: "待", reading: "ま(つ) / たい", meaning: "Wait", example: "待ちます(待つ) (まちます) — To wait", vocab: ["待ちます(待つ) (まちます) — To wait", "待ち時間 (まちじかん) — Waiting time"], strokes: 9, radical: "彳", booklet: "iiTomo Senior" },
+      { id: 153, kanji: "方", reading: "かた / ほう", meaning: "Method of, direction", example: "地方 (ちほう) — Region, district", vocab: ["地方 (ちほう) — Region, district", "食べ方 (たべかた) — Way of eating", "この方 (このかた) — This person", "一方 (いっぽう) — On the other hand"], strokes: 4, radical: "方", booklet: "iiTomo Senior" },
+      { id: 154, kanji: "働", reading: "はたら(く) / どう", meaning: "Work", example: "働きます(働く) (はたらきます) — To work", vocab: ["働きます(働く) (はたらきます) — To work", "働き者 (はたらきもの) — Hard worker", "働き方 (はたらきかた) — Way of working"], strokes: 13, radical: "亻", booklet: "iiTomo Senior" },
+      { id: 155, kanji: "売", reading: "う(る) / ばい", meaning: "Sell", example: "売ります(売る) (うります) — To sell", vocab: ["売ります(売る) (うります) — To sell", "売買 (ばいばい) — Buying and selling, trade", "売り場 (うりば) — Place where things are sold", "自動販売機 (じどうはんばいき) — Vending machine"], strokes: 7, radical: "士", booklet: "iiTomo Senior" },
+      { id: 156, kanji: "作", reading: "つく(る) / さく / さ", meaning: "Make", example: "作ります(作る) (つくります) — To make", vocab: ["作ります(作る) (つくります) — To make", "作り方 (つくりかた) — Way of making", "手作り (てづくり) — Handmade", "作文 (さくぶん) — Essay"], strokes: 7, radical: "亻", booklet: "iiTomo Senior" },
+      { id: 157, kanji: "早", reading: "はや(い) / そう / さっ", meaning: "Early / Fast", example: "早い (はやい) — Early, fast", vocab: ["早い (はやい) — Early, fast", "早口 (はやくち) — Fast-talking", "早速 (さっそく) — Promptly"], strokes: 6, radical: "日", booklet: "iiTomo Senior" },
+      { id: 158, kanji: "明", reading: "あか(るい) / あき(らか) / あ(ける) / めい / みょう", meaning: "Bright / Light", example: "明るい (あかるい) — Bright", vocab: ["明るい (あかるい) — Bright", "明日 (あした) — Tomorrow", "発明 (はつめい) — Invention", "説明 (せつめい) — Explanation"], strokes: 8, radical: "日", booklet: "iiTomo Senior" },
+      { id: 159, kanji: "市", reading: "いち / し", meaning: "City", example: "高山市 (たかやまし) — Takayama City", vocab: ["高山市 (たかやまし) — Takayama City", "市内 (しない) — Within the city limits", "朝市 (あさいち) — Morning market"], strokes: 5, radical: "巾", booklet: "iiTomo Senior" },
+      { id: 160, kanji: "県", reading: "けん", meaning: "Prefecture", example: "岐阜県 (ぎふけん) — Gifu prefecture", vocab: ["岐阜県 (ぎふけん) — Gifu prefecture", "都道府県 (とどうふけん) — Prefectures in Japan"], strokes: 9, radical: "日", booklet: "iiTomo Senior" },
+      { id: 161, kanji: "夜", reading: "よる / や", meaning: "Night", example: "夜中 (よなか) — Middle of the night", vocab: ["夜中 (よなか) — Middle of the night", "今夜 (こんや) — Tonight"], strokes: 8, radical: "夕", booklet: "iiTomo Senior" },
+      { id: 162, kanji: "寺", reading: "てら / じ", meaning: "Temple", example: "山寺 (やまでら) — Mountain temple", vocab: ["山寺 (やまでら) — Mountain temple", "東寺 (とうじ) — Toji temple in Kyoto"], strokes: 6, radical: "寸", booklet: "iiTomo Senior" },
+      { id: 163, kanji: "都", reading: "みやこ / と / つ", meaning: "Capital", example: "東京都 (とうきょうと) — Tokyo Metropolitan", vocab: ["東京都 (とうきょうと) — Tokyo Metropolitan", "京都市 (きょうとし) — Kyoto City"], strokes: 11, radical: "阝", booklet: "iiTomo Senior" },
+      { id: 164, kanji: "心", reading: "こころ / しん", meaning: "Heart, spirit, mind", example: "心配 (しんぱい) — Worry", vocab: ["心配 (しんぱい) — Worry", "中心 (ちゅうしん) — Centre"], strokes: 4, radical: "心", booklet: "iiTomo Senior" },
+      { id: 165, kanji: "神", reading: "かみ / かん / こう / じん / しん", meaning: "God, gods", example: "神社 (じんじゃ) — Shrine", vocab: ["神社 (じんじゃ) — Shrine", "神様 (かみさま) — God, gods", "神道 (しんとう) — Shinto"], strokes: 9, radical: "礻", booklet: "iiTomo Senior" },
+      { id: 166, kanji: "楽", reading: "たの(しい) / らく / がく", meaning: "Enjoy / Easy", example: "音楽 (おんがく) — Music", vocab: ["音楽 (おんがく) — Music", "楽器 (がっき) — Musical instrument", "楽しい (たのしい) — Enjoyable", "楽をします (らくをします) — Have an easy time"], strokes: 13, radical: "木", booklet: "iiTomo Senior" },
+      { id: 167, kanji: "広", reading: "ひろ(い) / こう", meaning: "Vast / Spread", example: "広まります(広まる) (ひろまります) — To spread", vocab: ["広まります(広まる) (ひろまります) — To spread", "広めます(広める) (ひろめます) — To spread (something)", "広島 (ひろしま) — Hiroshima", "広い (ひろい) — Wide, spacious"], strokes: 5, radical: "广", booklet: "iiTomo Senior" },
+      { id: 168, kanji: "知", reading: "し(る) / ち", meaning: "Know", example: "知識 (ちしき) — Knowledge", vocab: ["知識 (ちしき) — Knowledge", "高知 (こうち) — Kochi (a prefecture in Japan)", "知ります(知る) (しります) — To know"], strokes: 8, radical: "矢", booklet: "iiTomo Senior" },
+      { id: 169, kanji: "紙", reading: "かみ / し", meaning: "Paper", example: "新聞紙 (しんぶんし) — Newspaper", vocab: ["新聞紙 (しんぶんし) — Newspaper", "折り紙 (おりがみ) — Origami", "手紙 (てがみ) — Letter"], strokes: 10, radical: "糸", booklet: "iiTomo Senior" },
+      { id: 170, kanji: "去", reading: "さ(る) / きょ / こ", meaning: "Leave / Past", example: "去年 (きょねん) — Last year", vocab: ["去年 (きょねん) — Last year", "過去 (かこ) — Past"], strokes: 5, radical: "ム", booklet: "iiTomo Senior" },
+      { id: 171, kanji: "色", reading: "いろ / しょく / しき", meaning: "Colour", example: "黄色 (きいろ) — Yellow", vocab: ["黄色 (きいろ) — Yellow", "色えんぴつ (いろえんぴつ) — Coloured pencils", "二色 (にしょく) — Two colours", "色々な (いろいろな) — Various"], strokes: 6, radical: "色", booklet: "iiTomo Senior" },
+      { id: 172, kanji: "屋", reading: "や / おく", meaning: "Roof / House / Shop / Someone with a trait", example: "部屋 (へや) — Room", vocab: ["部屋 (へや) — Room", "小屋 (こや) — Hut", "くだもの屋 (くだものや) — Fruit shop", "はずかしがり屋 (はずかしがりや) — Someone who is shy"], strokes: 9, radical: "尸", booklet: "iiTomo Senior" },
+      { id: 173, kanji: "正", reading: "ただ(しい) / まさ / せい / しょう", meaning: "Correct / Justice", example: "正しい (ただしい) — Correct", vocab: ["正しい (ただしい) — Correct", "お正月 (おしょうがつ) — New Year"], strokes: 5, radical: "止", booklet: "iiTomo Senior" },
+      { id: 174, kanji: "祝", reading: "いわ(う) / しゅく / しゅう", meaning: "Celebration / Congratulation", example: "お祝い (おいわい) — Celebration", vocab: ["お祝い (おいわい) — Celebration", "祝います(祝う) (いわいます) — To celebrate", "祝日 (しゅくじつ) — Public holiday"], strokes: 9, radical: "礻", booklet: "iiTomo Senior" },
+      { id: 175, kanji: "料", reading: "りょう", meaning: "Ingredients / Fee", example: "材料 (ざいりょう) — Ingredients", vocab: ["材料 (ざいりょう) — Ingredients", "料金 (りょうきん) — Fee, charge", "無料 (むりょう) — Free, no charge"], strokes: 10, radical: "斗", booklet: "iiTomo Senior" },
+      { id: 176, kanji: "理", reading: "り", meaning: "Logic / Reason", example: "料理 (りょうり) — Cooking", vocab: ["料理 (りょうり) — Cooking", "理由 (りゆう) — Reason", "無理 (むり) — Unreasonable, impossible", "物理 (ぶつり) — Physics, law of nature"], strokes: 11, radical: "王", booklet: "iiTomo Senior" },
+      { id: 177, kanji: "員", reading: "いん", meaning: "Member / Employee", example: "店員 (てんいん) — Shop assistant, cashier", vocab: ["店員 (てんいん) — Shop assistant, cashier", "駅員 (えきいん) — Station staff", "満員 (まんいん) — Full (of people), packed (with people)", "全員 (ぜんいん) — All (the members)"], strokes: 10, radical: "口", booklet: "iiTomo Senior" },
+      { id: 178, kanji: "夢", reading: "ゆめ / む", meaning: "Dream", example: "夢 (ゆめ) — Dream", vocab: ["夢 (ゆめ) — Dream", "夢中 (むちゅう) — To be into"], strokes: 13, radical: "夕", booklet: "iiTomo Senior" },
+      { id: 179, kanji: "場", reading: "ば / じょう", meaning: "Place", example: "場所 (ばしょ) — Place", vocab: ["場所 (ばしょ) — Place", "仕事場 (しごとば) — Place of work", "会場 (かいじょう) — Meeting place", "出場 (しゅつじょう) — Participation", "場合 (ばあい) — An occasion"], strokes: 12, radical: "土", booklet: "iiTomo Senior" },
+      { id: 180, kanji: "所", reading: "ところ / しょ", meaning: "Place", example: "所 (ところ) — Place", vocab: ["所 (ところ) — Place", "台所 (だいどころ) — Kitchen", "近所 (きんじょ) — Neighbourhood", "いい所 (いいところ) — Good points"], strokes: 8, radical: "戸", booklet: "iiTomo Senior" },
+      { id: 181, kanji: "興", reading: "おこ(す) / こう / きょう", meaning: "Interest", example: "興味 (きょうみ) — Interest", vocab: ["興味 (きょうみ) — Interest", "興す (おこす) — To establish (a new) business"], strokes: 16, radical: "臼", booklet: "iiTomo Senior" },
+      { id: 182, kanji: "味", reading: "あじ / あじ(わう) / み", meaning: "Taste", example: "味 (あじ) — Taste", vocab: ["味 (あじ) — Taste", "味覚 (みかく) — Sense of taste"], strokes: 8, radical: "口", booklet: "iiTomo Senior" },
+      { id: 183, kanji: "館", reading: "やかた / かん", meaning: "Building / Hall", example: "図書館 (としょかん) — Library", vocab: ["図書館 (としょかん) — Library", "旅館 (りょかん) — Japanese inn", "大使館 (たいしかん) — Embassy"], strokes: 16, radical: "食", booklet: "iiTomo Senior" },
+      { id: 184, kanji: "卒", reading: "そつ", meaning: "Finish", example: "卒業 (そつぎょう) — Graduation", vocab: ["卒業 (そつぎょう) — Graduation", "卒業生 (そつぎょうせい) — Graduate", "卒業式 (そつぎょうしき) — Graduation ceremony"], strokes: 8, radical: "十", booklet: "iiTomo Senior" },
+      { id: 185, kanji: "業", reading: "わざ / ぎょう / ごう", meaning: "Occupation", example: "職業 (しょくぎょう) — Occupation, profession", vocab: ["職業 (しょくぎょう) — Occupation, profession", "産業 (さんぎょう) — Industry", "工業 (こうぎょう) — Industry, manufacturing", "授業 (じゅぎょう) — Class"], strokes: 13, radical: "木", booklet: "iiTomo Senior" },
+      { id: 186, kanji: "初", reading: "はじ(め) / はじ(めて) / はつ / うい / そ(める) / しょ", meaning: "First", example: "初めて (はじめて) — For the first time", vocab: ["初めて (はじめて) — For the first time", "初めに (はじめに) — In the beginning", "初めまして (はじめまして) — How do you do? (said when meeting for the first time)"], strokes: 7, radical: "刀", booklet: "iiTomo Senior" },
+      { id: 187, kanji: "習", reading: "なら(う) / しゅう", meaning: "Learn / Study", example: "習います(習う) (ならいます) — To learn, to study", vocab: ["習います(習う) (ならいます) — To learn, to study", "練習 (れんしゅう) — Practice"], strokes: 11, radical: "羽", booklet: "iiTomo Senior" },
+      { id: 188, kanji: "自", reading: "みずか(ら) / じ / し", meaning: "Self", example: "自分 (じぶん) — Myself, self", vocab: ["自分 (じぶん) — Myself, self", "自然 (しぜん) — Nature"], strokes: 6, radical: "自", booklet: "iiTomo Senior" },
+      { id: 189, kanji: "次", reading: "つぎ / つ(ぐ) / じ / し", meaning: "Next", example: "次回 (じかい) — Next time", vocab: ["次回 (じかい) — Next time", "次の人 (つぎのひと) — Next person"], strokes: 6, radical: "欠", booklet: "iiTomo Senior" },
+      { id: 190, kanji: "考", reading: "かんが(える) / こう", meaning: "Think / Consider", example: "考えます(考える) (かんがえます) — To think", vocab: ["考えます(考える) (かんがえます) — To think", "思考 (しこう) — Thinking, consideration", "考案 (こうあん) — Idea, plan"], strokes: 6, radical: "耂", booklet: "iiTomo Senior" },
+      { id: 191, kanji: "公", reading: "おおやけ / こう", meaning: "Public / Official", example: "公園 (こうえん) — Park", vocab: ["公園 (こうえん) — Park", "公害 (こうがい) — Pollution", "公立校 (こうりつこう) — Public school"], strokes: 4, radical: "八", booklet: "iiTomo Senior" },
+      { id: 192, kanji: "島", reading: "しま / とう", meaning: "Island", example: "島国 (しまぐに) — Island country", vocab: ["島国 (しまぐに) — Island country", "広島 (ひろしま) — Hiroshima", "半島 (はんとう) — Peninsula"], strokes: 10, radical: "山", booklet: "iiTomo Senior" },
+      { id: 193, kanji: "地", reading: "ち / じ", meaning: "Ground / Land", example: "地下鉄 (ちかてつ) — Subway", vocab: ["地下鉄 (ちかてつ) — Subway", "地震 (じしん) — Earthquake", "土地 (とち) — Land"], strokes: 6, radical: "土", booklet: "iiTomo Senior" },
+      { id: 194, kanji: "球", reading: "たま / きゅう", meaning: "Ball / Sphere", example: "地球 (ちきゅう) — The earth", vocab: ["地球 (ちきゅう) — The earth", "野球 (やきゅう) — Baseball"], strokes: 11, radical: "王", booklet: "iiTomo Senior" },
+      { id: 195, kanji: "園", reading: "その / えん", meaning: "Orchard / Garden", example: "公園 (こうえん) — Park", vocab: ["公園 (こうえん) — Park", "動物園 (どうぶつえん) — Zoo", "花園 (はなぞの) — Flower garden"], strokes: 13, radical: "囗", booklet: "iiTomo Senior" },
+      { id: 196, kanji: "世", reading: "よ / せ / せい", meaning: "World / Era / Generation", example: "世の中 (よのなか) — Life, society", vocab: ["世の中 (よのなか) — Life, society", "世界 (せかい) — World", "21世紀 (にじゅういっせいき) — 21st century"], strokes: 5, radical: "一", booklet: "iiTomo Senior" },
+      { id: 197, kanji: "界", reading: "かい", meaning: "World / Boundary", example: "世界中 (せかいじゅう) — All over the world", vocab: ["世界中 (せかいじゅう) — All over the world"], strokes: 9, radical: "田", booklet: "iiTomo Senior" },
+      { id: 198, kanji: "環", reading: "かん", meaning: "Ring / Circle / Link", example: "環境 (かんきょう) — Environment", vocab: ["環境 (かんきょう) — Environment"], strokes: 17, radical: "王", booklet: "iiTomo Senior" },
+      { id: 199, kanji: "境", reading: "さかい / きょう / けい", meaning: "Boundary / Border / Place", example: "環境 (かんきょう) — Environment", vocab: ["環境 (かんきょう) — Environment", "国境 (こっきょう) — National border", "境目 (さかいめ) — Borderline"], strokes: 14, radical: "土", booklet: "iiTomo Senior" },
+      { id: 200, kanji: "止", reading: "と(める) / と(まる) / し", meaning: "Stop", example: "止めます(止める) (とめます) — To stop something", vocab: ["止めます(止める) (とめます) — To stop something", "止まります(止まる) (とまります) — To stop", "中止 (ちゅうし) — Discontinuation", "禁止 (きんし) — Prohibition"], strokes: 4, radical: "止", booklet: "iiTomo Senior" },
+      { id: 201, kanji: "多", reading: "おお(い) / た", meaning: "Many", example: "多い (おおい) — Many", vocab: ["多い (おおい) — Many", "多少 (たしょう) — Some"], strokes: 6, radical: "夕", booklet: "iiTomo Senior" },
+      { id: 202, kanji: "少", reading: "すく(ない) / すこ(し) / しょう", meaning: "A little / Few", example: "少ない (すくない) — Few", vocab: ["少ない (すくない) — Few", "少し (すこし) — A little", "少年 (しょうねん) — Boy"], strokes: 4, radical: "小", booklet: "iiTomo Senior" },
+      { id: 203, kanji: "用", reading: "もち(いる) / よう", meaning: "Use / For", example: "用います(用いる) (もちいます) — To use", vocab: ["用います(用いる) (もちいます) — To use", "用意 (ようい) — Preparation", "仕事用 (しごとよう) — For work"], strokes: 5, radical: "用", booklet: "iiTomo Senior" },
+      { id: 204, kanji: "様", reading: "さま / よう", meaning: "Honorific title / Like", example: "山下友様 (やましたともさま) — Mr/Miss/Mrs/Ms Tomo Yamashita", vocab: ["山下友様 (やましたともさま) — Mr/Miss/Mrs/Ms Tomo Yamashita", "様々な (さまざまな) — Various", "多様な (たような) — Diverse"], strokes: 14, radical: "木", booklet: "iiTomo Senior" },
+      { id: 205, kanji: "空", reading: "そら / あ(く) / から / くう", meaning: "Sky", example: "空 (そら) — Sky", vocab: ["空 (そら) — Sky", "空きます(空く) (あきます) — Become empty", "空 (から) — Empty", "空気 (くうき) — Air", "空港 (くうこう) — Airport"], strokes: 8, radical: "穴", booklet: "iiTomo Senior" },
+      { id: 206, kanji: "親", reading: "おや / した(しい) / しん", meaning: "Parent / Close", example: "親 (おや) — Parent", vocab: ["親 (おや) — Parent", "親しい (したしい) — Close, friendly", "両親 (りょうしん) — Both parents"], strokes: 16, radical: "見", booklet: "iiTomo Senior" },
+      { id: 207, kanji: "的", reading: "まと / てき", meaning: "Target / Like", example: "的 (まと) — Target", vocab: ["的 (まと) — Target", "目的 (もくてき) — Purpose", "社会的 (しゃかいてき) — Social"], strokes: 8, radical: "白", booklet: "iiTomo Senior" },
+      { id: 208, kanji: "別", reading: "わか(れる) / わ(ける) / べつ", meaning: "Separate / Diverge / Another", example: "別れます(別れる) (わかれます) — To part from (people)", vocab: ["別れます(別れる) (わかれます) — To part from (people)", "別 (べつ) — Another", "差別 (さべつ) — Discrimination"], strokes: 7, radical: "刂", booklet: "iiTomo Senior" },
+      { id: 209, kanji: "関", reading: "せき / かか(わる) / かん", meaning: "Connection / Barrier / Concerning", example: "関口 (せきぐち) — A family name", vocab: ["関口 (せきぐち) — A family name", "関わります(関わる) (かかわります) — Have something to do with", "関します(関する) (かんします) — Related to", "関係 (かんけい) — Relation, relationship", "関西 (かんさい) — Kansai region (Osaka, Kobe, Kyoto and surrounding prefectures)", "関東 (かんとう) — Kanto region (Tokyo, Saitama, Chiba, Kanagawa, Gunma and Tochigi)"], strokes: 14, radical: "門", booklet: "iiTomo Senior" },
+      { id: 210, kanji: "係", reading: "かかり / かか(わる) / けい", meaning: "Person in charge / Connection", example: "係員 (かかりいん) — Clerk in charge", vocab: ["係員 (かかりいん) — Clerk in charge", "関係 (かんけい) — Relation, relationship"], strokes: 9, radical: "亻", booklet: "iiTomo Senior" },
+      { id: 211, kanji: "差", reading: "さ(す) / さ", meaning: "Difference / Variation", example: "差 (さ) — Gap, difference", vocab: ["差 (さ) — Gap, difference", "差別 (さべつ) — Discrimination"], strokes: 10, radical: "工", booklet: "iiTomo Senior" },
+      { id: 212, kanji: "州", reading: "す / しゅう", meaning: "State / Sandbank", example: "本州 (ほんしゅう) — Honshu", vocab: ["本州 (ほんしゅう) — Honshu", "九州 (きゅうしゅう) — Kyushu", "ニューサウスウェールズ州 (ニューサウスウェールズしゅう) — New South Wales", "八重洲 (やえす) — Yaesu"], strokes: 6, radical: "川", booklet: "iiTomo Senior" },
+      { id: 213, kanji: "化", reading: "ば(ける) / か / け", meaning: "Change / Take the form of", example: "化ける (ばける) — Transform to", vocab: ["化ける (ばける) — Transform to", "化学 (かがく) — Chemistry", "文化 (ぶんか) — Culture", "グローバル化 (グローバルか) — Globalisation", "化粧 (けしょう) — Make up"], strokes: 4, radical: "匕", booklet: "iiTomo Senior" }
     ];
 
     // =========================================================================
     // STATE & CLOUD SYNC ENGINE
     // =========================================================================
+    const TOTAL = KANJI_DATA.length;
     const SCHOOL_DOMAIN = "@stpeters.vic.edu.au";
     const TEACHER_EMAIL = "bscammell@stpeters.vic.edu.au";
     const cacheKey = (uid) => "kd_progress_" + uid;
@@ -911,7 +1026,7 @@
       if (!activeStudent) return;
       document.getElementById("statScore").textContent = activeStudent.score;
       document.getElementById("statStreak").textContent = `${activeStudent.streak} 🔥`;
-      document.getElementById("statMastered").textContent = `${getMasteredCount(activeStudent.rwMap)}/105`;
+      document.getElementById("statMastered").textContent = `${getMasteredCount(activeStudent.rwMap)}/${TOTAL}`;
       document.getElementById("focusCount").textContent = activeStudent.needsPractice.length;
     }
 
@@ -930,6 +1045,7 @@
 
     window.setBookletFilter = function(filter) {
       currentFilter = filter;
+      document.querySelector('[data-filter="ALL"]').textContent = `All (${TOTAL})`;
       document.querySelectorAll(".filter-btn").forEach(btn => {
         const active = btn.dataset.filter === filter;
         if (filter === "FOCUS" && active) {
@@ -1185,7 +1301,12 @@
       document.getElementById("fcKanjiBack").textContent = item.kanji;
       document.getElementById("fcMeaning").textContent = item.meaning;
       document.getElementById("fcReading").textContent = item.reading;
-      document.getElementById("fcExample").textContent = item.example;
+      document.getElementById("fcVocab").replaceChildren(...(item.vocab || [item.example]).map(v => {
+        const p = document.createElement("p");
+        p.textContent = v;
+        return p;
+      }));
+      document.getElementById("fcMeta").textContent = item.strokes ? `${item.strokes} strokes • Radical ${item.radical}` : "";
 
       const inner = document.getElementById("flashcardInner");
       inner.classList.toggle("rotate-y-180", flashcardFlipped);
@@ -1280,7 +1401,7 @@
       document.getElementById("padKanjiTitle").textContent = `${item.kanji} — ${item.meaning}`;
       document.getElementById("padReading").textContent = item.reading;
       document.getElementById("padWatermark").textContent = item.kanji;
-      document.getElementById("padExample").textContent = `Example: ${item.example}`;
+      document.getElementById("padExample").textContent = `Example: ${item.example}` + (item.strokes ? ` • ${item.strokes} strokes` : "");
       clearStrokeCanvas();
     };
 
@@ -1387,7 +1508,7 @@
             </td>
             <td class="py-3 px-4 text-right font-extrabold text-indigo-700">${Number(r.score) || 0} pts</td>
             <td class="py-3 px-4 text-center text-amber-700 font-bold">${Number(r.bestStreak) || 0} 🔥</td>
-            <td class="py-3 px-4 text-center text-emerald-700 font-bold">${Number(r.masteredCount) || 0}/105</td>
+            <td class="py-3 px-4 text-center text-emerald-700 font-bold">${Number(r.masteredCount) || 0}/${TOTAL}</td>
           </tr>
         `;
       }).join("");
@@ -1417,14 +1538,14 @@
         if (/^[=+\-@]/.test(t)) t = "'" + t;
         return `"${t.replace(/"/g, '""')}"`;
       };
-      const csvRows = ["Rank,Name,Email,Points,Best Streak,Kanji Mastered (of 105)"];
+      const csvRows = [`Rank,Name,Email,Points,Best Streak,Kanji Mastered (of ${TOTAL})`];
       students.forEach((r, i) => {
         csvRows.push([i + 1, cell(r.name), cell(r.email), Number(r.score) || 0, Number(r.bestStreak) || 0, getMasteredCount(r.rwMap)].join(","));
       });
       const url = URL.createObjectURL(new Blob(["\ufeff" + csvRows.join("\n")], { type: "text/csv;charset=utf-8" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = `spc_kanji_results_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `year10_kanji_results_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     };
