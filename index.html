@@ -214,6 +214,9 @@
                 <option value="meaning">Kanji → English Meaning</option>
                 <option value="reading">Kanji → Hiragana Reading</option>
                 <option value="reverse">Meaning → Choose Kanji</option>
+                <option value="typed">Type the Reading (hiragana)</option>
+                <option value="vocabMeaning">Vocabulary → English</option>
+                <option value="vocabWord">English → Vocabulary</option>
               </select>
             </div>
             <span id="quizBookletTag" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">iiTomo 1</span>
@@ -227,7 +230,16 @@
 
           <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
+          <div id="quizTypedBox" class="hidden">
+            <div class="flex gap-2">
+              <input id="quizTypedInput" type="text" lang="ja" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ひらがな" class="jp flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-lg" />
+              <button id="quizTypedBtn" type="button" onclick="submitTypedAnswer()" class="px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Check</button>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Switch your keyboard to Japanese (hiragana). Any one correct reading counts.</p>
+          </div>
+
           <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl border text-sm font-medium"></div>
+          <button id="quizSpeakBtn" type="button" onclick="speakQuiz()" class="hidden mt-3 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">🔊 Hear it</button>
 
           <div class="mt-6 flex items-center justify-between">
             <button onclick="toggleCurrentQuizFocus()" id="quizFocusBtn" class="text-xs font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer">
@@ -296,6 +308,7 @@
               <div id="fcMeaning" class="text-2xl font-extrabold mb-2">One</div>
               <div class="space-y-1 text-sm">
                 <p><span class="text-gold-300 font-bold">Reading:</span> <span id="fcReading" class="jp font-bold">いち / ひと(つ)</span></p>
+                <button type="button" onclick="event.stopPropagation(); speakFlashcard()" class="speak-btn px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">🔊 Hear it</button>
                 <p class="text-gold-300 font-bold pt-1">Vocabulary:</p>
                 <div id="fcVocab" class="jp text-xs space-y-0.5"></div>
                 <p id="fcMeta" class="text-[11px] text-gold-300/80 pt-1"></p>
@@ -329,6 +342,7 @@
                   <h3 id="padKanjiTitle" class="text-lg font-extrabold text-slate-900">一 — One</h3>
                 </div>
                 <span id="padReading" class="jp text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">いち</span>
+                <button type="button" onclick="speakPad()" aria-label="Hear the reading" class="speak-btn px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs cursor-pointer">🔊</button>
               </div>
 
               <div class="relative w-full aspect-square max-w-[280px] mx-auto rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden touch-none">
@@ -406,6 +420,11 @@
             </div>
           </div>
 
+          <div class="px-4 pt-4 flex gap-2">
+            <button type="button" id="lbWeekBtn" onclick="setLeaderboardView('week')" class="px-3 py-1.5 rounded-lg text-xs font-bold"></button>
+            <button type="button" id="lbAllBtn" onclick="setLeaderboardView('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold"></button>
+          </div>
+
           <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500">
             <span id="lbCloudInfo">Connected to Firebase Cloud Firestore</span>
             <span id="lbLastUpdated">Updated just now</span>
@@ -425,6 +444,17 @@
               <tbody id="leaderboardBody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
+        </div>
+
+        <div id="teacherPanel" class="hidden mt-6 bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">👩‍🏫 Most missed this week</h3>
+              <p class="text-xs text-slate-500">Only visible to the teacher account.</p>
+            </div>
+            <button type="button" onclick="loadTeacherView()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Load / refresh</button>
+          </div>
+          <div id="teacherResults" class="mt-4 text-sm"></div>
         </div>
       </section>
 
@@ -727,6 +757,7 @@
     let speedSelectedMeaning = null;
     let speedMatchedIds = new Set();
     let speedCurrentPairs = [];
+    let leaderboardView = "week";
 
     // =========================================================================
     // FIREBASE AUTH & REALTIME LEADERBOARD LISTENER
@@ -932,6 +963,10 @@
         bestStreak: Number(profile.bestStreak) || 0,
         rwMap: profile.rwMap || {},
         needsPractice: Array.isArray(profile.needsPractice) ? profile.needsPractice : [],
+        reviewRuns: profile.reviewRuns || {},
+        weekKey: profile.weekKey || "",
+        weekScore: Number(profile.weekScore) || 0,
+        missLog: readMissLog(profile.missLog),
         updatedAt: profile.updatedAt || Date.now()
       };
 
@@ -940,6 +975,10 @@
       document.getElementById("headerStudentName").textContent = activeStudent.name;
       document.getElementById("headerStudentEmail").textContent = activeStudent.email;
       document.getElementById("exportBtn").classList.toggle("hidden", activeStudent.email !== TEACHER_EMAIL);
+      document.getElementById("teacherPanel").classList.toggle("hidden", activeStudent.email !== TEACHER_EMAIL);
+      if (!("speechSynthesis" in window)) document.querySelectorAll(".speak-btn").forEach(b => b.classList.add("hidden"));
+      rollWeek(activeStudent);
+      setLeaderboardView(leaderboardView);
 
       updateHeaderStats();
       setBookletFilter("ALL");
@@ -1004,7 +1043,8 @@
     async function persistProfileEverywhere(student) {
       saveLocalCache(student);
 
-      await setDoc(doc(db, "students", student.uid), {
+      rollWeek(student);
+      const progress = {
         email: student.email,
         name: student.name,
         score: student.score,
@@ -1013,16 +1053,85 @@
         rwMap: student.rwMap,
         needsPractice: student.needsPractice,
         updatedAt: Date.now()
+      };
+      await setWithExtras(doc(db, "students", student.uid), progress, {
+        reviewRuns: student.reviewRuns,
+        weekKey: student.weekKey,
+        weekScore: student.weekScore,
+        missLog: JSON.stringify(student.missLog) // a string, so merge can't keep last week's counts
       }, { merge: true });
 
       // No email here: classmates can read this collection
-      await setDoc(doc(db, "leaderboard", student.uid), {
+      await setWithExtras(doc(db, "leaderboard", student.uid), {
         name: student.name,
         score: student.score,
         bestStreak: student.bestStreak,
         masteredCount: getMasteredCount(student.rwMap),
         updatedAt: Date.now()
-      });
+      }, { weekKey: student.weekKey, weekScore: student.weekScore });
+    }
+
+    // If the database rules refuse the newer fields, still save the original ones
+    async function setWithExtras(ref, base, extras, options = {}) {
+      try {
+        await setDoc(ref, { ...base, ...extras }, options);
+      } catch (err) {
+        if (err.code !== "permission-denied") throw err;
+        console.warn("Database rules rejected the new fields:", Object.keys(extras));
+        await setDoc(ref, base, options);
+      }
+    }
+
+    // =========================================================================
+    // WEEKLY POINTS & SMART REVIEW
+    // =========================================================================
+    const CLEAR_AFTER = 3; // correct answers in a row to leave Needs Practice
+
+    function currentWeekKey() { // the date of this week's Monday
+      const d = new Date();
+      d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function readMissLog(value) {
+      if (typeof value !== "string") return value || {};
+      try { return JSON.parse(value) || {}; } catch (_) { return {}; }
+    }
+
+    function rollWeek(student) {
+      const key = currentWeekKey();
+      if (student.weekKey === key) return;
+      student.weekKey = key;
+      student.weekScore = 0;
+      student.missLog = {};
+    }
+
+    function addPoints(points) {
+      rollWeek(activeStudent);
+      activeStudent.score += points;
+      activeStudent.weekScore += points;
+    }
+
+    function recordMiss(id) {
+      rollWeek(activeStudent);
+      activeStudent.missLog[id] = (activeStudent.missLog[id] || 0) + 1;
+      activeStudent.reviewRuns[id] = 0;
+      if (!activeStudent.needsPractice.includes(id)) activeStudent.needsPractice.push(id);
+      updateHeaderStats();
+    }
+
+    // Returns a short progress note for the feedback box
+    function recordCorrect(id) {
+      const idx = activeStudent.needsPractice.indexOf(id);
+      if (idx === -1) return "";
+      const run = (activeStudent.reviewRuns[id] || 0) + 1;
+      if (run >= CLEAR_AFTER) {
+        activeStudent.needsPractice.splice(idx, 1);
+        activeStudent.reviewRuns[id] = 0;
+        return " 🎉 Cleared from Needs Practice!";
+      }
+      activeStudent.reviewRuns[id] = run;
+      return ` (Review: ${run} of ${CLEAR_AFTER} in a row)`;
     }
 
     window.addEventListener("visibilitychange", () => {
@@ -1097,10 +1206,63 @@
     // =========================================================================
     // ACTIVITY 1: KANJI QUIZ
     // =========================================================================
+    // Kanji that are easy to confuse with each other
+    const LOOKALIKES = ["一二三", "木本休体林", "大犬太天夫", "人入八", "日目白百自月", "土士上下止正", "右左石名", "午牛年半", "手毛午", "母毎海", "話語読書", "聞間問開閉門", "田由男町思", "見貝買", "王玉主国", "千干午十", "今会合", "先生元光", "雨雪電雲", "東車来束", "姉妹市", "待持特時寺", "食飲飯館", "鳥島", "力刀方万"];
+
+    const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
+
+    // Three wrong answers: look-alikes first, then the same set, then anything
+    function pickDistractors(item, labelOf) {
+      const alike = (k) => LOOKALIKES.some(g => g.includes(item.kanji) && g.includes(k.kanji));
+      const others = shuffle(KANJI_DATA.filter(k => k.id !== item.id));
+      const ordered = [
+        ...others.filter(alike).slice(0, 2),
+        ...others.filter(k => k.booklet === item.booklet),
+        ...others
+      ];
+      const parts = (k) => String(labelOf(k)).toLowerCase().split(" / ");
+      const used = new Set(parts(item));
+      const picked = [];
+      for (const k of ordered) {
+        if (picked.length === 3) break;
+        if (k.kanji === item.kanji || parts(k).some(x => used.has(x))) continue;
+        parts(k).forEach(x => used.add(x));
+        picked.push(k);
+      }
+      return picked;
+    }
+
+    function pickQuizItem(pool) {
+      const flagged = pool.filter(k => activeStudent && activeStudent.needsPractice.includes(k.id));
+      const source = flagged.length && Math.random() < 0.35 ? flagged : pool;
+      const fresh = source.filter(k => !currentQuizItem || k.id !== currentQuizItem.id);
+      const list = fresh.length ? fresh : pool;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    // "ひと(つ)" accepts ひと or ひとつ; katakana counts too
+    function toHiragana(text) {
+      return text.normalize("NFKC").replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s。、.~〜\-]/g, "");
+    }
+    function acceptedReadings(reading) {
+      return reading.split("/").flatMap(r => [r.replace(/\(.*?\)/g, ""), r.replace(/[()]/g, "")]).map(toHiragana);
+    }
+
+    let quizVocab = null; // the word being asked in the vocabulary modes
+
+    function vocabOf(item) {
+      const list = item.vocab || [item.example];
+      const text = list[Math.floor(Math.random() * list.length)];
+      const kana = text.split(" — ")[0].match(/\(([^()]*)\)$/);
+      const v = parseVocab(text);
+      return { ...v, kana: kana ? kana[1] : v.word };
+    }
+
     window.nextQuizQuestion = function() {
       const pool = getFilteredPool();
-      currentQuizItem = pool[Math.floor(Math.random() * pool.length)];
+      currentQuizItem = pickQuizItem(pool);
       quizAnswered = false;
+      quizVocab = null;
 
       let mode = document.getElementById("quizModeSelect").value;
       if (mode === "mixed") {
@@ -1110,84 +1272,172 @@
 
       document.getElementById("quizBookletTag").textContent = currentQuizItem.booklet;
       document.getElementById("quizFeedback").classList.add("hidden");
+      document.getElementById("quizSpeakBtn").classList.add("hidden");
       updateQuizFocusBtn();
 
       const promptLabel = document.getElementById("quizPromptLabel");
       const promptMain = document.getElementById("quizPromptMain");
       const promptHint = document.getElementById("quizPromptHint");
+      const bigKanji = "jp text-6xl sm:text-7xl font-black text-slate-900 select-none";
+      const englishPrompt = "text-3xl sm:text-4xl font-extrabold text-indigo-700 select-none py-3";
+      promptHint.textContent = "";
+      promptMain.className = bigKanji;
+      promptMain.textContent = currentQuizItem.kanji;
 
-      // Pick 3 distractors
-      const distractors = [...KANJI_DATA]
-        .filter(k => k.id !== currentQuizItem.id)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
-      const choices = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
+      const typed = mode === "typed";
+      document.getElementById("quizTypedBox").classList.toggle("hidden", !typed);
+      const grid = document.getElementById("quizOptionsGrid");
+      grid.classList.toggle("hidden", typed);
 
-      if (mode === "meaning") {
-        promptLabel.textContent = "What is the English meaning of this Kanji?";
-        promptMain.textContent = currentQuizItem.kanji;
-        promptMain.className = "jp text-6xl sm:text-7xl font-black text-slate-900 select-none";
-        promptHint.textContent = "";
-      } else if (mode === "reading") {
-        promptLabel.textContent = "Select the correct Hiragana reading:";
-        promptMain.textContent = currentQuizItem.kanji;
-        promptMain.className = "jp text-6xl sm:text-7xl font-black text-slate-900 select-none";
+      if (typed) {
+        promptLabel.textContent = "Type the reading in hiragana:";
         promptHint.textContent = `Hint: ${currentQuizItem.meaning}`;
-      } else {
-        promptLabel.textContent = "Which Kanji matches this meaning?";
-        promptMain.textContent = currentQuizItem.meaning;
-        promptMain.className = "text-3xl sm:text-4xl font-extrabold text-indigo-700 select-none py-3";
-        promptHint.textContent = `Reading: ${currentQuizItem.reading}`;
+        const input = document.getElementById("quizTypedInput");
+        input.value = "";
+        input.disabled = false;
+        document.getElementById("quizTypedBtn").disabled = false;
+        grid.innerHTML = "";
+        if (!document.getElementById("tab-quiz").classList.contains("hidden")) input.focus({ preventScroll: true });
+        return;
       }
 
-      const grid = document.getElementById("quizOptionsGrid");
-      grid.innerHTML = choices.map(c => {
-        const label = mode === "meaning" ? c.meaning : mode === "reading" ? c.reading : c.kanji;
-        const jpClass = mode === "meaning" ? "" : "jp text-lg";
-        return `
-          <button onclick="submitQuizChoice(${c.id}, this)" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-bold text-slate-800 transition cursor-pointer ${jpClass}">
-            ${escapeHtml(label)}
+      let options; // [{ id, label }]
+      let jpOptions = mode !== "meaning" && mode !== "vocabMeaning";
+
+      if (mode === "vocabMeaning" || mode === "vocabWord") {
+        quizVocab = vocabOf(currentQuizItem);
+        const field = mode === "vocabMeaning" ? "meaning" : "word";
+        const seen = new Set([quizVocab.word, ...quizVocab.meaning.toLowerCase().split(" / ")]);
+        options = [{ id: currentQuizItem.id, label: quizVocab[field] }];
+        const sameSet = shuffle(KANJI_DATA.filter(k => k.booklet === currentQuizItem.booklet && k.id !== currentQuizItem.id));
+        for (const k of [...sameSet, ...shuffle(KANJI_DATA)]) {
+          if (options.length === 4) break;
+          const v = vocabOf(k);
+          const keys = [v.word, ...v.meaning.toLowerCase().split(" / ")];
+          if (k.id === currentQuizItem.id || !v.meaning || options.some(o => o.id === k.id) || keys.some(x => seen.has(x))) continue;
+          keys.forEach(x => seen.add(x));
+          options.push({ id: k.id, label: v[field] });
+        }
+        if (mode === "vocabMeaning") {
+          promptLabel.textContent = "What does this word mean?";
+          promptMain.textContent = quizVocab.word;
+          promptMain.className = "jp text-4xl sm:text-5xl font-black text-slate-900 select-none py-2";
+        } else {
+          promptLabel.textContent = "Which word matches this meaning?";
+          promptMain.textContent = quizVocab.meaning;
+          promptMain.className = englishPrompt;
+        }
+      } else {
+        const labelOf = (c) => mode === "meaning" ? c.meaning : mode === "reading" ? c.reading : c.kanji;
+        options = [currentQuizItem, ...pickDistractors(currentQuizItem, labelOf)].map(c => ({ id: c.id, label: labelOf(c) }));
+        if (mode === "meaning") {
+          promptLabel.textContent = "What is the English meaning of this Kanji?";
+        } else if (mode === "reading") {
+          promptLabel.textContent = "Select the correct Hiragana reading:";
+          promptHint.textContent = `Hint: ${currentQuizItem.meaning}`;
+        } else {
+          promptLabel.textContent = "Which Kanji matches this meaning?";
+          promptMain.textContent = currentQuizItem.meaning;
+          promptMain.className = englishPrompt;
+          promptHint.textContent = `Reading: ${currentQuizItem.reading}`;
+        }
+      }
+
+      grid.innerHTML = shuffle(options).map(o => `
+          <button onclick="submitQuizChoice(${o.id}, this)" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-bold text-slate-800 transition cursor-pointer ${jpOptions ? "jp text-lg" : ""}">
+            ${escapeHtml(o.label)}
           </button>
-        `;
-      }).join("");
+        `).join("");
     };
 
-    window.submitQuizChoice = function(chosenId, btnEl) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-
-      const isCorrect = chosenId === currentQuizItem.id;
+    function finishQuizAnswer(isCorrect) {
+      const item = currentQuizItem;
       const fb = document.getElementById("quizFeedback");
       fb.classList.remove("hidden");
+      const detail = quizVocab
+        ? `<span class="jp font-bold">${escapeHtml(quizVocab.word)}</span> (${escapeHtml(quizVocab.kana)}) = <strong>${escapeHtml(quizVocab.meaning)}</strong>`
+        : `<span class="jp font-bold">${item.kanji}</span> (${item.reading}) = <strong>${item.meaning}</strong> • <span class="jp text-xs">${escapeHtml(item.example)}</span>`;
 
       if (isCorrect) {
-        btnEl.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
-        activeStudent.score += 10;
+        addPoints(10);
         activeStudent.streak += 1;
         if (activeStudent.streak > activeStudent.bestStreak) {
           activeStudent.bestStreak = activeStudent.streak;
         }
+        const note = recordCorrect(item.id);
         fb.className = "mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm font-medium";
-        fb.innerHTML = `✅ <strong>Correct! (+10 pts)</strong> — <span class="jp font-bold">${currentQuizItem.kanji}</span> (${currentQuizItem.reading}) = <strong>${currentQuizItem.meaning}</strong> • <span class="jp text-xs">${currentQuizItem.example}</span>`;
+        fb.innerHTML = `✅ <strong>Correct! (+10 pts)</strong> — ${detail}${note}`;
       } else {
-        btnEl.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
         activeStudent.streak = 0;
-        if (!activeStudent.needsPractice.includes(currentQuizItem.id)) {
-          activeStudent.needsPractice.push(currentQuizItem.id);
-        }
+        recordMiss(item.id);
         fb.className = "mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900 text-sm font-medium";
-        fb.innerHTML = `❌ <strong>Not quite!</strong> <span class="jp font-bold">${currentQuizItem.kanji}</span> is read <span class="jp font-bold">${currentQuizItem.reading}</span> and means <strong>${currentQuizItem.meaning}</strong>. (Added to 🎯 Needs Practice)`;
+        fb.innerHTML = `❌ <strong>Not quite!</strong> ${detail} (Added to 🎯 Needs Practice)`;
       }
 
+      if ("speechSynthesis" in window) document.getElementById("quizSpeakBtn").classList.remove("hidden");
       updateQuizFocusBtn();
       scheduleBackgroundSave();
+    }
+
+    window.submitQuizChoice = function(chosenId, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isCorrect = chosenId === currentQuizItem.id;
+      btnEl.classList.add(...(isCorrect
+        ? ["border-emerald-500", "bg-emerald-50", "text-emerald-900"]
+        : ["border-rose-500", "bg-rose-50", "text-rose-900"]));
+      finishQuizAnswer(isCorrect);
     };
+
+    window.submitTypedAnswer = function() {
+      const input = document.getElementById("quizTypedInput");
+      const answer = toHiragana(input.value);
+      if (quizAnswered || !answer) return;
+      // Don't mark romaji as a miss: it usually means the keyboard hasn't been switched
+      if (/[a-z]/i.test(answer)) {
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "mt-5 p-4 rounded-2xl border border-amber-200 bg-amber-50 text-amber-700 text-sm font-medium";
+        fb.textContent = "That's in English letters. Switch to the hiragana keyboard and try again.";
+        return;
+      }
+      quizAnswered = true;
+      input.disabled = true;
+      document.getElementById("quizTypedBtn").disabled = true;
+      finishQuizAnswer(acceptedReadings(currentQuizItem.reading).includes(answer));
+    };
+
+    // Enter checks the answer, but not while the Japanese keyboard is still converting
+    document.getElementById("quizTypedInput").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      submitTypedAnswer();
+    });
+
+    // =========================================================================
+    // AUDIO (the browser's own Japanese voice)
+    // =========================================================================
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP";
+      const voice = speechSynthesis.getVoices().find(v => v.lang.replace("_", "-").startsWith("ja"));
+      if (voice) u.voice = voice;
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
+    }
+    const spokenReading = (item) => item.reading.split("/").map(r => r.replace(/[()]/g, "").trim()).join("、");
+
+    window.speakQuiz = () => speak(quizVocab ? quizVocab.kana : spokenReading(currentQuizItem));
+    window.speakFlashcard = () => speak(spokenReading(flashcardDeck[flashcardIndex % flashcardDeck.length]));
+    window.speakPad = () => speak(spokenReading(padCurrentKanji));
 
     window.toggleCurrentQuizFocus = function() {
       if (!activeStudent || !currentQuizItem) return;
       const idx = activeStudent.needsPractice.indexOf(currentQuizItem.id);
       if (idx === -1) activeStudent.needsPractice.push(currentQuizItem.id);
       else activeStudent.needsPractice.splice(idx, 1);
+      activeStudent.reviewRuns[currentQuizItem.id] = 0;
       updateQuizFocusBtn();
       scheduleBackgroundSave();
     };
@@ -1304,7 +1554,7 @@
       if (speedSelectedKanji !== null && speedSelectedMeaning !== null) {
         if (speedSelectedKanji === speedSelectedMeaning) {
           speedMatchedIds.add(id);
-          activeStudent.score += 15;
+          addPoints(15);
           activeStudent.streak += 1;
           if (activeStudent.streak > activeStudent.bestStreak) {
             activeStudent.bestStreak = activeStudent.streak;
@@ -1315,7 +1565,8 @@
           }
         } else {
           activeStudent.streak = 0;
-          updateHeaderStats();
+          recordMiss(speedSelectedKanji);
+          scheduleBackgroundSave();
         }
         speedSelectedKanji = null;
         speedSelectedMeaning = null;
@@ -1375,10 +1626,20 @@
       renderFlashcard();
     };
 
+    // Ticks Reading ("r") or Writing ("w"). True only the first time, so points can't be re-earned.
+    // The "paid" flag lives in rwMap, so it is saved with the student's progress.
+    function tickSkill(id, type) {
+      const prev = activeStudent.rwMap[id] || { r: false, w: false };
+      const firstTime = !prev[type] && !prev[type + "Paid"];
+      activeStudent.rwMap[id] = { ...prev, [type]: true, [type + "Paid"]: true };
+      return firstTime;
+    }
+
     window.markFlashcardMastered = function() {
       const item = flashcardDeck[flashcardIndex % flashcardDeck.length];
-      activeStudent.rwMap[item.id] = { r: true, w: true };
-      activeStudent.score += 5;
+      const newR = tickSkill(item.id, "r");
+      const newW = tickSkill(item.id, "w");
+      if (newR || newW) addPoints(5);
       scheduleBackgroundSave();
       renderFlashcard();
     };
@@ -1441,19 +1702,19 @@
 
     window.awardStrokePractice = function() {
       if (!activeStudent || !padCurrentKanji) return;
-      const prev = activeStudent.rwMap[padCurrentKanji.id] || { r: false, w: false };
-      activeStudent.rwMap[padCurrentKanji.id] = { r: prev.r, w: true };
-      activeStudent.score += 5;
+      if (tickSkill(padCurrentKanji.id, "w")) addPoints(5);
       clearStrokeCanvas();
       renderBookletList();
       scheduleBackgroundSave();
     };
 
     window.toggleRW = function(id, type) {
-      const prev = activeStudent.rwMap[id] || { r: false, w: false };
-      prev[type] = !prev[type];
-      activeStudent.rwMap[id] = prev;
-      if (prev[type]) activeStudent.score += 5;
+      const entry = activeStudent.rwMap[id];
+      if (entry && entry[type]) {
+        activeStudent.rwMap[id] = { ...entry, [type]: false, [type + "Paid"]: true };
+      } else if (tickSkill(id, type)) {
+        addPoints(5);
+      }
       scheduleBackgroundSave();
     };
 
@@ -1461,6 +1722,7 @@
       const idx = activeStudent.needsPractice.indexOf(id);
       if (idx === -1) activeStudent.needsPractice.push(id);
       else activeStudent.needsPractice.splice(idx, 1);
+      activeStudent.reviewRuns[id] = 0;
       renderBookletList();
       scheduleBackgroundSave();
     };
@@ -1514,19 +1776,26 @@
       if (!tbody) return;
 
       let rows = [...leaderboardRows];
-      if (activeStudent && !rows.some(r => r.uid === activeStudent.uid)) {
+      if (activeStudent) {
+        // Always show this student's own latest numbers
+        rows = rows.filter(r => r.uid !== activeStudent.uid);
         rows.push({
           uid: activeStudent.uid,
           name: activeStudent.name,
           score: activeStudent.score,
           bestStreak: activeStudent.bestStreak,
-          masteredCount: getMasteredCount(activeStudent.rwMap)
+          masteredCount: getMasteredCount(activeStudent.rwMap),
+          weekKey: activeStudent.weekKey,
+          weekScore: activeStudent.weekScore
         });
-        rows.sort((a, b) => (b.score || 0) - (a.score || 0));
       }
+      const week = currentWeekKey();
+      const points = (r) => leaderboardView === "all" ? Number(r.score) || 0 : r.weekKey === week ? Number(r.weekScore) || 0 : 0;
+      if (leaderboardView === "week") rows = rows.filter(r => points(r) > 0);
+      rows.sort((a, b) => points(b) - points(a) || (b.masteredCount || 0) - (a.masteredCount || 0));
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No student scores recorded yet. Complete a quiz question to appear on the board!</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No points yet this week. Answer a quiz question to get on the board!</td></tr>`;
         return;
       }
 
@@ -1540,13 +1809,53 @@
               ${escapeHtml(r.name || "Student")}
               ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-indigo-600 text-white">You</span>' : ""}
             </td>
-            <td class="py-3 px-4 text-right font-extrabold text-indigo-700">${Number(r.score) || 0} pts</td>
+            <td class="py-3 px-4 text-right font-extrabold text-indigo-700">${points(r)} pts</td>
             <td class="py-3 px-4 text-center text-amber-700 font-bold">${Number(r.bestStreak) || 0} 🔥</td>
             <td class="py-3 px-4 text-center text-emerald-700 font-bold">${Number(r.masteredCount) || 0}/${TOTAL}</td>
           </tr>
         `;
       }).join("");
     }
+
+    window.setLeaderboardView = function(view) {
+      leaderboardView = view;
+      for (const [id, key, label] of [["lbWeekBtn", "week", "This week"], ["lbAllBtn", "all", "All time"]]) {
+        const btn = document.getElementById(id);
+        btn.textContent = label;
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer " + (view === key ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200");
+      }
+      renderLeaderboardTable();
+    };
+
+    window.loadTeacherView = async function() {
+      const box = document.getElementById("teacherResults");
+      box.textContent = "Loading...";
+      const totals = {};
+      try {
+        await flushSaveToCloud();
+        const week = currentWeekKey();
+        const snapshot = await getDocs(collection(db, "students")); // rules allow the teacher only
+        snapshot.forEach(d => {
+          const data = d.data();
+          if (data.email === TEACHER_EMAIL || data.weekKey !== week) return;
+          for (const [id, n] of Object.entries(readMissLog(data.missLog))) {
+            totals[id] = totals[id] || { misses: 0, students: 0 };
+            totals[id].misses += Number(n) || 0;
+            totals[id].students += 1;
+          }
+        });
+      } catch (err) {
+        box.textContent = "Couldn't load: " + (err.code || err.message);
+        return;
+      }
+      const top = KANJI_DATA.filter(k => totals[k.id])
+        .sort((a, b) => totals[b.id].students - totals[a.id].students || totals[b.id].misses - totals[a.id].misses)
+        .slice(0, 10);
+      box.innerHTML = top.length ? `<table class="w-full text-left">
+        <thead class="text-[11px] uppercase text-slate-500"><tr><th class="py-2">Kanji</th><th>Meaning</th><th class="text-center">Students</th><th class="text-center">Misses</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${top.map(k => `<tr><td class="py-2 jp text-2xl font-black text-indigo-700">${k.kanji}</td><td>${escapeHtml(k.meaning)}</td><td class="text-center font-bold">${totals[k.id].students}</td><td class="text-center">${totals[k.id].misses}</td></tr>`).join("")}</tbody></table>`
+        : "No misses recorded yet this week.";
+    };
 
     window.refreshLeaderboardNow = async function() {
       await flushSaveToCloud();
