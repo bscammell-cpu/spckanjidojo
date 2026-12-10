@@ -246,7 +246,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">⚡ 60-Second Speed Match</h2>
-              <p class="text-xs text-slate-500">Tap a Kanji tile, then tap its matching English meaning (+15 pts per pair).</p>
+              <p class="text-xs text-slate-500">Tap a Japanese word, then tap its matching English meaning (+15 pts per pair).</p>
             </div>
             <div class="flex items-center gap-3">
               <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm">
@@ -1227,9 +1227,33 @@
       }, 1000);
     };
 
+    // "名前 (なまえ) — Name" -> { word: "名前", meaning: "Name" }
+    function parseVocab(text) {
+      const [jp, ...rest] = text.split(" — ");
+      return { word: jp.replace(/\s+\([^()]*\)$/, "").trim(), meaning: rest.join(" — ").trim() };
+    }
+
+    // One random word per kanji, never repeating a word or meaning on the same board
+    function pickVocabPairs(pool, count) {
+      const used = new Set();
+      const pairs = [];
+      for (const item of [...pool].sort(() => Math.random() - 0.5)) {
+        const options = (item.vocab || [item.example]).map(parseVocab).sort(() => Math.random() - 0.5);
+        for (const v of options) {
+          const keys = [v.word, ...v.meaning.toLowerCase().split(" / ")];
+          if (!v.meaning || keys.some(k => used.has(k))) continue;
+          keys.forEach(k => used.add(k));
+          pairs.push({ id: item.id, word: v.word, meaning: v.meaning });
+          break;
+        }
+        if (pairs.length === count) break;
+      }
+      return pairs;
+    }
+
     function loadSpeedMatchBatch() {
       const pool = getFilteredPool();
-      speedCurrentPairs = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+      speedCurrentPairs = pickVocabPairs(pool, 5);
       speedMatchedIds = new Set();
       speedSelectedKanji = null;
       speedSelectedMeaning = null;
@@ -1247,12 +1271,12 @@
         const selected = speedSelectedKanji === item.id;
         return `
           <button onclick="selectSpeedTile('kanji', ${item.id})" ${matched ? "disabled" : ""}
-            class="w-full py-3.5 px-4 rounded-2xl border-2 font-black jp text-2xl transition cursor-pointer ${
+            class="w-full py-3.5 px-4 rounded-2xl border-2 font-black jp text-xl transition cursor-pointer ${
               matched ? "bg-emerald-50 border-emerald-200 text-emerald-400 opacity-50" :
               selected ? "bg-indigo-600 border-indigo-600 text-white shadow" :
               "bg-white border-slate-200 hover:border-indigo-400 text-slate-900"
             }">
-            ${item.kanji}
+            ${escapeHtml(item.word)}
           </button>
         `;
       }).join("");
